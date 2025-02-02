@@ -1,0 +1,30 @@
+{
+  "name": "nuxt-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "prepare": "husky",
+    "format": "prettier . --check",
+    "lint": "eslint .",
+    "problems:fix": "prettier . --write && eslint . --fix"
+  },
+  "dependencies": {
+    "@nuxt/eslint": "^1.0.0",
+    "eslint": "^9.19.0",
+    "firebase": "^11.2.0",
+    "firebase-functions": "^6.3.1",
+    "nuxt": "^3.15.4",
+    "prettier": "^3.4.2",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "sass-embedded": "^1.83.4"
+  }
+}

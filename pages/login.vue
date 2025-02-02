@@ -1,0 +1,81 @@
+<template>
+  <div class="auth">
+    <div class="auth-container">
+      <h1>Neightbours</h1>
+      <h2>Find your buddy for everything!</h2>
+      <button class="google-btn" :disabled="loading" @click="signInWithGoogle">
+        <span class="icon fa-brands fa-google fa-lg"></span>
+        Sign in with Google
+      </button>
+      <p v-if="error" class="error">{{ error }}</p>
+      {{ user }}
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+
+definePageMeta({
+  middleware: 'already-auth',
+  layout: 'clean',
+});
+
+const { $auth } = useNuxtApp();
+const { user } = useAuth();
+const router = useRouter();
+
+const loading = ref(false);
+const error = ref('');
+
+const signInWithGoogle = async () => {
+  loading.value = true;
+  error.value = '';
+
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup($auth, provider);
+    router.push('/');
+  } catch (err) {
+    error.value = err.message;
+  } finally {
+    loading.value = false;
+  }
+};
+</script>
+
+<style lang="scss" scoped>
+.auth {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  &-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 10px;
+    max-width: 300px;
+    padding: 20px;
+  }
+
+  .icon {
+    margin-right: 5px;
+  }
+
+  .google-btn {
+    display: block;
+    height: 40px;
+    background-color: transparent;
+    border: 1px solid var(--color-gray);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+}
+</style>
