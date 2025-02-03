@@ -9,7 +9,7 @@
 
 body {
   font-family:
-    DN Sans,
+    DM Sans,
     Lato,
     Arial,
     Helvetica,
@@ -28,6 +28,10 @@ h6,
 p {
   margin: 0;
   padding: 0;
+}
+
+input {
+  font-family: inherit;
 }
 
 .page-enter-active,

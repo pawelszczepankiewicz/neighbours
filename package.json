@@ -11,10 +11,11 @@
     "prepare": "husky",
     "format": "prettier . --check",
     "lint": "eslint .",
-    "problems:fix": "prettier . --write && eslint . --fix"
+    "p:fix": "prettier . --write && eslint . --fix"
   },
   "dependencies": {
     "@nuxt/eslint": "^1.0.0",
+    "axios": "^1.7.9",
     "eslint": "^9.19.0",
     "firebase": "^11.2.0",
     "firebase-functions": "^6.3.1",

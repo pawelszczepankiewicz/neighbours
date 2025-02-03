@@ -54,6 +54,7 @@ export default defineNuxtConfig({
       messagingSenderId: '36304331851',
       appId: '1:36304331851:web:99867b07a92c4fd34019ce',
       measurementId: 'G-1K53TWLX39',
+      locationIqToken: 'pk.4e9688547ebabb7adfa5d71d088e4c7f',
     },
   },
 });
