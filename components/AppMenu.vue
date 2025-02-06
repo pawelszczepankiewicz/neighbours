@@ -20,7 +20,7 @@ import { useRoute } from 'vue-router';
 const route = useRoute();
 
 const menuItems = ref([
-  { item: 'reviews', icon: 'fa-regular fa-star fa-lg', link: '/reviews' },
+  { item: 'favorites', icon: 'fa-regular fa-heart fa-lg', link: '/favorites' },
   { item: 'chat', icon: 'fa-regular fa-comment fa-lg', link: '/chat' },
   { item: 'home', icon: 'fa-solid fa-satellite-dish fa-xl', link: '/' },
   { item: 'offers', icon: 'fa-solid fa-bullhorn fa-lg', link: '/offers' },
@@ -39,6 +39,9 @@ nav {
   justify-content: center;
   align-items: center;
   height: 50px;
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 
   ul {
     width: 100%;

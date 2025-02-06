@@ -1,12 +1,15 @@
 <template>
   <div class="location-autocomplete">
-    <input
-      v-model="query"
-      placeholder="Search for a location"
-      type="text"
-      class="location-input"
-      @input="fetchLocations"
-    />
+    <div class="location-wrapper">
+      <input
+        v-model="query"
+        placeholder="Search for a location"
+        type="text"
+        class="location-input"
+        @input="fetchLocations"
+      />
+      <span class="fa-solid fa-search location-input-icon"></span>
+    </div>
 
     <ul v-if="suggestions.length" class="location-suggestions">
       <li
@@ -24,18 +27,14 @@
 
 <script setup>
 import axios from 'axios';
-
-// Define the component's props
 const apiKey = 'pk.4e9688547ebabb7adfa5d71d088e4c7f';
 
 const selectedLocation = useState('selectedLocation');
 
-// Reactive state
 const query = ref('');
 const suggestions = ref([]);
 const error = ref('');
 
-// Debounce function to limit API calls
 const debounce = (func, delay) => {
   let timeoutId;
   return (...args) => {
@@ -44,9 +43,7 @@ const debounce = (func, delay) => {
   };
 };
 
-// Fetch locations from LocationIQ
 const fetchLocations = debounce(async () => {
-  // Only search if query is at least 3 characters
   if (query.value.length < 3) {
     suggestions.value = [];
     return;
@@ -83,7 +80,12 @@ const selectLocation = (location) => {
 <style lang="scss" scoped>
 .location-autocomplete {
   position: relative;
-  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.location-wrapper {
+  position: relative;
 }
 
 .location-input {
@@ -93,11 +95,18 @@ const selectLocation = (location) => {
   border: 1px solid var(--color-gray-light);
   border-radius: 5px;
   text-overflow: ellipsis;
+
+  &-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
 }
 
 .location-suggestions {
   position: absolute;
-  top: 35px;
+  top: 38px;
   left: 0;
   list-style: none;
   padding: 0;

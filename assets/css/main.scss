@@ -30,8 +30,31 @@ p {
   padding: 0;
 }
 
-input {
+input,
+textarea {
   font-family: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #4a90e2;
+  }
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 10px 15px;
+  background-color: var(--color-green);
+  border-radius: 10px;
+  font-weight: 600;
+  width: 100%;
 }
 
 .page-enter-active,

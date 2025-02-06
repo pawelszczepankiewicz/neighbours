@@ -1,4 +1,9 @@
-<template><h1>Offers</h1></template>
+<template>
+  <section>
+    <h1>Add offer</h1>
+    <NeightbourAddForm />
+  </section>
+</template>
 
 <script lang="ts" setup>
 definePageMeta({
