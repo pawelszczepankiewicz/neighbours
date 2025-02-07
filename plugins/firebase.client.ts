@@ -1,7 +1,9 @@
 import { initializeApp } from 'firebase/app';
 import { getAnalytics } from 'firebase/analytics';
-import type { FirebaseOptions } from 'firebase/app';
 import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import type { FirebaseOptions } from 'firebase/app';
+import type { Firestore } from 'firebase/firestore';
 
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig();
@@ -20,8 +22,11 @@ export default defineNuxtPlugin((nuxtApp) => {
   const app = initializeApp(firebaseConfig);
   const auth: Auth = getAuth(app);
 
+  const firestore: Firestore = getFirestore(app);
+
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const analytics = getAnalytics(app);
 
   nuxtApp.provide('auth', auth as Auth);
+  nuxtApp.provide('firestore', firestore as Firestore);
 });

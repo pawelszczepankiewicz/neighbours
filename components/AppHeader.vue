@@ -1,8 +1,16 @@
 <template>
   <header>
-    <LocationAutocomplete />
+    <LocationAutocomplete @update:selected-location="setGlobalLocation" />
   </header>
 </template>
+
+<script setup lang="ts">
+const selectedLocation = useState('selectedLocation');
+
+const setGlobalLocation = (location) => {
+  selectedLocation.value = location;
+};
+</script>
 
 <style lang="scss" scoped>
 header {

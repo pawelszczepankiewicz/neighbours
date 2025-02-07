@@ -16,35 +16,36 @@
     </div>
     <div class="form-group">
       <label>Location</label>
-      <LocationAutocomplete />
+      <LocationAutocomplete @update:selected-location="setOfferLocation" />
     </div>
     <button type="submit" class="submit-btn">Add Offer</button>
   </form>
 </template>
 
 <script setup lang="ts">
+const { user } = useAuth();
+
 const formData = reactive({
   title: '',
   description: '',
-  userId: 1, // Hardcoded for now
-  userName: 'John Doe', // Hardcoded for now
-  location: {
-    address: {
-      city: '',
-    },
-    lat: '',
-    lon: '',
-  },
-  userRating: 4, // Hardcoded for now
+  userId: user.value.uid,
+  userName: user.value.displayName,
+  location: null,
+  userRating: 0,
   userImg: '',
   comments: [],
 });
 
+const setOfferLocation = (location) => {
+  formData.location = location;
+};
+
 const handleSubmit = () => {
-  //   console.log({
-  //     offerId: Date.now(), // Using timestamp as temporary ID
-  //     ...formData,
-  //   });
+  // eslint-disable-next-line no-console
+  console.log({
+    offerId: user.value.uid + Date.now(), // Using timestamp as temporary ID
+    ...formData,
+  });
 };
 </script>
 

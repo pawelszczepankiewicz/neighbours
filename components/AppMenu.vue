@@ -23,7 +23,7 @@ const menuItems = ref([
   { item: 'favorites', icon: 'fa-regular fa-heart fa-lg', link: '/favorites' },
   { item: 'chat', icon: 'fa-regular fa-comment fa-lg', link: '/chat' },
   { item: 'home', icon: 'fa-solid fa-satellite-dish fa-xl', link: '/' },
-  { item: 'offers', icon: 'fa-solid fa-bullhorn fa-lg', link: '/offers' },
+  { item: 'offers', icon: 'fa-solid fa-plus fa-lg', link: '/offers' },
   { item: 'settings', icon: 'fa-regular fa-user fa-lg', link: '/settings' },
 ]);
 

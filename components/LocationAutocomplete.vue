@@ -29,7 +29,9 @@
 import axios from 'axios';
 const apiKey = 'pk.4e9688547ebabb7adfa5d71d088e4c7f';
 
-const selectedLocation = useState('selectedLocation');
+const emit = defineEmits({
+  'update:selectedLocation': (location) => location,
+});
 
 const query = ref('');
 const suggestions = ref([]);
@@ -71,7 +73,7 @@ const fetchLocations = debounce(async () => {
 
 // Select a location
 const selectLocation = (location) => {
-  selectedLocation.value = location;
+  emit('update:selectedLocation', location);
   query.value = location.display_name;
   suggestions.value = [];
 };

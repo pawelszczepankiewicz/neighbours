@@ -1,6 +1,7 @@
 <template>
   <div>
     <NuxtRouteAnnouncer />
+    <AppLoader />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
