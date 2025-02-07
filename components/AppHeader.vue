@@ -7,7 +7,7 @@
 <script setup lang="ts">
 const selectedLocation = useState('selectedLocation');
 
-const setGlobalLocation = (location) => {
+const setGlobalLocation = (location: IqLocation) => {
   selectedLocation.value = location;
 };
 </script>

@@ -1,4 +1,3 @@
-<!-- components/CommentSection.vue -->
 <template>
   <div
     v-if="
@@ -54,7 +53,7 @@ const newComment = ref('');
 
 const handleCommentSubmit = () => {
   if (newComment.value.trim() !== '') {
-    const _comment = {
+    const _comment: OfferComment = {
       commentId: Date.now(),
       comment: newComment.value,
       userName: 'John Doe',

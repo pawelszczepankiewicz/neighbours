@@ -4,6 +4,7 @@
     <div class="form-group">
       <label for="title">Title</label>
       <input id="title" v-model="formData.title" type="text" required />
+      <p v-if="errors.titleError" class="error">{{ errors.titleError }}</p>
     </div>
     <div class="form-group">
       <label for="description">Description</label>
@@ -13,39 +14,66 @@
         rows="4"
         required
       ></textarea>
+      <p v-if="errors.descriptionError" class="error">
+        {{ errors.descriptionError }}
+      </p>
     </div>
     <div class="form-group">
       <label>Location</label>
       <LocationAutocomplete @update:selected-location="setOfferLocation" />
+      <p v-if="errors.locationError" class="error">
+        {{ errors.locationError }}
+      </p>
     </div>
     <button type="submit" class="submit-btn">Add Offer</button>
   </form>
 </template>
 
 <script setup lang="ts">
+import { collection, addDoc } from 'firebase/firestore';
+
 const { user } = useAuth();
 
 const formData = reactive({
   title: '',
   description: '',
-  userId: user.value.uid,
-  userName: user.value.displayName,
   location: null,
-  userRating: 0,
   userImg: '',
-  comments: [],
 });
 
-const setOfferLocation = (location) => {
+const errors = ref({
+  titleError: '',
+  descriptionError: '',
+  locationError: '',
+});
+
+const setOfferLocation = (location: IqLocation) => {
   formData.location = location;
 };
 
-const handleSubmit = () => {
-  // eslint-disable-next-line no-console
-  console.log({
-    offerId: user.value.uid + Date.now(), // Using timestamp as temporary ID
+const handleSubmit = async () => {
+  if (!user.value) return;
+  if (!formData.location) {
+    errors.value.locationError = 'Please select a location';
+    return;
+  }
+
+  const finalOfferData: Offer = {
+    offerId: user.value.uid + Date.now(),
+    userId: user.value.uid,
+    userName: user.value.displayName,
+    comments: [],
     ...formData,
-  });
+  };
+
+  try {
+    const { $firestore } = useNuxtApp();
+    const colRef = collection($firestore, 'offers');
+    await addDoc(colRef, finalOfferData);
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.log(error);
+  }
 };
 </script>
 
@@ -55,7 +83,7 @@ const handleSubmit = () => {
 
   label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
     font-weight: 600;
   }
 }
