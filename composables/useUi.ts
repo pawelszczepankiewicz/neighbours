@@ -1,11 +1,26 @@
+const isAppLoaderVisible = ref(false);
+const isChatModalVisible = ref(false);
+let loaderTimeout = null;
+
 export const useUi = () => {
-  const isAppLoaderVisible = ref(false);
+  const showChatModal = () => {
+    isChatModalVisible.value = true;
+  };
+
+  const hideChatModal = () => {
+    isChatModalVisible.value = false;
+  };
 
   const showAppLoader = () => {
-    isAppLoaderVisible.value = true;
+    loaderTimeout = setTimeout(() => {
+      isAppLoaderVisible.value = true;
+    }, 1000);
   };
 
   const hideAppLoader = () => {
+    if (loaderTimeout) {
+      clearTimeout(loaderTimeout);
+    }
     isAppLoaderVisible.value = false;
   };
 
@@ -13,5 +28,8 @@ export const useUi = () => {
     isAppLoaderVisible,
     showAppLoader,
     hideAppLoader,
+    isChatModalVisible,
+    showChatModal,
+    hideChatModal,
   };
 };

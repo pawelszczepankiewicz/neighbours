@@ -13,8 +13,8 @@
 
     <ul v-if="suggestions.length" class="location-suggestions">
       <li
-        v-for="location in suggestions"
-        :key="location.place_id"
+        v-for="(location, index) in suggestions"
+        :key="location.place_id + index"
         @click="selectLocation(location)"
       >
         <span class="fa-solid fa-location-dot fa-s"></span>

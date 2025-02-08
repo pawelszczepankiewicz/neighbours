@@ -1,6 +1,6 @@
 <template>
   <div>
-    <NeightbourCard :cards-list="testNeightbours" />
+    <NeightbourCard :cards-list="offers" />
   </div>
 </template>
 
@@ -9,5 +9,22 @@ definePageMeta({
   middleware: 'auth',
 });
 
-const testNeightbours = useState('testNeightbours');
+const { offers, loading, fetchInitialOffers } = useOffers();
+
+const userLat = 50.30113145;
+const userLon = 18.66234723;
+
+const { showAppLoader, hideAppLoader } = useUi();
+
+watch(loading, (newVal) => {
+  if (newVal) {
+    showAppLoader();
+  } else {
+    hideAppLoader();
+  }
+});
+
+onMounted(async () => {
+  await fetchInitialOffers(userLat, userLon);
+});
 </script>

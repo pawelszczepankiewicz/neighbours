@@ -2,7 +2,7 @@
   <section class="neightbours">
     <div
       v-for="neightbour in cardsList"
-      :key="neightbour.offerId"
+      :key="neightbour.id"
       class="neightbours-card"
     >
       <div class="user">
@@ -28,17 +28,17 @@
               : 'fa-regular fa-star'
           "
         ></span
-        ><span class="user-rating-value">{{ neightbour.userRating }}/5</span>
+        ><span class="user-rating-value">{{ neightbour.userRating }}</span>
       </div>
       <h2>{{ neightbour.title }}</h2>
       <p>{{ neightbour.description }}</p>
-      <p>{{ neightbour.location.address.city }}</p>
+      <p>{{ neightbour.location.address.name }}</p>
       <p>{{ getDistance(neightbour.location) ?? 'select a location' }}</p>
       <div class="interactions">
         <span
           :class="[
             'fa-regular',
-            myFavourites.some((f) => f.offerId === neightbour.offerId)
+            myFavourites.some((f) => f.id === neightbour.id)
               ? 'fa-solid fa-heart'
               : 'fa-regular fa-heart',
           ]"
@@ -48,7 +48,10 @@
           class="fa-regular fa-message"
           @click="showComments(neightbour)"
         ></span>
-        <span class="fa-regular fa-comments"></span>
+        <span
+          class="fa-regular fa-comments"
+          @click="setCurrentChat(neightbour)"
+        ></span>
       </div>
     </div>
     <BaseModal v-model="isModalOpen" @closed="handleModalClose">
@@ -61,6 +64,8 @@
 </template>
 
 <script lang="ts" setup>
+import { getDoc, doc, setDoc, updateDoc } from 'firebase/firestore';
+
 const props = defineProps({
   cardsList: {
     type: Array,
@@ -70,16 +75,25 @@ const props = defineProps({
 
 const selectedLocation = useState('selectedLocation');
 const myFavourites = useState('myFavourites');
+const { user } = useAuth();
+const receiverId = useState('receiverId');
+const { showChatModal } = useUi();
+
 const currentCardId = ref(null);
 
 const isModalOpen = ref(false);
 
 const currentCardList = computed(() => {
-  return props.cardsList.find((card) => card.offerId === currentCardId.value);
+  return props.cardsList.find((card) => card.id === currentCardId.value);
 });
 
+const setCurrentChat = (neightbour) => {
+  receiverId.value = neightbour.userId;
+  showChatModal();
+};
+
 const showComments = (neightbour) => {
-  currentCardId.value = neightbour.offerId;
+  currentCardId.value = neightbour.id;
   isModalOpen.value = true;
 };
 
@@ -105,14 +119,25 @@ const getDistance = (location) => {
   }
 };
 
-const addToFavorites = (neightbour) => {
-  const index = myFavourites.value.findIndex(
-    (item) => item.offerId === neightbour.offerId
-  );
-  if (index === -1) {
-    myFavourites.value.push(neightbour);
+const addToFavorites = async (neightbour) => {
+  const { $firestore } = useNuxtApp();
+  const docRef = doc($firestore, 'users', user.value.uid);
+  const docSnap = await getDoc(docRef);
+  if (docSnap.exists()) {
+    const favorites = docSnap.get('favorites') || [];
+    const index = favorites.indexOf(neightbour.id);
+    if (index === -1) {
+      favorites.push(neightbour.id);
+    } else {
+      favorites.splice(index, 1);
+    }
+    await updateDoc(docRef, {
+      favorites,
+    });
   } else {
-    myFavourites.value.splice(index, 1);
+    await setDoc(docRef, {
+      favorites: [neightbour.id],
+    });
   }
 };
 </script>
@@ -159,5 +184,30 @@ const addToFavorites = (neightbour) => {
   align-self: flex-end;
   display: flex;
   gap: 10px;
+}
+
+.interactions span {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.interactions span:active {
+  animation: pop 0.2s ease-in-out;
+}
+
+.fa-heart.fa-solid {
+  color: #ff4136;
 }
 </style>

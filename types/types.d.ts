@@ -19,7 +19,7 @@ interface IqLocation {
 }
 
 interface Offer {
-  offerId: string;
+  id: string;
   userId: string;
   userName: string;
   comments: OfferComment[];
@@ -27,6 +27,8 @@ interface Offer {
   description: string;
   location: IqLocation;
   userImg: string;
+  createdAt: number;
+  archived: boolean;
 }
 
 interface OfferComment {

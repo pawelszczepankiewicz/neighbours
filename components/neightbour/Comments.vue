@@ -1,13 +1,11 @@
 <template>
-  <div
-    v-if="
-      currentCardId && currentCard.comments && currentCard.comments.length > 0
-    "
-    class="comment-section-wrapper"
-  >
-    <ul class="comments-section">
+  <div class="comment-section-wrapper">
+    <ul
+      v-if="currentCardId && curretnCardComments.length > 0"
+      class="comments-section"
+    >
       <li
-        v-for="comment in currentCard.comments"
+        v-for="comment in curretnCardComments"
         :key="comment.commentId"
         class="comment-item"
       >
@@ -20,6 +18,7 @@
         </div>
       </li>
     </ul>
+    <div v-else>No comments</div>
     <div class="comment-form">
       <form @submit.prevent="handleCommentSubmit">
         <input
@@ -34,34 +33,76 @@
       </form>
     </div>
   </div>
-  <div v-else>No comments</div>
 </template>
 
 <script setup lang="ts">
-const _props = defineProps({
+import {
+  doc,
+  updateDoc,
+  collection,
+  setDoc,
+  onSnapshot,
+} from 'firebase/firestore';
+
+const props = defineProps({
   currentCard: {
     type: Object,
     required: true,
   },
   currentCardId: {
-    type: Number,
+    type: String,
     required: true,
   },
 });
 
+const curretnCardComments = ref([]);
 const newComment = ref('');
+const { $firestore } = useNuxtApp();
+const { user } = useAuth();
+
+watchEffect((onInvalidate) => {
+  if (props.currentCardId) {
+    const commentsRef = doc($firestore, 'comments', props.currentCardId);
+
+    const unsubscribe = onSnapshot(commentsRef, (doc) => {
+      const data = doc.data();
+      curretnCardComments.value = data?.comments || [];
+    });
+
+    onInvalidate(() => unsubscribe());
+  }
+});
 
 const handleCommentSubmit = () => {
   if (newComment.value.trim() !== '') {
-    const _comment: OfferComment = {
-      commentId: Date.now(),
+    const comment: OfferComment = {
+      createdAt: Date.now(),
       comment: newComment.value,
-      userName: 'John Doe',
-      userImg: 'https://randomuser.me/api/portraits/men/1.jpg',
+      userName: user.value.displayName,
+      userImg: user.value.photoURL,
     };
 
-    // Temporary
-    // props.currentCard.comments.push(comment);
+    const commentsRef = collection($firestore, 'comments');
+    const offerCommentsRef = doc(commentsRef, props.currentCardId);
+    const existingComments = curretnCardComments.value;
+
+    updateDoc(
+      offerCommentsRef,
+      {
+        comments: [...existingComments, comment],
+      },
+      { merge: true }
+    ).catch((error) => {
+      if (error.code === 'not-found') {
+        setDoc(
+          offerCommentsRef,
+          {
+            comments: [comment],
+          },
+          { merge: true }
+        );
+      }
+    });
 
     newComment.value = '';
   }

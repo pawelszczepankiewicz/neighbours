@@ -6,5 +6,19 @@
 </template>
 
 <script setup lang="ts">
-const myFavourites = useState('myFavourites');
+const { myFavourites, loading } = useFavorites();
+
+const { showAppLoader, hideAppLoader } = useUi();
+
+watch(
+  loading,
+  (newVal) => {
+    if (newVal) {
+      showAppLoader();
+    } else {
+      hideAppLoader();
+    }
+  },
+  { immediate: true }
+);
 </script>

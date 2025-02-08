@@ -59,10 +59,11 @@ const handleSubmit = async () => {
   }
 
   const finalOfferData: Offer = {
-    offerId: user.value.uid + Date.now(),
     userId: user.value.uid,
     userName: user.value.displayName,
     comments: [],
+    createdAt: Date.now(),
+    archived: false,
     ...formData,
   };
 

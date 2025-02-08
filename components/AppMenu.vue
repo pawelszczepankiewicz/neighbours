@@ -7,7 +7,12 @@
         :class="{ active: isActive(item.link) }"
       >
         <NuxtLink :to="item.link" :class="{ active: isActive(item.link) }">
-          <span :class="item.icon"></span>
+          <div class="icon-container">
+            <span :class="item.icon"></span>
+            <span v-if="item.item === 'chat' && unreadCount > 0" class="badge">
+              {{ unreadCount }}
+            </span>
+          </div>
         </NuxtLink>
       </li>
     </ul>
@@ -16,8 +21,12 @@
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
+const { chats } = useChats();
 
 const route = useRoute();
+const unreadCount = computed(
+  () => Object.values(chats.value).filter((chat) => chat.isUnread).length
+);
 
 const menuItems = ref([
   { item: 'favorites', icon: 'fa-regular fa-heart fa-lg', link: '/favorites' },
@@ -39,7 +48,6 @@ nav {
   justify-content: center;
   align-items: center;
   height: 50px;
-
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 
@@ -66,5 +74,26 @@ nav {
       color: var(--color-green);
     }
   }
+}
+
+.icon-container {
+  position: relative;
+  display: inline-block;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ff4136;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
 }
 </style>
