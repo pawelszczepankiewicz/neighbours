@@ -1,6 +1,6 @@
 <template>
   <section>
-    <h1>Chats</h1>
+    <h2>Chats</h2>
     <ChatList @select-chat="handleChatSelect" />
   </section>
 </template>
@@ -18,3 +18,9 @@ const handleChatSelect = (uid) => {
   showChatModal();
 };
 </script>
+
+<style lang="scss" scoped>
+h2 {
+  margin: 0 0 10px 0;
+}
+</style>

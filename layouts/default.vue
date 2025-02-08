@@ -8,6 +8,6 @@
 
 <style lang="scss" scoped>
 .default-layout {
-  margin-top: 35px;
+  margin-top: 50px;
 }
 </style>

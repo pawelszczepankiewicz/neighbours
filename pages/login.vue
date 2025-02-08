@@ -5,7 +5,7 @@
       <h2>Find your buddy for everything!</h2>
       <button class="google-btn" :disabled="loading" @click="signInWithGoogle">
         <span class="icon fa-brands fa-google fa-lg"></span>
-        Sign in with Google
+        <span>Sign in with Google</span>
       </button>
       <p v-if="error" class="error">{{ error }}</p>
       {{ user }}
@@ -50,7 +50,7 @@ const signInWithGoogle = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 5px;
 
   &-container {
     display: flex;
@@ -69,8 +69,10 @@ const signInWithGoogle = async () => {
   }
 
   .google-btn {
-    display: block;
-    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
     background-color: transparent;
     border: 1px solid var(--color-gray);
     padding: 10px 15px;

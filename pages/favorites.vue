@@ -1,5 +1,6 @@
 <template>
   <section>
+    <h2>Favorites</h2>
     <NeightbourCard v-if="myFavourites.length > 0" :cards-list="myFavourites" />
     <div v-else>No favs now</div>
   </section>
@@ -22,3 +23,9 @@ watch(
   { immediate: true }
 );
 </script>
+
+<style lang="scss" scoped>
+h2 {
+  margin: 0 0 10px 0;
+}
+</style>

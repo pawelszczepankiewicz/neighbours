@@ -1,5 +1,3 @@
-// composables/useOffers.ts
-import { ref } from 'vue';
 import {
   collection,
   query,
@@ -53,14 +51,18 @@ const fetchNearbyOffers = async (
 
   const offersRef = collection(db, 'offers');
 
-  let baseQuery = query(
-    offersRef,
-    where('location.lat', '>=', minLat.toString()),
-    where('location.lat', '<=', maxLat.toString()),
-    orderBy('location.lat'),
-    orderBy('location.lon'),
-    limit(limitCount)
-  );
+  // For "Whole world" case, skip location filtering
+  let baseQuery =
+    radiusKm === Infinity
+      ? query(offersRef, limit(limitCount))
+      : query(
+          offersRef,
+          where('location.lat', '>=', minLat.toString()),
+          where('location.lat', '<=', maxLat.toString()),
+          orderBy('location.lat'),
+          orderBy('location.lon'),
+          limit(limitCount * 2) // Increase limit to account for distance filtering
+        );
 
   if (lastDoc) {
     baseQuery = query(baseQuery, startAfter(lastDoc));
@@ -69,35 +71,44 @@ const fetchNearbyOffers = async (
   const snapshot = await getDocs(baseQuery);
 
   const offers = [];
-  const lastVisible = snapshot.docs[snapshot.docs.length - 1];
-
   snapshot.forEach((doc) => {
     const data = doc.data();
     const lon = Number(data.location.lon);
     const lat = Number(data.location.lat);
 
-    if (lon >= minLon && lon <= maxLon) {
-      const distance = calculateDistance(
-        Number(centerLat),
-        Number(centerLon),
-        lat,
-        lon
-      );
+    const distance = calculateDistance(
+      Number(centerLat),
+      Number(centerLon),
+      lat,
+      lon
+    );
 
-      if (distance <= radiusKm) {
-        offers.push({
-          id: doc.id,
-          ...data,
-          distance,
-        });
-      }
+    // Include all offers for "Whole world" or those within radius
+    if (
+      radiusKm === Infinity ||
+      (lon >= minLon && lon <= maxLon && distance <= radiusKm)
+    ) {
+      offers.push({
+        id: doc.id,
+        ...data,
+        distance,
+      });
     }
   });
 
+  // Sort by distance
+  offers.sort((a, b) => a.distance - b.distance);
+
+  // Limit to requested count
+  const limitedOffers = offers.slice(0, limitCount);
+  const lastVisible = snapshot.docs.find(
+    (doc) => doc.id === limitedOffers[limitedOffers.length - 1]?.id
+  );
+
   return {
-    offers,
+    offers: limitedOffers,
     lastVisible,
-    hasMore: snapshot.docs.length === limitCount,
+    hasMore: snapshot.docs.length === limitCount * 2,
   };
 };
 
@@ -108,15 +119,14 @@ export const useOffers = () => {
   const hasMore = ref(true);
   let loadMoreFn = null;
 
-  const loadOffers = async (userLat, userLon) => {
-    const RADIUS_KM = 10;
+  const loadOffers = async (userLat, userLon, radiusKm = 10) => {
     const LIMIT = 10;
 
     const result = await fetchNearbyOffers(
       $firestore,
       userLat,
       userLon,
-      RADIUS_KM,
+      radiusKm,
       LIMIT
     );
 
@@ -126,7 +136,7 @@ export const useOffers = () => {
           $firestore,
           userLat,
           userLon,
-          RADIUS_KM,
+          radiusKm,
           LIMIT,
           result.lastVisible
         );
@@ -141,19 +151,19 @@ export const useOffers = () => {
     };
   };
 
-  const fetchInitialOffers = async (userLat, userLon) => {
+  const fetchInitialOffers = async (userLat, userLon, radiusKm) => {
     loading.value = true;
     try {
       const {
         initialOffers,
         loadMore,
         hasMore: hasMoreOffers,
-      } = await loadOffers(userLat, userLon);
+      } = await loadOffers(userLat, userLon, radiusKm);
+
       offers.value = initialOffers;
       loadMoreFn = loadMore;
       hasMore.value = hasMoreOffers;
     } catch (error) {
-      // eslint-disable-next-line no-console
       console.error('Error fetching offers:', error);
     }
     loading.value = false;

@@ -3,7 +3,7 @@
     <div class="location-wrapper">
       <input
         v-model="query"
-        placeholder="Search for a location"
+        placeholder="Search location..."
         type="text"
         class="location-input"
         @input="fetchLocations"

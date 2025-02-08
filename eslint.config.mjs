@@ -3,7 +3,7 @@ import withNuxt from './.nuxt/eslint.config.mjs';
 export default withNuxt({
   files: ['**/*.js', '**/*.ts', '**/*.tsx', '**/*.vue'],
   rules: {
-    'no-console': 'error',
+    'no-console': 'warn',
     'vue/html-self-closing': 'off',
   },
 });

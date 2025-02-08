@@ -12,13 +12,7 @@
         @click="handleChatSelect(uid)"
       >
         <div class="chat-info">
-          <div class="chat-name">
-            {{
-              chat.lastMessage?.userId === user?.uid
-                ? 'You'
-                : chat.lastMessage?.userName || 'Anonymous'
-            }}
-          </div>
+          <div class="chat-name">{{ chat.recipientName || 'Anonymous' }}</div>
           <div class="last-message">
             {{ chat.lastMessage?.text || 'No messages' }}
           </div>
@@ -32,7 +26,7 @@
 </template>
 
 <script setup>
-const { user } = useAuth();
+// const { user } = useAuth();
 const { chats, loading, formatTime, markAsRead } = useChats();
 const emit = defineEmits(['select-chat']);
 
@@ -41,7 +35,6 @@ async function handleChatSelect(uid) {
   emit('select-chat', uid);
 }
 </script>
-
 <style scoped>
 .chat-item.unread {
   background-color: #e3f2fd;
@@ -49,21 +42,19 @@ async function handleChatSelect(uid) {
 }
 
 .chat-item.unread .last-message {
-  color: #1976d2;
-}
-.chats-container {
-  height: 100%;
-  border-right: 1px solid #e9ecef;
+  color: var(--color-green);
 }
 
 .chat-list {
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
 
 .chat-item {
   padding: 1rem;
-  border-bottom: 1px solid #e9ecef;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
   cursor: pointer;
   display: flex;
   justify-content: space-between;

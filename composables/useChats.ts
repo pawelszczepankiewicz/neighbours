@@ -38,21 +38,32 @@ export const useChats = () => {
 
     unsubscribe = onValue(chatsRef, (snapshot) => {
       const chatsData = snapshot.val() || {};
+      const updatedChats = {};
+
       Object.entries(chatsData).forEach(([chatId, messages]) => {
-        const lastMessage = Object.values(messages).sort(
+        const messagesArray = Object.values(messages);
+        const lastMessage = messagesArray.sort(
           (a, b) => (b.timestamp || 0) - (a.timestamp || 0)
         )[0];
+
+        const otherUserMessages = messagesArray.filter(
+          (msg) => msg.userId === chatId
+        );
+        const recipientName = otherUserMessages[0]?.userName || 'Anonymous';
 
         const isUnread =
           lastMessage?.userId !== user.value?.uid &&
           lastMessage?.timestamp > (lastMessage?.readAt || 0) &&
           chatId !== selectedChatId.value;
 
-        chats.value[chatId] = {
+        updatedChats[chatId] = {
           lastMessage,
           isUnread,
+          recipientName,
         };
       });
+
+      chats.value = updatedChats;
       loading.value = false;
     });
   }

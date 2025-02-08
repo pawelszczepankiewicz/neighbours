@@ -3,7 +3,13 @@
   <form class="add-form" @submit.prevent="handleSubmit">
     <div class="form-group">
       <label for="title">Title</label>
-      <input id="title" v-model="formData.title" type="text" required />
+      <input
+        id="title"
+        v-model="formData.title"
+        type="text"
+        required
+        maxlength="100"
+      />
       <p v-if="errors.titleError" class="error">{{ errors.titleError }}</p>
     </div>
     <div class="form-group">
@@ -13,6 +19,7 @@
         v-model="formData.description"
         rows="4"
         required
+        maxlength="500"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
         {{ errors.descriptionError }}
@@ -61,7 +68,7 @@ const handleSubmit = async () => {
   const finalOfferData: Offer = {
     userId: user.value.uid,
     userName: user.value.displayName,
-    comments: [],
+    likes: [],
     createdAt: Date.now(),
     archived: false,
     ...formData,

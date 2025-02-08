@@ -6,14 +6,20 @@
         class="modal-backdrop"
         @click="$emit('update:modelValue', false)"
       ></div>
-      <div class="modal-container">
-        <button
-          class="modal-close"
-          aria-label="Close modal"
-          @click="handleClose"
-        >
-          <span class="fa-solid fa-xmark fa-sm"></span>
-        </button>
+      <div
+        class="modal-container"
+        :style="{ inset: setYinsetAuto ? 'auto 1rem' : '1rem' }"
+      >
+        <div class="modal-title-close">
+          <h2 class="modal-title">{{ title }}</h2>
+          <button
+            class="modal-close"
+            aria-label="Close modal"
+            @click="handleClose"
+          >
+            <span class="fa-solid fa-xmark fa-sm"></span>
+          </button>
+        </div>
         <div class="modal-content">
           <slot></slot>
         </div>
@@ -28,6 +34,14 @@ defineProps({
     type: Boolean,
     required: true,
   },
+  setYinsetAuto: {
+    type: Boolean,
+    default: false,
+  },
+  title: {
+    type: String,
+    default: '',
+  },
 });
 
 const emit = defineEmits(['update:modelValue', 'closed']);
@@ -41,10 +55,8 @@ const handleClose = () => {
 <style lang="scss" scoped>
 $backdrop-color: rgba(0, 0, 0, 0.5);
 $modal-bg: #ffffff;
-$close-btn-color: #666;
 $animation-duration: 0.3s;
 $modal-padding: 1rem;
-$close-btn-size: 1.5rem;
 
 .modal {
   &-wrapper {
@@ -69,23 +81,32 @@ $close-btn-size: 1.5rem;
     border-radius: 0.5rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     overflow: auto;
+    padding: $modal-padding;
+  }
+
+  &-title-close {
+    display: flex;
+  }
+
+  &-title {
+    overflow: hidden;
+    flex-grow: 1;
   }
 
   &-close {
-    position: absolute;
-    top: $modal-padding;
-    right: $modal-padding;
-    font-size: $close-btn-size;
-    color: $close-btn-color;
+    font-size: 2rem;
     transition: color $animation-duration ease;
     background-color: transparent;
     border: none;
+    text-align: right;
     padding: 0;
+    min-width: 25px;
+    width: 25px;
+    align-self: flex-start;
   }
 
   &-content {
-    padding: $modal-padding;
-    margin-top: $close-btn-size;
+    margin-top: 10px;
   }
 
   // Transitions

@@ -1,6 +1,7 @@
 <template>
   <header>
     <LocationAutocomplete @update:selected-location="setGlobalLocation" />
+    <LocationRadius />
   </header>
 </template>
 
@@ -20,7 +21,8 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 50px;
+  gap: 10px;
+  height: 60px;
   padding: 0 20px;
 
   display: flex;
@@ -29,5 +31,7 @@ header {
 
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+
+  z-index: 2;
 }
 </style>
