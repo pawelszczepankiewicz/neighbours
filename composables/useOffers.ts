@@ -40,10 +40,10 @@ const fetchNearbyOffers = async (
   centerLat,
   centerLon,
   radiusKm,
-  limitCount = 10,
+  limitCount = 5,
   lastDoc = null
 ) => {
-  const { minLat, maxLat, minLon, maxLon } = calculateBoundingBox(
+  const { minLat, maxLat } = calculateBoundingBox(
     Number(centerLat),
     Number(centerLon),
     radiusKm
@@ -51,18 +51,23 @@ const fetchNearbyOffers = async (
 
   const offersRef = collection(db, 'offers');
 
-  // For "Whole world" case, skip location filtering
-  let baseQuery =
-    radiusKm === Infinity
-      ? query(offersRef, limit(limitCount))
-      : query(
-          offersRef,
-          where('location.lat', '>=', minLat.toString()),
-          where('location.lat', '<=', maxLat.toString()),
-          orderBy('location.lat'),
-          orderBy('location.lon'),
-          limit(limitCount * 2) // Increase limit to account for distance filtering
-        );
+  let baseQuery;
+  if (radiusKm === Infinity) {
+    baseQuery = query(
+      offersRef,
+      orderBy('createdAt', 'desc'),
+      limit(limitCount)
+    );
+  } else {
+    baseQuery = query(
+      offersRef,
+      where('location.lat', '>=', minLat.toString()),
+      where('location.lat', '<=', maxLat.toString()),
+      orderBy('location.lat'),
+      orderBy('createdAt', 'desc'),
+      limit(limitCount)
+    );
+  }
 
   if (lastDoc) {
     baseQuery = query(baseQuery, startAfter(lastDoc));
@@ -83,11 +88,7 @@ const fetchNearbyOffers = async (
       lon
     );
 
-    // Include all offers for "Whole world" or those within radius
-    if (
-      radiusKm === Infinity ||
-      (lon >= minLon && lon <= maxLon && distance <= radiusKm)
-    ) {
+    if (radiusKm === Infinity || distance <= radiusKm) {
       offers.push({
         id: doc.id,
         ...data,
@@ -96,19 +97,12 @@ const fetchNearbyOffers = async (
     }
   });
 
-  // Sort by distance
   offers.sort((a, b) => a.distance - b.distance);
 
-  // Limit to requested count
-  const limitedOffers = offers.slice(0, limitCount);
-  const lastVisible = snapshot.docs.find(
-    (doc) => doc.id === limitedOffers[limitedOffers.length - 1]?.id
-  );
-
   return {
-    offers: limitedOffers,
-    lastVisible,
-    hasMore: snapshot.docs.length === limitCount * 2,
+    offers,
+    lastVisible: snapshot.docs[snapshot.docs.length - 1],
+    hasMore: snapshot.docs.length === limitCount,
   };
 };
 
@@ -117,52 +111,22 @@ export const useOffers = () => {
   const offers = ref([]);
   const loading = ref(false);
   const hasMore = ref(true);
-  let loadMoreFn = null;
-
-  const loadOffers = async (userLat, userLon, radiusKm = 10) => {
-    const LIMIT = 10;
-
-    const result = await fetchNearbyOffers(
-      $firestore,
-      userLat,
-      userLon,
-      radiusKm,
-      LIMIT
-    );
-
-    const loadMore = async () => {
-      if (result.lastVisible) {
-        return await fetchNearbyOffers(
-          $firestore,
-          userLat,
-          userLon,
-          radiusKm,
-          LIMIT,
-          result.lastVisible
-        );
-      }
-      return null;
-    };
-
-    return {
-      initialOffers: result.offers,
-      loadMore,
-      hasMore: result.hasMore,
-    };
-  };
+  const lastVisibleDoc = ref(null);
 
   const fetchInitialOffers = async (userLat, userLon, radiusKm) => {
     loading.value = true;
     try {
-      const {
-        initialOffers,
-        loadMore,
-        hasMore: hasMoreOffers,
-      } = await loadOffers(userLat, userLon, radiusKm);
+      const result = await fetchNearbyOffers(
+        $firestore,
+        userLat,
+        userLon,
+        radiusKm,
+        5
+      );
 
-      offers.value = initialOffers;
-      loadMoreFn = loadMore;
-      hasMore.value = hasMoreOffers;
+      offers.value = result.offers;
+      lastVisibleDoc.value = result.lastVisible;
+      hasMore.value = result.hasMore;
     } catch (error) {
       console.error('Error fetching offers:', error);
     }
@@ -170,17 +134,27 @@ export const useOffers = () => {
   };
 
   const handleLoadMore = async () => {
-    if (!loadMoreFn) return;
+    if (!lastVisibleDoc.value || !hasMore.value || loading.value) return;
 
     loading.value = true;
     try {
-      const result = await loadMoreFn();
-      if (result) {
+      const result = await fetchNearbyOffers(
+        $firestore,
+        offers.value[0]?.location?.lat,
+        offers.value[0]?.location?.lon,
+        200,
+        5,
+        lastVisibleDoc.value
+      );
+
+      if (result && result.offers.length > 0) {
         offers.value = [...offers.value, ...result.offers];
+        lastVisibleDoc.value = result.lastVisible;
         hasMore.value = result.hasMore;
+      } else {
+        hasMore.value = false;
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
       console.error('Error loading more offers:', error);
     }
     loading.value = false;

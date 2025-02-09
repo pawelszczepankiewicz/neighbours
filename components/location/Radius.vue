@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-const radius = useState('radius', () => 10);
+const radius = useState('radius', () => 200);
 const isModalOpen = ref(false);
 
 const radiusOptions = [
@@ -27,6 +27,8 @@ const radiusOptions = [
   { value: 50, label: '50 km' },
   { value: 100, label: '100 km' },
   { value: 200, label: '200 km' },
+  { value: 400, label: '400 km' },
+  { value: 800, label: '800 km' },
   { value: Infinity, label: '🌍' },
 ];
 

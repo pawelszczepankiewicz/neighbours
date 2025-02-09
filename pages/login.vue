@@ -1,7 +1,7 @@
 <template>
   <div class="auth">
     <div class="auth-container">
-      <h1>Neightbours</h1>
+      <h1>Neighbours</h1>
       <h2>Find your buddy for everything!</h2>
       <button class="google-btn" :disabled="loading" @click="signInWithGoogle">
         <span class="icon fa-brands fa-google fa-lg"></span>
