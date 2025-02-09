@@ -1,4 +1,3 @@
-<!-- components/AddForm.vue -->
 <template>
   <form class="add-form" @submit.prevent="handleSubmit">
     <div class="form-group">
@@ -19,11 +18,29 @@
         v-model="formData.description"
         rows="4"
         required
-        maxlength="500"
+        maxlength="250"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
         {{ errors.descriptionError }}
       </p>
+    </div>
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select
+        id="category"
+        v-model="formData.category"
+        required
+        class="category-select"
+      >
+        <option value="" disabled>Select a category</option>
+        <option
+          v-for="category in categories"
+          :key="category"
+          :value="category"
+        >
+          {{ category }}
+        </option>
+      </select>
     </div>
     <div class="form-group">
       <label>Location</label>
@@ -40,11 +57,27 @@
 import { collection, addDoc } from 'firebase/firestore';
 
 const { user } = useAuth();
+const router = useRouter();
+const { showToast } = useToast();
+
+const categories = [
+  'Skill Exchange',
+  'Community Support',
+  'Social Activities',
+  'Education & Mentoring',
+  'Health & Wellness',
+  'Creative Collaboration',
+  'Sports & Recreation',
+  'Professional Networking',
+  'Cultural Exchange',
+  'Volunteer Opportunities',
+];
 
 const formData = reactive({
   title: '',
   description: '',
   location: null,
+  category: '',
   userImg: '',
 });
 
@@ -68,6 +101,7 @@ const handleSubmit = async () => {
   const finalOfferData: Offer = {
     userId: user.value.uid,
     userName: user.value.displayName,
+    photoURL: user.value.photoURL,
     likes: [],
     createdAt: Date.now(),
     archived: false,
@@ -78,6 +112,8 @@ const handleSubmit = async () => {
     const { $firestore } = useNuxtApp();
     const colRef = collection($firestore, 'offers');
     await addDoc(colRef, finalOfferData);
+    router.push('/');
+    showToast('Operation successful!', 'success');
   } catch (error) {
     // eslint-disable-next-line no-console
     console.log(error);
@@ -94,5 +130,22 @@ const handleSubmit = async () => {
     margin-bottom: 10px;
     font-weight: 600;
   }
+}
+
+.category-select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 4px;
+  font-size: 16px;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-blue);
+  }
+}
+
+.submit-btn {
+  margin-top: 10px;
 }
 </style>

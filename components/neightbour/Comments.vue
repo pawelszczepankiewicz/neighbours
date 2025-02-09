@@ -2,6 +2,7 @@
   <div class="comment-section-wrapper">
     <ul
       v-if="currentCardId && curretnCardComments.length > 0"
+      ref="commentsContainer"
       class="comments-section"
     >
       <li
@@ -18,15 +19,18 @@
         </div>
       </li>
     </ul>
-    <div v-else>No comments</div>
+    <div v-else class="no-comments">No comments</div>
     <div class="comment-form">
       <form @submit.prevent="handleCommentSubmit">
-        <input
+        <textarea
+          ref="textareaRef"
           v-model="newComment"
-          type="text"
           class="comment-input"
           placeholder="Leave a comment..."
-        />
+          rows="1"
+          @input="autoGrow"
+          @keydown.enter.prevent="handleKeyDown"
+        ></textarea>
         <button type="submit" class="comment-submit">
           <span class="fa-solid fa-paper-plane fa-sm"></span>
         </button>
@@ -60,6 +64,35 @@ const newComment = ref('');
 const { $firestore } = useNuxtApp();
 const { user } = useAuth();
 
+const textareaRef = ref<HTMLTextAreaElement | null>(null);
+
+const commentsContainer = ref(null);
+
+// Scroll to bottom whenever comments change
+watch(curretnCardComments, () => {
+  nextTick(() => {
+    if (commentsContainer.value) {
+      commentsContainer.value.scrollTop = commentsContainer.value.scrollHeight;
+    }
+  });
+});
+
+const autoGrow = () => {
+  if (textareaRef.value) {
+    textareaRef.value.style.height = 'auto';
+    textareaRef.value.style.height = textareaRef.value.scrollHeight + 'px';
+  }
+};
+
+const handleKeyDown = (e: KeyboardEvent) => {
+  // Allow new line with Shift+Enter
+  if (e.shiftKey) {
+    return;
+  }
+  // Send message on Enter
+  handleCommentSubmit();
+};
+
 watchEffect((onInvalidate) => {
   if (props.currentCardId) {
     const commentsRef = doc($firestore, 'comments', props.currentCardId);
@@ -70,6 +103,12 @@ watchEffect((onInvalidate) => {
     });
 
     onInvalidate(() => unsubscribe());
+  }
+});
+
+onMounted(() => {
+  if (commentsContainer.value) {
+    commentsContainer.value.scrollTop = commentsContainer.value.scrollHeight;
   }
 });
 
@@ -115,15 +154,32 @@ $border-radius: 0.5rem;
 $spacing: 0.5rem;
 $transition-duration: 0.3s;
 
-.comment-section-wrapper {
-  position: relative;
-}
-
 .comments-section {
   list-style: none;
   padding: 0;
   margin: $spacing 0;
   max-width: 800px;
+  overflow-y: auto;
+  flex: 1; // Add this to take available space
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}
+
+.comment-section-wrapper {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; // Add this to prevent double scrollbars
+}
+
+.no-comments {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-gray);
 }
 
 .comment-item {
@@ -172,36 +228,53 @@ $transition-duration: 0.3s;
   inset: auto 0 10px 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end; // Changed from center to flex-end
   min-height: 30px;
   background-color: var(--color-white);
-  border: 1px solid var(--color-gray-light);
-  border-radius: 10px;
+  border-top: 1px solid var(--color-gray-light);
+  margin-top: auto;
+  padding: 10px 0 0 0;
 
   form {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end; // Changed from center to flex-end
     gap: 5px;
-    margin: 10px 0;
+    margin: 0;
+    width: 100%;
   }
 
-  input {
+  textarea {
     box-sizing: border-box;
     width: 100%;
-    height: 30px;
+    min-height: 30px;
+    max-height: 150px;
     border: 1px solid var(--color-gray);
     padding: 5px 10px;
     border-radius: 10px;
     flex-grow: 1;
+    resize: none;
+    line-height: 1.5;
+    overflow-y: auto;
+
+    // Hide scrollbar but keep functionality
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    &::-webkit-scrollbar {
+      display: none; /* Chrome, Safari and Opera */
+    }
   }
 
   button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     border: 1px solid var(--color-gray);
     border-radius: 10px;
     width: 35px;
-    height: 30px;
+    height: 35px; // Increased to match textarea height
     background-color: transparent;
+    align-self: flex-end; // Aligns with bottom of textarea
   }
 }
 </style>

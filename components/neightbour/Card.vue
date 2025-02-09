@@ -16,17 +16,23 @@
         </p>
         <p>{{ neightbour.userName }}</p>
       </div>
-      <div class="user-rating">
+      <div class="user-rating" @click="rateUser(neightbour)">
         <span
           v-for="n in 5"
           :key="n"
-          :class="
-            n <= neightbour.userRating
+          :class="[
+            n <= getCardRating(neightbour.userId)
               ? 'fa-solid fa-star'
-              : 'fa-regular fa-star'
-          "
-        ></span
-        ><span class="user-rating-value">{{ neightbour.userRating }}</span>
+              : 'fa-regular fa-star',
+            'clickable',
+          ]"
+        ></span>
+        <span class="user-rating-value">
+          {{ getCardRating(neightbour.userId) }}
+          <span class="rating-count"
+            >({{ getCardRatingCount(neightbour.userId) }})</span
+          >
+        </span>
       </div>
       <h2>{{ neightbour.title }}</h2>
       <div>
@@ -73,13 +79,27 @@
         </div>
       </div>
     </div>
-    <BaseModal v-model="isModalOpen" @closed="handleModalClose">
+    <BaseModal v-model="isCommentsModalOpen" @closed="handleModalClose">
       <NeightbourComments
         :current-card="currentCardList"
         :current-card-id="currentCardId"
       />
     </BaseModal>
+    <BaseModal
+      v-model="isRatingModalOpen"
+      set-yinset-auto
+      title="Submit rating"
+      @closed="handleModalClose"
+    >
+      <NeightbourRating
+        :user-id="currentCardList.userId"
+        :user-name="currentCardList.userName"
+        @close="isRatingModalOpen = false"
+        @rating-updated="fetchUserRatings"
+      />
+    </BaseModal>
   </section>
+
   <section v-else class="start-search">
     <h2>Select location to search</h2>
     <RadarIcon />
@@ -105,11 +125,17 @@ const { $firestore } = useNuxtApp();
 
 const currentCardId = ref(null);
 
-const isModalOpen = ref(false);
+const isCommentsModalOpen = ref(false);
+const isRatingModalOpen = ref(false);
 
 const currentCardList = computed(() => {
   return props.cardsList.find((card) => card.id === currentCardId.value);
 });
+
+const rateUser = (neightbour) => {
+  currentCardId.value = neightbour.id;
+  isRatingModalOpen.value = true;
+};
 
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
@@ -117,6 +143,10 @@ const handleLikeClick = async (neightbour) => {
     ? neightbour.likes.filter((id) => id !== user.value?.uid)
     : [...neightbour.likes, user.value?.uid];
 
+  // Update local state immediately
+  neightbour.likes = newLikes;
+
+  // Then update Firebase
   await updateDoc(offerRef, {
     likes: newLikes,
   });
@@ -129,7 +159,7 @@ const setCurrentChat = (neightbour) => {
 
 const showComments = (neightbour) => {
   currentCardId.value = neightbour.id;
-  isModalOpen.value = true;
+  isCommentsModalOpen.value = true;
 };
 
 const handleModalClose = () => {
@@ -173,6 +203,82 @@ const addToFavorites = async (neightbour) => {
     await setDoc(docRef, {
       favorites: [neightbour.id],
     });
+  }
+};
+
+interface UserRatingsData {
+  average: number;
+  count: number;
+}
+
+// Update the userRatings ref to store both average and count
+const userRatings = ref<{ [key: string]: UserRatingsData }>({});
+
+// Update the calculate function to return both values
+const calculateRatingStats = (ratings: Rating[]) => {
+  if (!ratings || ratings.length === 0) return { average: 0, count: 0 };
+  const sum = ratings.reduce((acc, curr) => acc + curr.rating, 0);
+  return {
+    average: Number((sum / ratings.length).toFixed(1)),
+    count: ratings.length,
+  };
+};
+
+// Update the fetch function
+watchEffect(async () => {
+  if (!props.cardsList.length) return;
+
+  try {
+    const uniqueUserIds = [
+      ...new Set(props.cardsList.map((card) => card.userId)),
+    ];
+
+    const ratingsPromises = uniqueUserIds.map(async (userId) => {
+      const userDocRef = doc($firestore, 'users', userId);
+      const userDoc = await getDoc(userDocRef);
+      if (userDoc.exists()) {
+        const userData = userDoc.data();
+        const ratings = userData.ratings || [];
+        userRatings.value[userId] = calculateRatingStats(ratings);
+      }
+    });
+
+    await Promise.all(ratingsPromises);
+  } catch (error) {
+    console.error('Error fetching user ratings:', error);
+  }
+});
+
+// Update the getter function
+const getCardRating = (userId: string) => {
+  return userRatings.value[userId]?.average || 0;
+};
+
+const getCardRatingCount = (userId: string) => {
+  return userRatings.value[userId]?.count || 0;
+};
+
+const fetchUserRatings = async () => {
+  if (!props.cardsList.length) return;
+
+  try {
+    const uniqueUserIds = [
+      ...new Set(props.cardsList.map((card) => card.userId)),
+    ];
+
+    const ratingsPromises = uniqueUserIds.map(async (userId) => {
+      const userDocRef = doc($firestore, 'users', userId);
+      const userDoc = await getDoc(userDocRef);
+      if (userDoc.exists()) {
+        const userData = userDoc.data();
+        const ratings = userData.ratings || [];
+        userRatings.value[userId] = calculateAverageRating(ratings);
+      }
+    });
+
+    await Promise.all(ratingsPromises);
+  } catch (error) {
+    console.error('Error fetching user ratings:', error);
   }
 };
 </script>
@@ -228,18 +334,48 @@ const addToFavorites = async (neightbour) => {
 
     &-image {
       border-radius: 50%;
+      border: 1px solid var(--color-gray-light);
       width: 30px;
       height: 30px;
       display: flex;
       justify-content: center;
       align-items: center;
       background-color: var(--color-green);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
     }
 
     &-rating {
       &-value {
         margin-left: 5px;
       }
+    }
+  }
+}
+
+.user-rating {
+  cursor: pointer;
+
+  .clickable {
+    cursor: pointer;
+    color: #ffd700;
+
+    &.fa-regular {
+      color: var(--color-gray-light);
+    }
+  }
+
+  &-value {
+    margin-left: 5px;
+
+    .rating-count {
+      color: var(--color-gray);
+      font-size: 0.9em;
     }
   }
 }

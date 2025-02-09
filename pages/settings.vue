@@ -1,11 +1,14 @@
 <template>
   <div class="settings-container">
     <div v-if="user" class="settings-card">
-      <div class="profile-section">
+      <!-- Profile Section -->
+      <section class="profile-section">
         <div class="profile-image" @click="triggerFileInput">
           <img :src="user.photoURL" :alt="`${user.displayName}'s avatar`" />
           <div class="image-overlay">
-            <i class="fas fa-camera"></i>
+            <i
+              :class="isUploading ? 'fas fa-spinner fa-spin' : 'fas fa-camera'"
+            />
           </div>
           <input
             ref="fileInput"
@@ -24,7 +27,7 @@
               :disabled="!canChangeName"
               @click="isNameModalOpen = true"
             >
-              <i class="fas fa-pencil"></i>
+              <i class="fas fa-pencil" />
               <span v-if="!canChangeName" class="limit-text">{{
                 remainingTime
               }}</span>
@@ -32,54 +35,45 @@
           </div>
           <p class="email">{{ user.email }}</p>
         </div>
-      </div>
+      </section>
 
+      <!-- Settings List -->
       <div class="settings-list">
-        <div class="settings-item" @click="isLocationModalOpen = true">
+        <button class="settings-item" @click="isLocationModalOpen = true">
           <div class="item-content">
-            <i class="fas fa-map-marker-alt"></i>
+            <i class="fas fa-map-marker-alt" />
             <div class="item-text">
               <h3>Default Location</h3>
-              <p>
-                {{
-                  defaultLocation
-                    ? `${defaultLocation.lat}, ${defaultLocation.lon}`
-                    : 'Not set'
-                }}
-              </p>
+              <p>{{ defaultLocation?.address?.name || 'Not set' }}</p>
             </div>
           </div>
-          <i class="fas fa-chevron-right"></i>
-        </div>
+          <i class="fas fa-chevron-right" />
+        </button>
 
-        <div class="settings-item" @click="handleLogout">
+        <button class="settings-item" @click="handleLogout">
           <div class="item-content">
-            <i class="fas fa-sign-out-alt"></i>
+            <i class="fas fa-sign-out-alt" />
             <div class="item-text">
               <h3>Logout</h3>
             </div>
           </div>
-          <i class="fas fa-chevron-right"></i>
-        </div>
+          <i class="fas fa-chevron-right" />
+        </button>
 
-        <div class="settings-item danger" @click="isDeleteModalOpen = true">
+        <button class="settings-item danger" @click="isDeleteModalOpen = true">
           <div class="item-content">
-            <i class="fas fa-trash"></i>
+            <i class="fas fa-trash" />
             <div class="item-text">
               <h3>Delete Account</h3>
             </div>
           </div>
-          <i class="fas fa-chevron-right"></i>
-        </div>
+          <i class="fas fa-chevron-right" />
+        </button>
       </div>
     </div>
 
     <!-- Modals -->
-    <BaseModal
-      v-model="isNameModalOpen"
-      set-yinset-auto
-      title="Change username"
-    >
+    <BaseModal v-model="isNameModalOpen" title="Change username">
       <form class="modal-form" @submit.prevent="handleNameChange">
         <input
           v-model="newDisplayName"
@@ -94,11 +88,7 @@
       <LocationAutocomplete @update:selected-location="handleLocationChange" />
     </BaseModal>
 
-    <BaseModal
-      v-model="isDeleteModalOpen"
-      set-yinset-auto
-      title="Delete account"
-    >
+    <BaseModal v-model="isDeleteModalOpen" title="Delete account">
       <div class="delete-confirmation">
         <p>Type your email to confirm account deletion:</p>
         <input
@@ -107,8 +97,8 @@
           class="material-input"
         />
         <button
-          :disabled="deleteConfirmation !== user.email"
           class="delete-button"
+          :disabled="deleteConfirmation !== user?.email"
           @click="handleDeleteAccount"
         >
           Delete Account
@@ -118,8 +108,10 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script setup lang="ts">
+import { ref, computed, watchEffect } from 'vue';
 import { updateProfile, deleteUser, signOut } from 'firebase/auth';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
 import {
   getStorage,
   ref as storageRef,
@@ -127,95 +119,194 @@ import {
   getDownloadURL,
 } from 'firebase/storage';
 
+// Page metadata
 definePageMeta({
   middleware: 'auth',
 });
 
+// Composables
 const { user } = useAuth();
-const { $auth } = useNuxtApp();
+const { $auth, $firestore } = useNuxtApp();
 const defaultLocation = useState('defaultLocation');
+const { showToast } = useToast();
 
+// Refs
 const fileInput = ref<HTMLInputElement | null>(null);
 const isNameModalOpen = ref(false);
 const isLocationModalOpen = ref(false);
 const isDeleteModalOpen = ref(false);
 const newDisplayName = ref('');
 const deleteConfirmation = ref('');
+const isUploading = ref(false);
 
-// Name change limit handling
-const nameChanges = useState('nameChanges', () => ({
+// State
+const nameChanges = ref<NameChangeLimit>({
   count: 0,
   lastReset: new Date().toISOString(),
-}));
+  nextReset: new Date().toISOString(),
+});
 
-const resetNameChangesIfNeeded = () => {
-  const lastReset = new Date(nameChanges.value.lastReset);
-  const now = new Date();
-  if (now.getDate() !== lastReset.getDate()) {
-    nameChanges.value = {
-      count: 0,
-      lastReset: now.toISOString(),
-    };
-  }
-};
-
+// Computed
 const canChangeName = computed(() => {
-  resetNameChangesIfNeeded();
   return nameChanges.value.count < 2;
 });
 
 const remainingTime = computed(() => {
+  const nextReset = new Date(nameChanges.value.nextReset);
   const now = new Date();
-  const tomorrow = new Date(now);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  tomorrow.setHours(0, 0, 0, 0);
-  const diff = tomorrow.getTime() - now.getTime();
+  const diff = nextReset.getTime() - now.getTime();
+
+  if (diff <= 0) {
+    return '0h 0m';
+  }
+
   const hours = Math.floor(diff / (1000 * 60 * 60));
   const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
   return `${hours}h ${minutes}m`;
 });
 
-// Methods
+const updateNameChangeLimits = async (
+  limits: Omit<NameChangeLimit, 'nextReset'>
+) => {
+  if (!user.value?.uid) return;
+
+  try {
+    const userDocRef = doc($firestore, 'users', user.value.uid);
+
+    // Calculate the next reset time (midnight of the next day from lastReset)
+    const lastReset = new Date(limits.lastReset);
+    const nextReset = new Date(lastReset);
+    nextReset.setDate(lastReset.getDate() + 1);
+    nextReset.setHours(0, 0, 0, 0);
+
+    const updatedLimits = {
+      ...limits,
+      nextReset: nextReset.toISOString(),
+    };
+
+    await setDoc(
+      userDocRef,
+      {
+        nameChangeLimits: updatedLimits,
+      },
+      { merge: true }
+    );
+
+    // Update local state
+    nameChanges.value = updatedLimits;
+  } catch (error) {
+    console.error('Error updating name change limits:', error);
+    showToast('Failed to update name change limits', 'error');
+  }
+};
+
+const checkAndResetNameChanges = async () => {
+  const now = new Date();
+  const nextReset = new Date(nameChanges.value.nextReset);
+
+  if (now.getTime() >= nextReset.getTime()) {
+    const newLimits = {
+      count: 0,
+      lastReset: now.toISOString(),
+    };
+    await updateNameChangeLimits(newLimits);
+    return true;
+  }
+  return false;
+};
+
+// const resetNameChangesIfNeeded = async () => {
+//   const nextReset = new Date(nameChanges.value.nextReset);
+//   const now = new Date();
+
+//   if (now.getTime() >= nextReset.getTime()) {
+//     const newLimits = {
+//       count: 0,
+//       lastReset: now.toISOString(),
+//     };
+//     await updateNameChangeLimits(newLimits);
+//   }
+// };
+
 const triggerFileInput = () => {
   fileInput.value?.click();
 };
 
 const handleImageChange = async (event: Event) => {
   const file = (event.target as HTMLInputElement).files?.[0];
-  if (!file) return;
-
-  const storage = getStorage();
-  const imageRef = storageRef(storage, `users/${user.value.uid}/profile`);
+  if (!file || !user.value?.uid) return;
 
   try {
-    const snapshot = await uploadBytes(imageRef, file);
-    const downloadURL = await getDownloadURL(snapshot.ref);
-    await updateProfile($auth.currentUser, {
-      photoURL: downloadURL,
+    isUploading.value = true;
+    const optimizedImageBlob = await optimizeImageSize(file, 200, 200);
+    const optimizedImageFile = new File([optimizedImageBlob], file.name, {
+      type: 'image/webp',
+      lastModified: Date.now(),
     });
+
+    const storage = getStorage();
+    const imageRef = storageRef(storage, `users/${user.value.uid}/profile`);
+    const snapshot = await uploadBytes(imageRef, optimizedImageFile);
+    const downloadURL = await getDownloadURL(snapshot.ref);
+
+    await updateProfile($auth.currentUser, { photoURL: downloadURL });
+    user.value = { ...user.value, photoURL: downloadURL };
+    showToast('Profile picture updated successfully', 'success');
   } catch (error) {
     console.error('Error updating profile image:', error);
+    showToast('Failed to update profile picture', 'error');
+  } finally {
+    isUploading.value = false;
   }
 };
 
 const handleNameChange = async () => {
-  if (!canChangeName.value || !newDisplayName.value) return;
+  if (!canChangeName.value || !newDisplayName.value || !user.value) return;
 
   try {
+    // Check if we need to reset before processing the name change
+    const wasReset = await checkAndResetNameChanges();
+
+    // If it wasn't reset and we're at the limit, prevent the change
+    if (!wasReset && nameChanges.value.count >= 2) {
+      showToast('Name change limit reached', 'error');
+      return;
+    }
+
     await updateProfile($auth.currentUser, {
       displayName: newDisplayName.value,
     });
-    nameChanges.value.count++;
+    user.value = { ...user.value, displayName: newDisplayName.value };
+
+    const newLimits = {
+      ...nameChanges.value,
+      count: nameChanges.value.count + 1,
+    };
+    await updateNameChangeLimits(newLimits);
+
     isNameModalOpen.value = false;
     newDisplayName.value = '';
+    showToast('Display name updated successfully', 'success');
   } catch (error) {
     console.error('Error updating display name:', error);
+    showToast('Failed to update display name', 'error');
   }
 };
 
-const handleLocationChange = (location: { lat: number; lon: number }) => {
-  defaultLocation.value = location;
-  isLocationModalOpen.value = false;
+const handleLocationChange = async (location: { lat: number; lon: number }) => {
+  if (!user.value?.uid) return;
+
+  try {
+    const userDocRef = doc($firestore, 'users', user.value.uid);
+    await setDoc(userDocRef, { defaultLocation: location }, { merge: true });
+    defaultLocation.value = location;
+    isLocationModalOpen.value = false;
+    showToast('Default location updated', 'success');
+  } catch (error) {
+    console.error('Error updating default location:', error);
+    showToast('Failed to update default location', 'error');
+  }
 };
 
 const handleLogout = async () => {
@@ -224,6 +315,7 @@ const handleLogout = async () => {
     navigateTo('/login');
   } catch (error) {
     console.error('Error signing out:', error);
+    showToast('Failed to sign out', 'error');
   }
 };
 
@@ -232,12 +324,55 @@ const handleDeleteAccount = async () => {
 
   try {
     await deleteUser($auth.currentUser);
-    // Redirect to home page or login page
     navigateTo('/');
+    showToast('Account deleted successfully', 'success');
   } catch (error) {
     console.error('Error deleting account:', error);
+    showToast('Failed to delete account', 'error');
   }
 };
+
+// Watch Effects
+watchEffect(async () => {
+  if (!user.value?.uid) return;
+
+  try {
+    const userDocRef = doc($firestore, 'users', user.value.uid);
+    const userDoc = await getDoc(userDocRef);
+
+    if (userDoc.exists()) {
+      const userData = userDoc.data();
+      defaultLocation.value = userData.defaultLocation ?? null;
+
+      if (userData.nameChangeLimits) {
+        // Check if we need to calculate nextReset for existing data
+        if (!userData.nameChangeLimits.nextReset) {
+          const lastReset = new Date(userData.nameChangeLimits.lastReset);
+          const nextReset = new Date(lastReset);
+          nextReset.setDate(lastReset.getDate() + 1);
+          nextReset.setHours(0, 0, 0, 0);
+
+          await updateNameChangeLimits({
+            count: userData.nameChangeLimits.count,
+            lastReset: userData.nameChangeLimits.lastReset,
+          });
+        } else {
+          nameChanges.value = userData.nameChangeLimits;
+          await checkAndResetNameChanges();
+        }
+      } else {
+        // Initialize limits if they don't exist
+        const initialLimits = {
+          count: 0,
+          lastReset: new Date().toISOString(),
+        };
+        await updateNameChangeLimits(initialLimits);
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching user data:', error);
+  }
+});
 </script>
 
 <style lang="scss" scoped>
@@ -314,7 +449,11 @@ const handleDeleteAccount = async () => {
   }
 
   .email {
+    display: inline-block;
     font-size: 0.9rem;
+    border: 1px solid var(--color-black);
+    border-radius: 20px;
+    padding: 5px 15px;
   }
 }
 
@@ -322,9 +461,12 @@ const handleDeleteAccount = async () => {
   background: transparent;
   padding: 0.5rem;
   width: auto;
+  border: none;
+  cursor: pointer;
 
   &:disabled {
     opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .limit-text {
@@ -340,13 +482,19 @@ const handleDeleteAccount = async () => {
   padding: 1rem 1.5rem;
   cursor: pointer;
   transition: background-color 0.2s;
+  box-sizing: border-box;
+  min-height: 75px;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
 
   &:hover {
     background-color: rgba(0, 0, 0, 0.05);
   }
 
   &.danger {
-    color: #dc3545;
+    color: var(--color-red);
   }
 
   .item-content {
@@ -387,26 +535,47 @@ const handleDeleteAccount = async () => {
   border-radius: 0;
   padding: 0.5rem 0;
   transition: border-color 0.2s;
+  width: 100%;
+  background: transparent;
 
   &:focus {
+    outline: none;
     border-color: var(--color-green);
   }
 }
 
 .delete-confirmation {
   text-align: center;
+  padding: 1rem;
 
   p {
     margin-bottom: 1rem;
+    color: var(--color-gray-dark);
   }
 
   .delete-button {
-    background-color: #dc3545;
+    background-color: var(--color-red);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.75rem 1.5rem;
     margin-top: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s;
 
     &:disabled {
       opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+      opacity: 0.9;
     }
   }
+}
+
+.hidden {
+  display: none;
 }
 </style>

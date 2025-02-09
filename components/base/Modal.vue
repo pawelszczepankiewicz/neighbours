@@ -82,6 +82,8 @@ $modal-padding: 1rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     overflow: auto;
     padding: $modal-padding;
+    display: flex; // Add this
+    flex-direction: column; // Add this
   }
 
   &-title-close {
@@ -106,7 +108,12 @@ $modal-padding: 1rem;
   }
 
   &-content {
+    display: flex;
+    flex-direction: column;
     margin-top: 10px;
+    flex: 1; // Replace height: 100% with flex: 1
+    overflow: auto; // Add this to handle content overflow
+    min-height: 0; // Add this to ensure flex child can shrink
   }
 
   // Transitions

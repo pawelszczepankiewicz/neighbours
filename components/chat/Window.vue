@@ -26,6 +26,20 @@
           placeholder="Type message..."
           :disabled="!user?.uid || !receiverId"
         />
+        <Transition>
+          <ChatEmojiPicker
+            v-if="showEmojiPicker"
+            class="emoji-picker"
+            @on-select-emoji="(emoji) => onSelectEmoji(emoji)"
+          />
+        </Transition>
+        <button
+          type="button"
+          class="emoji-picker-button"
+          @click="showEmojiPicker = true"
+        >
+          <span>🙂</span>
+        </button>
         <button
           type="submit"
           :disabled="!messageText.trim() || !user?.uid || !receiverId"
@@ -50,6 +64,13 @@ const { messages, loading, formatTime, initializeChat, sendMessage } =
   useChats();
 const messageText = ref('');
 const messageList = ref(null);
+
+const showEmojiPicker = ref(false);
+
+function onSelectEmoji(emoji) {
+  showEmojiPicker.value = false;
+  messageText.value += emoji;
+}
 
 watch(
   [() => user.value?.uid, () => props.receiverId],
@@ -82,12 +103,11 @@ async function handleSendMessage() {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .chat-container {
   display: flex;
   flex-direction: column;
   height: 100%;
-  max-height: 80vh;
 }
 
 .messages {
@@ -97,6 +117,8 @@ async function handleSendMessage() {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
 }
 
 .message {
@@ -130,8 +152,8 @@ async function handleSendMessage() {
 }
 
 .input-container {
-  padding: 1rem;
-  border-top: 1px solid #e9ecef;
+  padding-top: 20px;
+  margin-top: auto;
 }
 
 .input-container form {
@@ -159,6 +181,26 @@ button {
 button:disabled {
   background-color: #e9ecef;
   cursor: not-allowed;
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 130px;
+  right: 0;
+  margin: 10px;
+  z-index: 10;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+
+  &-button {
+    width: 40px;
+    background-color: transparent;
+    border: 1px solid var(--color-gray-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
 }
 
 .loading,

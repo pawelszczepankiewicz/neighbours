@@ -11,7 +11,8 @@
     "prepare": "husky",
     "format": "prettier . --check",
     "lint": "eslint .",
-    "p:fix": "prettier . --write && eslint . --fix"
+    "p:fix": "prettier . --write && eslint . --fix",
+    "deploy": "npm run build -- --preset=firebase && firebase deploy"
   },
   "dependencies": {
     "@nuxt/eslint": "^1.0.0",

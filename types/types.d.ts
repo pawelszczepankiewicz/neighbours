@@ -67,3 +67,16 @@ interface FirebaseUser {
   apiKey: string;
   appName: string;
 }
+
+export interface NameChangeLimit {
+  count: number;
+  lastReset: string;
+}
+
+export interface Location {
+  lat: number;
+  lon: number;
+  address: {
+    name: string;
+  };
+}

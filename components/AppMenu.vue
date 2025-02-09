@@ -50,6 +50,7 @@ nav {
   height: 50px;
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  z-index: 10;
 
   ul {
     width: 100%;
@@ -68,7 +69,7 @@ nav {
 
   a {
     text-decoration: none;
-    color: var(--color-balck);
+    color: var(--color-black);
 
     &.active {
       color: var(--color-green);
