@@ -1,12 +1,12 @@
 <template>
   <div class="comment-section-wrapper">
     <ul
-      v-if="currentCardId && curretnCardComments.length > 0"
+      v-if="currentCardId && comments.length > 0"
       ref="commentsContainer"
       class="comments-section"
     >
       <li
-        v-for="comment in curretnCardComments"
+        v-for="comment in comments"
         :key="comment.commentId"
         class="comment-item"
       >
@@ -20,21 +20,39 @@
       </li>
     </ul>
     <div v-else class="no-comments">No comments</div>
+
     <div class="comment-form">
       <form @submit.prevent="handleCommentSubmit">
-        <textarea
-          ref="textareaRef"
-          v-model="newComment"
-          class="comment-input"
-          placeholder="Leave a comment..."
-          rows="1"
-          @input="autoGrow"
-          @keydown.enter.prevent="handleKeyDown"
-        ></textarea>
-        <button type="submit" class="comment-submit">
+        <div class="input-wrapper">
+          <textarea
+            ref="textareaRef"
+            v-model="newComment"
+            class="comment-input"
+            placeholder="Leave a comment..."
+            rows="1"
+            @input="autoGrow"
+            @keydown.enter.prevent="handleKeyDown"
+          ></textarea>
+          <button
+            type="button"
+            class="emoji-button"
+            @click="showEmojiPicker = true"
+          >
+            <span>🙂</span>
+          </button>
+        </div>
+        <button type="submit" class="submit-button">
           <span class="fa-solid fa-paper-plane fa-sm"></span>
         </button>
       </form>
+
+      <Transition>
+        <ChatEmojiPicker
+          v-if="showEmojiPicker"
+          class="emoji-picker"
+          @on-select-emoji="onSelectEmoji"
+        />
+      </Transition>
     </div>
   </div>
 </template>
@@ -59,17 +77,85 @@ const props = defineProps({
   },
 });
 
-const curretnCardComments = ref([]);
+const comments = ref([]);
 const newComment = ref('');
+const showEmojiPicker = ref(false);
 const { $firestore } = useNuxtApp();
 const { user } = useAuth();
 
 const textareaRef = ref<HTMLTextAreaElement | null>(null);
-
 const commentsContainer = ref(null);
 
-// Scroll to bottom whenever comments change
-watch(curretnCardComments, () => {
+const onSelectEmoji = (emoji: string) => {
+  newComment.value += emoji;
+  showEmojiPicker.value = false;
+  nextTick(() => {
+    autoGrow();
+  });
+};
+
+const autoGrow = () => {
+  if (textareaRef.value) {
+    textareaRef.value.style.height = 'auto';
+    textareaRef.value.style.height = `${textareaRef.value.scrollHeight}px`;
+  }
+};
+
+const handleKeyDown = (e: KeyboardEvent) => {
+  if (e.shiftKey) return;
+  handleCommentSubmit();
+};
+
+const handleCommentSubmit = () => {
+  const trimmedComment = newComment.value.trim();
+  if (!trimmedComment) return;
+
+  const comment = {
+    createdAt: Date.now(),
+    comment: trimmedComment,
+    userName: user.value.displayName,
+    userImg: user.value.photoURL,
+  };
+
+  const commentsRef = collection($firestore, 'comments');
+  const offerCommentsRef = doc(commentsRef, props.currentCardId);
+
+  updateDoc(
+    offerCommentsRef,
+    {
+      comments: [...comments.value, comment],
+    },
+    { merge: true }
+  ).catch((error) => {
+    if (error.code === 'not-found') {
+      setDoc(
+        offerCommentsRef,
+        {
+          comments: [comment],
+        },
+        { merge: true }
+      );
+    }
+  });
+
+  newComment.value = '';
+  textareaRef.value!.style.height = 'auto';
+};
+
+watchEffect((onInvalidate) => {
+  if (props.currentCardId) {
+    const unsubscribe = onSnapshot(
+      doc($firestore, 'comments', props.currentCardId),
+      (doc) => {
+        comments.value = doc.data()?.comments || [];
+      }
+    );
+
+    onInvalidate(() => unsubscribe());
+  }
+});
+
+watch(comments, () => {
   nextTick(() => {
     if (commentsContainer.value) {
       commentsContainer.value.scrollTop = commentsContainer.value.scrollHeight;
@@ -77,75 +163,11 @@ watch(curretnCardComments, () => {
   });
 });
 
-const autoGrow = () => {
-  if (textareaRef.value) {
-    textareaRef.value.style.height = 'auto';
-    textareaRef.value.style.height = textareaRef.value.scrollHeight + 'px';
-  }
-};
-
-const handleKeyDown = (e: KeyboardEvent) => {
-  // Allow new line with Shift+Enter
-  if (e.shiftKey) {
-    return;
-  }
-  // Send message on Enter
-  handleCommentSubmit();
-};
-
-watchEffect((onInvalidate) => {
-  if (props.currentCardId) {
-    const commentsRef = doc($firestore, 'comments', props.currentCardId);
-
-    const unsubscribe = onSnapshot(commentsRef, (doc) => {
-      const data = doc.data();
-      curretnCardComments.value = data?.comments || [];
-    });
-
-    onInvalidate(() => unsubscribe());
-  }
-});
-
 onMounted(() => {
   if (commentsContainer.value) {
     commentsContainer.value.scrollTop = commentsContainer.value.scrollHeight;
   }
 });
-
-const handleCommentSubmit = () => {
-  if (newComment.value.trim() !== '') {
-    const comment: OfferComment = {
-      createdAt: Date.now(),
-      comment: newComment.value,
-      userName: user.value.displayName,
-      userImg: user.value.photoURL,
-    };
-
-    const commentsRef = collection($firestore, 'comments');
-    const offerCommentsRef = doc(commentsRef, props.currentCardId);
-    const existingComments = curretnCardComments.value;
-
-    updateDoc(
-      offerCommentsRef,
-      {
-        comments: [...existingComments, comment],
-      },
-      { merge: true }
-    ).catch((error) => {
-      if (error.code === 'not-found') {
-        setDoc(
-          offerCommentsRef,
-          {
-            comments: [comment],
-          },
-          { merge: true }
-        );
-      }
-    });
-
-    newComment.value = '';
-  }
-};
 </script>
 
 <style lang="scss" scoped>
@@ -227,8 +249,7 @@ $transition-duration: 0.3s;
   position: sticky;
   inset: auto 0 10px 0;
   display: flex;
-  justify-content: center;
-  align-items: flex-end; // Changed from center to flex-end
+  flex-direction: column;
   min-height: 30px;
   background-color: var(--color-white);
   border-top: 1px solid var(--color-gray-light);
@@ -237,44 +258,82 @@ $transition-duration: 0.3s;
 
   form {
     display: flex;
-    justify-content: center;
-    align-items: flex-end; // Changed from center to flex-end
-    gap: 5px;
-    margin: 0;
+    gap: 8px;
     width: 100%;
+  }
+
+  .input-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
   }
 
   textarea {
-    box-sizing: border-box;
     width: 100%;
-    min-height: 30px;
+    min-height: 35px;
     max-height: 150px;
+    padding: 8px 40px 8px 12px;
     border: 1px solid var(--color-gray);
-    padding: 5px 10px;
     border-radius: 10px;
-    flex-grow: 1;
     resize: none;
     line-height: 1.5;
-    overflow-y: auto;
+    font-size: 14px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 
-    // Hide scrollbar but keep functionality
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
     &::-webkit-scrollbar {
-      display: none; /* Chrome, Safari and Opera */
+      display: none;
     }
   }
 
-  button {
+  .emoji-button {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--color-gray-light);
+    }
+  }
+
+  .submit-button {
     display: flex;
     justify-content: center;
     align-items: center;
     border: 1px solid var(--color-gray);
     border-radius: 10px;
     width: 35px;
-    height: 35px; // Increased to match textarea height
+    height: 35px;
     background-color: transparent;
-    align-self: flex-end; // Aligns with bottom of textarea
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--color-gray-light);
+    }
   }
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 8px;
+  z-index: 10;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 </style>

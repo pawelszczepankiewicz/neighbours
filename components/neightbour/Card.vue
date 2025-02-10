@@ -5,6 +5,12 @@
       :key="neightbour.id"
       class="neightbours-card"
     >
+      <div v-if="user?.uid === neightbour.userId" class="delete-offer">
+        <i
+          class="fa-solid fa-trash"
+          @click="$emit('delete-card', neightbour)"
+        ></i>
+      </div>
       <div class="user">
         <p class="user-image">
           <img
@@ -16,6 +22,7 @@
         </p>
         <p>{{ neightbour.userName }}</p>
       </div>
+
       <div class="user-rating" @click="rateUser(neightbour)">
         <span
           v-for="n in 5"
@@ -272,7 +279,7 @@ const fetchUserRatings = async () => {
       if (userDoc.exists()) {
         const userData = userDoc.data();
         const ratings = userData.ratings || [];
-        userRatings.value[userId] = calculateAverageRating(ratings);
+        userRatings.value[userId] = calculateRatingStats(ratings);
       }
     });
 
@@ -313,12 +320,19 @@ const fetchUserRatings = async () => {
   gap: 10px;
 }
 
+.delete-offer {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
 .neightbours {
   display: flex;
   flex-direction: column;
   gap: 20px;
 
   &-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;

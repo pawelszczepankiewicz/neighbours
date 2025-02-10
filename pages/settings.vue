@@ -39,6 +39,15 @@
 
       <!-- Settings List -->
       <div class="settings-list">
+        <button class="settings-item" @click="$router.push('/my-offers')">
+          <div class="item-content">
+            <i class="fa-regular fa-folder"></i>
+            <div class="item-text">
+              <h3>My offers</h3>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
         <button class="settings-item" @click="isLocationModalOpen = true">
           <div class="item-content">
             <i class="fas fa-map-marker-alt" />

@@ -20,32 +20,31 @@
 
     <div class="input-container">
       <form @submit.prevent="handleSendMessage">
-        <input
+        <textarea
+          ref="textareaRef"
           v-model="messageText"
-          type="text"
           placeholder="Type message..."
-          :disabled="!user?.uid || !receiverId"
+          :disabled="isInputDisabled"
+          @keydown.enter.exact.prevent="handleSendMessage"
+          @keydown.enter.shift.exact="handleNewLine"
         />
         <Transition>
           <ChatEmojiPicker
             v-if="showEmojiPicker"
             class="emoji-picker"
-            @on-select-emoji="(emoji) => onSelectEmoji(emoji)"
+            @on-select-emoji="onSelectEmoji"
           />
         </Transition>
-        <button
-          type="button"
-          class="emoji-picker-button"
-          @click="showEmojiPicker = true"
-        >
-          <span>🙂</span>
-        </button>
-        <button
-          type="submit"
-          :disabled="!messageText.trim() || !user?.uid || !receiverId"
-        >
-          Send
-        </button>
+        <div class="button-container">
+          <button
+            type="button"
+            class="emoji-picker-button"
+            @click="toggleEmojiPicker"
+          >
+            <span>🙂</span>
+          </button>
+          <button type="submit" :disabled="isSendDisabled">Send</button>
+        </div>
       </form>
     </div>
   </div>
@@ -62,16 +61,57 @@ const props = defineProps({
 const { user } = useAuth();
 const { messages, loading, formatTime, initializeChat, sendMessage } =
   useChats();
+
 const messageText = ref('');
 const messageList = ref(null);
-
+const textareaRef = ref(null);
 const showEmojiPicker = ref(false);
 
-function onSelectEmoji(emoji) {
+const isInputDisabled = computed(() => !user.value?.uid || !props.receiverId);
+const isSendDisabled = computed(
+  () => !messageText.value.trim() || isInputDisabled.value
+);
+
+const toggleEmojiPicker = () => {
+  showEmojiPicker.value = true;
+};
+
+const onSelectEmoji = (emoji) => {
   showEmojiPicker.value = false;
   messageText.value += emoji;
-}
+};
 
+const scrollToBottom = () => {
+  nextTick(() => {
+    if (messageList.value) {
+      messageList.value.scrollTop = messageList.value.scrollHeight;
+    }
+  });
+};
+
+const handleNewLine = () => {
+  const textarea = textareaRef.value;
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  messageText.value =
+    messageText.value.substring(0, start) +
+    '\n' +
+    messageText.value.substring(end);
+
+  nextTick(() => {
+    textarea.selectionStart = textarea.selectionEnd = start + 1;
+  });
+};
+
+const handleSendMessage = async () => {
+  if (isSendDisabled.value) return;
+
+  await sendMessage(messageText.value, props.receiverId);
+  messageText.value = '';
+  scrollToBottom();
+};
+
+// Watchers
 watch(
   [() => user.value?.uid, () => props.receiverId],
   async ([userId, newReceiverId]) => {
@@ -88,19 +128,14 @@ watch(messages, () => {
   }
 });
 
-function scrollToBottom() {
+watch(messageText, () => {
   nextTick(() => {
-    if (messageList.value) {
-      messageList.value.scrollTop = messageList.value.scrollHeight;
+    if (textareaRef.value) {
+      textareaRef.value.style.height = 'auto';
+      textareaRef.value.style.height = `${textareaRef.value.scrollHeight}px`;
     }
   });
-}
-
-async function handleSendMessage() {
-  await sendMessage(messageText.value, props.receiverId);
-  messageText.value = '';
-  scrollToBottom();
-}
+});
 </script>
 
 <style lang="scss" scoped>
@@ -126,61 +161,70 @@ async function handleSendMessage() {
   padding: 0.5rem 1rem;
   border-radius: 1rem;
   word-break: break-word;
-}
 
-.message-text {
-  display: block;
-}
+  &-text {
+    display: block;
+  }
 
-.message-time {
-  display: block;
-  font-size: 0.75rem;
-  opacity: 0.7;
-  margin-top: 0.25rem;
+  &-time {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 0.25rem;
+  }
 }
 
 .sent {
   align-self: flex-end;
-  background-color: #007aff;
-  color: white;
+  background-color: var(--color-blue);
+  color: var(--color-white);
 }
 
 .received {
   align-self: flex-start;
-  background-color: #e9ecef;
-  color: black;
+  background-color: var(--color-gray-light);
+  color: var(--color-black);
 }
 
 .input-container {
   padding-top: 20px;
   margin-top: auto;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    max-height: 150px;
+    padding: 12px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 10px;
+    resize: none;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-y: auto;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-blue);
+    }
+
+    &:disabled {
+      background-color: var(--color-gray-light);
+      cursor: not-allowed;
+    }
+  }
 }
 
-.input-container form {
+.button-container {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-input {
-  flex: 1;
-  padding: 0.5rem;
-  border: 1px solid #e9ecef;
-  border-radius: 0.5rem;
-}
-
-button {
-  padding: 0.5rem 1rem;
-  background-color: #007aff;
-  color: white;
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-button:disabled {
-  background-color: #e9ecef;
-  cursor: not-allowed;
+  gap: 8px;
+  align-self: flex-end;
 }
 
 .emoji-picker {
@@ -191,22 +235,52 @@ button:disabled {
   z-index: 10;
   background-color: var(--color-white);
   border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
   &-button {
     width: 40px;
+    height: 40px;
     background-color: transparent;
     border: 1px solid var(--color-gray-light);
+    border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    padding: 0;
+
+    &:hover {
+      background-color: var(--color-gray-light);
+    }
+  }
+}
+
+button {
+  height: 40px;
+  padding: 0 16px;
+  background-color: var(--color-green);
+  color: var(--color-white);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-green-light);
+  }
+
+  &:disabled {
+    background-color: var(--color-gray-light);
+    cursor: not-allowed;
   }
 }
 
 .loading,
 .no-messages {
   text-align: center;
-  color: #6c757d;
+  color: var(--color-gray);
   padding: 1rem;
 }
 </style>
