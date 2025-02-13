@@ -8,11 +8,23 @@
       <div
         v-for="(chat, uid) in chats"
         :key="uid"
-        :class="['chat-item', { unread: chat.isUnread }]"
+        :class="[
+          'chat-item',
+          {
+            unread: chat.isUnread,
+            'is-friend': friendsList.includes(uid),
+          },
+        ]"
         @click="handleChatSelect(uid)"
       >
         <div class="chat-info">
-          <div class="chat-name">{{ chat.recipientName || 'Anonymous' }}</div>
+          <div class="chat-name">
+            {{ chat.recipientName || 'Anonymous' }}
+            <span v-if="friendsList.includes(uid)" class="friend-badge">
+              <span class="fa-solid fa-user-check"></span>
+              Friend
+            </span>
+          </div>
           <div class="last-message">
             {{ chat.lastMessage?.text || 'No messages' }}
           </div>
@@ -26,15 +38,39 @@
 </template>
 
 <script setup>
-// const { user } = useAuth();
+import { ref, onMounted } from 'vue';
+import { doc, getDoc } from 'firebase/firestore';
+
+const { user } = useAuth();
 const { chats, loading, formatTime, markAsRead } = useChats();
+const { $firestore } = useNuxtApp();
 const emit = defineEmits(['select-chat']);
+
+const friendsList = ref([]);
+
+async function fetchFriendsList() {
+  if (!user.value?.uid) return;
+
+  try {
+    const userRef = doc($firestore, 'users', user.value.uid);
+    const userDoc = await getDoc(userRef);
+
+    if (userDoc.exists()) {
+      friendsList.value = userDoc.data().friends || [];
+    }
+  } catch (error) {
+    console.error('Error fetching friends list:', error);
+  }
+}
 
 async function handleChatSelect(uid) {
   await markAsRead(uid);
   emit('select-chat', uid);
 }
+
+onMounted(fetchFriendsList);
 </script>
+
 <style scoped>
 .chat-item.unread {
   background-color: #e3f2fd;
@@ -43,6 +79,10 @@ async function handleChatSelect(uid) {
 
 .chat-item.unread .last-message {
   color: var(--color-green);
+}
+
+.chat-item.is-friend {
+  border-color: var(--color-blue);
 }
 
 .chat-list {
@@ -58,10 +98,14 @@ async function handleChatSelect(uid) {
   cursor: pointer;
   display: flex;
   justify-content: space-between;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .chat-item:hover {
   background-color: #f8f9fa;
+  transform: translateY(-1px);
 }
 
 .chat-info {
@@ -72,6 +116,21 @@ async function handleChatSelect(uid) {
 .chat-name {
   font-weight: 600;
   margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.friend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--color-blue);
+  background-color: var(--color-blue-light);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: normal;
 }
 
 .last-message {

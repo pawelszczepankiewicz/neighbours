@@ -48,6 +48,15 @@
           </div>
           <i class="fas fa-chevron-right" />
         </button>
+        <button class="settings-item" @click="$router.push('/friends')">
+          <div class="item-content">
+            <i class="fa-solid fa-user-group"></i>
+            <div class="item-text">
+              <h3>Friends</h3>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
         <button class="settings-item" @click="isLocationModalOpen = true">
           <div class="item-content">
             <i class="fas fa-map-marker-alt" />
@@ -248,7 +257,7 @@ const handleImageChange = async (event: Event) => {
 
   try {
     isUploading.value = true;
-    const optimizedImageBlob = await optimizeImageSize(file, 200, 200);
+    const optimizedImageBlob = await optimizeImageSize(file, 1000, 1000);
     const optimizedImageFile = new File([optimizedImageBlob], file.name, {
       type: 'image/webp',
       lastModified: Date.now(),

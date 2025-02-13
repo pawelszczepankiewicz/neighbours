@@ -1,11 +1,33 @@
+<!-- NeighborhoodCards.vue -->
 <template>
   <section v-if="cardsList.length > 0" class="neightbours">
+    <div class="categories-filter">
+      <button
+        class="category-btn"
+        :class="{ active: !selectedCategory }"
+        @click="selectedCategory = null"
+      >
+        All
+      </button>
+      <button
+        v-for="category in uniqueCategories"
+        :key="category"
+        class="category-btn"
+        :class="{ active: selectedCategory === category }"
+        @click="selectedCategory = category"
+      >
+        {{ category }}
+      </button>
+    </div>
     <div
-      v-for="neightbour in cardsList"
+      v-for="neightbour in filteredCards"
       :key="neightbour.id"
       class="neightbours-card"
     >
-      <div v-if="user?.uid === neightbour.userId" class="delete-offer">
+      <div
+        v-if="user?.uid === neightbour.userId && $route.path === '/my-offers'"
+        class="delete-offer"
+      >
         <i
           class="fa-solid fa-trash"
           @click="$emit('delete-card', neightbour)"
@@ -17,10 +39,25 @@
             v-if="neightbour.photoURL"
             :src="neightbour.photoURL"
             alt="User Image"
+            class="cursor-pointer"
+            @click="handleImageClick(neightbour.photoURL)"
           />
           <span v-else class="fa-regular fa-user"></span>
         </p>
-        <p>{{ neightbour.userName }}</p>
+        <p
+          class="username-container"
+          @click="showFriendConfirmation(neightbour)"
+        >
+          <span class="username">{{ neightbour.userName }}</span>
+          <span
+            :class="[
+              'friend-icon',
+              isFriendsList.includes(neightbour.userId)
+                ? 'fa-solid fa-user-check'
+                : 'fa-solid fa-user-plus',
+            ]"
+          ></span>
+        </p>
       </div>
 
       <div class="user-rating" @click="rateUser(neightbour)">
@@ -41,6 +78,7 @@
           >
         </span>
       </div>
+
       <h2>{{ neightbour.title }}</h2>
       <div>
         <p class="category">{{ neightbour.category ?? 'no category' }}</p>
@@ -51,6 +89,7 @@
         &#x2022;
         <p>{{ getDistance(neightbour.location) ?? 'select a location' }}</p>
       </div>
+
       <div class="interactions">
         <div @click="handleLikeClick(neightbour)">
           <span
@@ -86,12 +125,15 @@
         </div>
       </div>
     </div>
+
+    <!-- All Modals -->
     <BaseModal v-model="isCommentsModalOpen" @closed="handleModalClose">
       <NeightbourComments
         :current-card="currentCardList"
         :current-card-id="currentCardId"
       />
     </BaseModal>
+
     <BaseModal
       v-model="isRatingModalOpen"
       set-yinset-auto
@@ -105,6 +147,42 @@
         @rating-updated="fetchUserRatings"
       />
     </BaseModal>
+
+    <BaseModal
+      v-model="isImageModalOpen"
+      set-yinset-auto
+      @closed="selectedImage = ''"
+    >
+      <div class="enlarged-image-container">
+        <img
+          :src="selectedImage"
+          alt="Enlarged user image"
+          class="enlarged-image"
+        />
+      </div>
+    </BaseModal>
+
+    <BaseModal v-model="isFriendModalOpen" title="Friend Request">
+      <div class="friend-confirmation">
+        <p>
+          Are you sure you want to {{ isFriend ? 'remove' : 'add' }}
+          <strong>{{ friendToToggle?.userName }}</strong>
+          {{ isFriend ? 'from' : 'to' }} your friends list?
+        </p>
+        <div class="modal-actions">
+          <button class="cancel-btn" @click="isFriendModalOpen = false">
+            Cancel
+          </button>
+          <button
+            class="confirm-btn"
+            :class="{ 'remove-btn': isFriend }"
+            @click="confirmToggleFriend"
+          >
+            {{ isFriend ? 'Remove Friend' : 'Add Friend' }}
+          </button>
+        </div>
+      </div>
+    </BaseModal>
   </section>
 
   <section v-else class="start-search">
@@ -114,7 +192,15 @@
 </template>
 
 <script lang="ts" setup>
-import { getDoc, doc, setDoc, updateDoc } from 'firebase/firestore';
+import { ref, computed, onMounted } from 'vue';
+import {
+  getDoc,
+  doc,
+  setDoc,
+  updateDoc,
+  arrayRemove,
+  arrayUnion,
+} from 'firebase/firestore';
 
 const props = defineProps({
   cardsList: {
@@ -130,40 +216,120 @@ const receiverId = useState('receiverId');
 const { showChatModal } = useUi();
 const { $firestore } = useNuxtApp();
 
+// Refs for modals and states
 const currentCardId = ref(null);
-
 const isCommentsModalOpen = ref(false);
 const isRatingModalOpen = ref(false);
+const isImageModalOpen = ref(false);
+const selectedImage = ref('');
+const isFriendModalOpen = ref(false);
+const friendToToggle = ref(null);
+const isFriendRequestLoading = ref(false);
+const isFriendsList = ref([]);
 
+// Add to refs section
+const selectedCategory = ref(null);
+
+// Add to computed section
+const uniqueCategories = computed(() => {
+  return [...new Set(props.cardsList.map((card) => card.category))].filter(
+    Boolean
+  );
+});
+
+const filteredCards = computed(() => {
+  if (!selectedCategory.value) return props.cardsList;
+  return props.cardsList.filter(
+    (card) => card.category === selectedCategory.value
+  );
+});
+
+// Computed
 const currentCardList = computed(() => {
   return props.cardsList.find((card) => card.id === currentCardId.value);
 });
 
+const isFriend = computed(() => {
+  if (!friendToToggle.value || !user.value?.uid) return false;
+  return isFriendsList.value.includes(friendToToggle.value.userId);
+});
+
+// Image handling
+const handleImageClick = (imageUrl: string) => {
+  selectedImage.value = imageUrl;
+  isImageModalOpen.value = true;
+};
+
+// Friend management
+const showFriendConfirmation = (neightbour) => {
+  friendToToggle.value = neightbour;
+  isFriendModalOpen.value = true;
+};
+
+const confirmToggleFriend = async () => {
+  if (!friendToToggle.value || !user.value?.uid || isFriendRequestLoading.value)
+    return;
+
+  try {
+    isFriendRequestLoading.value = true;
+    const userRef = doc($firestore, 'users', user.value.uid);
+    const userDoc = await getDoc(userRef);
+
+    if (!userDoc.exists()) {
+      await setDoc(userRef, {
+        friends: [friendToToggle.value.userId],
+      });
+      isFriendsList.value = [friendToToggle.value.userId];
+    } else {
+      const isFriendVal = isFriend.value;
+      await updateDoc(userRef, {
+        friends: isFriendVal
+          ? arrayRemove(friendToToggle.value.userId)
+          : arrayUnion(friendToToggle.value.userId),
+      });
+
+      if (isFriendVal) {
+        isFriendsList.value = isFriendsList.value.filter(
+          (id) => id !== friendToToggle.value.userId
+        );
+      } else {
+        isFriendsList.value.push(friendToToggle.value.userId);
+      }
+    }
+
+    isFriendModalOpen.value = false;
+    friendToToggle.value = null;
+  } catch (error) {
+    console.error('Error toggling friend:', error);
+  } finally {
+    isFriendRequestLoading.value = false;
+  }
+};
+
+// Ratings
 const rateUser = (neightbour) => {
   currentCardId.value = neightbour.id;
   isRatingModalOpen.value = true;
 };
 
+// Likes
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
   const newLikes = neightbour.likes.includes(user.value?.uid)
     ? neightbour.likes.filter((id) => id !== user.value?.uid)
     : [...neightbour.likes, user.value?.uid];
 
-  // Update local state immediately
   neightbour.likes = newLikes;
-
-  // Then update Firebase
-  await updateDoc(offerRef, {
-    likes: newLikes,
-  });
+  await updateDoc(offerRef, { likes: newLikes });
 };
 
+// Chat
 const setCurrentChat = (neightbour) => {
   receiverId.value = neightbour.userId;
   showChatModal();
 };
 
+// Comments
 const showComments = (neightbour) => {
   currentCardId.value = neightbour.id;
   isCommentsModalOpen.value = true;
@@ -173,6 +339,7 @@ const handleModalClose = () => {
   currentCardId.value = null;
 };
 
+// Distance calculation
 const getDistance = (location) => {
   if (
     selectedLocation.value?.lat &&
@@ -191,8 +358,8 @@ const getDistance = (location) => {
   }
 };
 
+// Favorites
 const addToFavorites = async (neightbour) => {
-  const { $firestore } = useNuxtApp();
   const docRef = doc($firestore, 'users', user.value.uid);
   const docSnap = await getDoc(docRef);
   if (docSnap.exists()) {
@@ -213,15 +380,14 @@ const addToFavorites = async (neightbour) => {
   }
 };
 
+// Ratings management
 interface UserRatingsData {
   average: number;
   count: number;
 }
 
-// Update the userRatings ref to store both average and count
 const userRatings = ref<{ [key: string]: UserRatingsData }>({});
 
-// Update the calculate function to return both values
 const calculateRatingStats = (ratings: Rating[]) => {
   if (!ratings || ratings.length === 0) return { average: 0, count: 0 };
   const sum = ratings.reduce((acc, curr) => acc + curr.rating, 0);
@@ -231,32 +397,6 @@ const calculateRatingStats = (ratings: Rating[]) => {
   };
 };
 
-// Update the fetch function
-watchEffect(async () => {
-  if (!props.cardsList.length) return;
-
-  try {
-    const uniqueUserIds = [
-      ...new Set(props.cardsList.map((card) => card.userId)),
-    ];
-
-    const ratingsPromises = uniqueUserIds.map(async (userId) => {
-      const userDocRef = doc($firestore, 'users', userId);
-      const userDoc = await getDoc(userDocRef);
-      if (userDoc.exists()) {
-        const userData = userDoc.data();
-        const ratings = userData.ratings || [];
-        userRatings.value[userId] = calculateRatingStats(ratings);
-      }
-    });
-
-    await Promise.all(ratingsPromises);
-  } catch (error) {
-    console.error('Error fetching user ratings:', error);
-  }
-});
-
-// Update the getter function
 const getCardRating = (userId: string) => {
   return userRatings.value[userId]?.average || 0;
 };
@@ -272,7 +412,6 @@ const fetchUserRatings = async () => {
     const uniqueUserIds = [
       ...new Set(props.cardsList.map((card) => card.userId)),
     ];
-
     const ratingsPromises = uniqueUserIds.map(async (userId) => {
       const userDocRef = doc($firestore, 'users', userId);
       const userDoc = await getDoc(userDocRef);
@@ -288,6 +427,23 @@ const fetchUserRatings = async () => {
     console.error('Error fetching user ratings:', error);
   }
 };
+
+// Initial setup
+onMounted(async () => {
+  if (user.value?.uid) {
+    const userDoc = await getDoc(doc($firestore, 'users', user.value.uid));
+    if (userDoc.exists()) {
+      isFriendsList.value = userDoc.data().friends || [];
+    }
+  }
+});
+
+// Watch for cards list changes to update ratings
+watchEffect(async () => {
+  if (props.cardsList.length) {
+    await fetchUserRatings();
+  }
+});
 </script>
 
 <style lang="scss" scoped>
@@ -299,6 +455,83 @@ const fetchUserRatings = async () => {
   gap: 10px;
   text-align: center;
   height: 80vh;
+}
+
+.username-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-gray-light);
+  }
+
+  .username {
+    font-weight: 500;
+  }
+
+  .friend-icon {
+    font-size: 14px;
+    color: var(--color-blue);
+  }
+}
+
+.friend-confirmation {
+  padding: 20px;
+
+  p {
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+
+  button {
+    width: auto;
+  }
+
+  .cancel-btn {
+    background-color: transparent;
+    color: var(--color-gray);
+
+    &:hover {
+      background-color: var(--color-gray-light);
+    }
+  }
+
+  .confirm-btn {
+    background-color: var(--color-green);
+
+    &.remove-btn {
+      background-color: var(--color-red);
+    }
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.enlarged-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.enlarged-image {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .category {
@@ -361,6 +594,12 @@ const fetchUserRatings = async () => {
         height: 100%;
         object-fit: cover;
         border-radius: 50%;
+        transition: transform 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+          transform: scale(1.05);
+        }
       }
     }
 
@@ -427,5 +666,41 @@ const fetchUserRatings = async () => {
 
 .liked {
   color: var(--color-blue);
+}
+
+.categories-filter {
+  display: flex;
+  gap: 8px;
+  padding: 0 4px 0 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.category-btn {
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: var(--color-gray-light);
+  color: var(--color-black);
+  width: auto;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-blue-light);
+    color: var(--color-blue);
+  }
+
+  &.active {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+  }
 }
 </style>
