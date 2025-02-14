@@ -1,10 +1,7 @@
 <template>
   <section>
     <h2>Favorites</h2>
-    <NeightbourCards
-      v-if="myFavourites.length > 0"
-      :cards-list="myFavourites"
-    />
+    <NeighborsCards v-if="myFavourites.length > 0" :cards-list="myFavourites" />
     <div v-else>No favs now</div>
   </section>
 </template>

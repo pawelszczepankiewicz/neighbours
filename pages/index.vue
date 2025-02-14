@@ -1,6 +1,6 @@
 <template>
   <div>
-    <NeightbourCards :cards-list="offers" />
+    <NeighborsCards :cards-list="offers" />
 
     <!-- Load More button -->
     <div class="flex justify-center mt-4">

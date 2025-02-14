@@ -132,7 +132,7 @@
       title="Comments"
       @closed="handleModalClose"
     >
-      <NeightbourComments
+      <NeighborsComments
         :current-card="currentCardList"
         :current-card-id="currentCardId"
       />
@@ -144,7 +144,7 @@
       title="Submit rating"
       @closed="handleModalClose"
     >
-      <NeightbourRating
+      <NeighborsRating
         :user-id="currentCardList.userId"
         :user-name="currentCardList.userName"
         @close="isRatingModalOpen = false"

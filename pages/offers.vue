@@ -1,7 +1,7 @@
 <template>
   <section>
     <h2>Add offer</h2>
-    <NeightbourAddForm />
+    <NeighborsAddForm />
   </section>
 </template>
 

@@ -2,7 +2,7 @@
   <div class="my-offers">
     <h2>My Offers</h2>
 
-    <NeightbourCards
+    <NeighborsCards
       :cards-list="offers"
       @delete-card="showDeleteConfirmation"
     />
