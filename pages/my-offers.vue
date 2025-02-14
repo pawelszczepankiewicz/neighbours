@@ -2,7 +2,7 @@
   <div class="my-offers">
     <h2>My Offers</h2>
 
-    <NeightbourCard
+    <NeightbourCards
       :cards-list="offers"
       @delete-card="showDeleteConfirmation"
     />
@@ -46,6 +46,7 @@ import {
   orderBy,
   doc,
   writeBatch,
+  serverTimestamp,
 } from 'firebase/firestore';
 
 definePageMeta({
@@ -68,6 +69,8 @@ const fetchMyOffers = async () => {
     const q = query(
       offersRef,
       where('userId', '==', user.value?.uid),
+      where('archived', '!=', true),
+      orderBy('archived'),
       orderBy('createdAt', 'desc')
     );
 
@@ -112,8 +115,11 @@ const confirmDelete = async () => {
     // Create a batch for atomic operations
     const batch = writeBatch($firestore);
 
-    // Delete the offer
-    batch.delete(offerRef);
+    // Set archived field to true instead of deleting
+    batch.update(offerRef, {
+      archived: true,
+      archivedAt: serverTimestamp(), // Optional: track when it was archived
+    });
 
     // Remove the offer from users' favorites
     usersWithFavorites.forEach((userDoc) => {
@@ -132,11 +138,11 @@ const confirmDelete = async () => {
       (offer) => offer.id !== offerToDelete.value
     );
 
-    showToast('Offer deleted successfully', 'success');
+    showToast('Offer archived successfully', 'success');
     handleModalClose();
   } catch (error) {
-    console.error('Error deleting offer:', error);
-    showToast('Error deleting offer', 'error');
+    console.error('Error archiving offer:', error);
+    showToast('Error archiving offer', 'error');
   } finally {
     loading.value = false;
   }

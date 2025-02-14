@@ -28,11 +28,13 @@ export const useFavorites = () => {
           offersUnsubscribe = onSnapshot(
             query(offersRef, where('__name__', 'in', favoriteIds)),
             (snapshot) => {
-              myFavourites.value = snapshot.docs.map((doc) => ({
-                ...doc.data(),
-                id: doc.id,
-                isFavorite: favoriteIds.includes(doc.id),
-              }));
+              myFavourites.value = snapshot.docs
+                .filter((doc) => !doc.data().archived) // Filter out archived offers in memory
+                .map((doc) => ({
+                  ...doc.data(),
+                  id: doc.id,
+                  isFavorite: favoriteIds.includes(doc.id),
+                }));
               loading.value = false;
             },
             (error) => {

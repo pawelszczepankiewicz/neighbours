@@ -257,7 +257,7 @@ const handleImageChange = async (event: Event) => {
 
   try {
     isUploading.value = true;
-    const optimizedImageBlob = await optimizeImageSize(file, 1000, 1000);
+    const optimizedImageBlob = await optimizeImageSize(file, 500, 500);
     const optimizedImageFile = new File([optimizedImageBlob], file.name, {
       type: 'image/webp',
       lastModified: Date.now(),

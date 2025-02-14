@@ -1,4 +1,3 @@
-<!-- NeighborhoodCards.vue -->
 <template>
   <section v-if="cardsList.length > 0" class="neightbours">
     <div class="categories-filter">
@@ -44,18 +43,17 @@
           />
           <span v-else class="fa-regular fa-user"></span>
         </p>
-        <p
-          class="username-container"
-          @click="showFriendConfirmation(neightbour)"
-        >
+        <p class="username-container">
           <span class="username">{{ neightbour.userName }}</span>
           <span
+            v-if="neightbour.userId !== user?.uid"
             :class="[
               'friend-icon',
               isFriendsList.includes(neightbour.userId)
                 ? 'fa-solid fa-user-check'
                 : 'fa-solid fa-user-plus',
             ]"
+            @click="showFriendConfirmation(neightbour)"
           ></span>
         </p>
       </div>
@@ -91,7 +89,10 @@
       </div>
 
       <div class="interactions">
-        <div @click="handleLikeClick(neightbour)">
+        <div
+          v-if="neightbour.userId !== user?.uid"
+          @click="handleLikeClick(neightbour)"
+        >
           <span
             :class="[
               'fa-regular fa-thumbs-up fa-lg',
@@ -106,7 +107,7 @@
             @click="showComments(neightbour)"
           ></span>
         </div>
-        <div style="margin-left: auto">
+        <div v-if="neightbour.userId !== user?.uid" style="margin-left: auto">
           <span
             :class="[
               'fa-regular',
@@ -117,7 +118,7 @@
             @click="addToFavorites(neightbour)"
           ></span>
         </div>
-        <div>
+        <div v-if="neightbour.userId !== user?.uid">
           <span
             class="fa-regular fa-comments fa-lg"
             @click="setCurrentChat(neightbour)"
@@ -126,8 +127,11 @@
       </div>
     </div>
 
-    <!-- All Modals -->
-    <BaseModal v-model="isCommentsModalOpen" @closed="handleModalClose">
+    <BaseModal
+      v-model="isCommentsModalOpen"
+      title="Comments"
+      @closed="handleModalClose"
+    >
       <NeightbourComments
         :current-card="currentCardList"
         :current-card-id="currentCardId"
@@ -347,14 +351,14 @@ const getDistance = (location) => {
     location.lat &&
     location.lon
   ) {
-    return (
-      calculateDistance(
-        selectedLocation.value.lat,
-        selectedLocation.value.lon,
-        location.lat,
-        location.lon
-      ) + ' km'
+    const distance = calculateDistance(
+      selectedLocation.value.lat,
+      selectedLocation.value.lon,
+      location.lat,
+      location.lon
     );
+
+    return distance == 0 ? 'Nearby' : distance + ' km';
   }
 };
 

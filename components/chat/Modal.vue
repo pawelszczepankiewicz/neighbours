@@ -1,5 +1,9 @@
 <template>
-  <BaseModal v-model="isChatModalVisible" @closed="handleModalClose">
+  <BaseModal
+    v-model="isChatModalVisible"
+    title="Chat"
+    @closed="handleModalClose"
+  >
     <ChatWindow :receiver-id="receiverId" />
   </BaseModal>
 </template>

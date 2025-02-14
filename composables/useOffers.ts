@@ -40,7 +40,7 @@ const fetchNearbyOffers = async (
   centerLat,
   centerLon,
   radiusKm,
-  limitCount = 5,
+  limitCount = 1000,
   lastDoc = null
 ) => {
   const { minLat, maxLat } = calculateBoundingBox(
@@ -55,14 +55,18 @@ const fetchNearbyOffers = async (
   if (radiusKm === Infinity) {
     baseQuery = query(
       offersRef,
+      where('archived', '!=', true),
+      orderBy('archived'),
       orderBy('createdAt', 'desc'),
       limit(limitCount)
     );
   } else {
     baseQuery = query(
       offersRef,
+      where('archived', '!=', true),
       where('location.lat', '>=', minLat.toString()),
       where('location.lat', '<=', maxLat.toString()),
+      orderBy('archived'),
       orderBy('location.lat'),
       orderBy('createdAt', 'desc'),
       limit(limitCount)
@@ -120,8 +124,7 @@ export const useOffers = () => {
         $firestore,
         userLat,
         userLon,
-        radiusKm,
-        5
+        radiusKm
       );
 
       offers.value = result.offers;

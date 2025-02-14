@@ -92,6 +92,7 @@ onMounted(fetchFriendsList);
 }
 
 .chat-item {
+  position: relative;
   padding: 1rem;
   border: 1px solid var(--color-gray-light);
   border-radius: 10px;
@@ -122,6 +123,9 @@ onMounted(fetchFriendsList);
 }
 
 .friend-badge {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -134,11 +138,12 @@ onMounted(fetchFriendsList);
 }
 
 .last-message {
-  color: #6c757d;
+  color: var(--color-gray);
   font-size: 0.875rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-right: 20px;
 }
 
 .chat-time {
