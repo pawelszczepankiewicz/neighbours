@@ -25,6 +25,13 @@
       </p>
     </div>
     <div class="form-group">
+      <label>Location</label>
+      <LocationAutocomplete @update:selected-location="setOfferLocation" />
+      <p v-if="errors.locationError" class="error">
+        {{ errors.locationError }}
+      </p>
+    </div>
+    <div class="form-group">
       <label for="category">Category</label>
       <select
         id="category"
@@ -43,12 +50,42 @@
       </select>
     </div>
     <div class="form-group">
-      <label>Location</label>
-      <LocationAutocomplete @update:selected-location="setOfferLocation" />
-      <p v-if="errors.locationError" class="error">
-        {{ errors.locationError }}
-      </p>
+      <label for="category">Duration</label>
+      <select
+        id="category"
+        v-model="formData.duration"
+        required
+        class="category-select"
+      >
+        <option value="" disabled>Choose duration</option>
+        <option
+          v-for="duration in durations"
+          :key="duration.label"
+          :value="duration.value"
+        >
+          {{ duration.label }}
+        </option>
+      </select>
     </div>
+    <div class="form-group">
+      <label for="category">Number of participants</label>
+      <select
+        id="category"
+        v-model="formData.participants"
+        required
+        class="category-select"
+      >
+        <option value="" disabled>Choose how many participants</option>
+        <option
+          v-for="participant in participants"
+          :key="participant.label"
+          :value="participant.value"
+        >
+          {{ participant.label }}
+        </option>
+      </select>
+    </div>
+
     <button type="submit" class="submit-btn">Add Offer</button>
   </form>
 </template>
@@ -73,12 +110,50 @@ const categories = [
   'Volunteer Opportunities',
 ];
 
+const durations = [
+  { label: '1 hour', value: 1 },
+  { label: '2 hours', value: 2 },
+  { label: '3 hours', value: 3 },
+  { label: '4 hours', value: 4 },
+  { label: '5 hours', value: 5 },
+  { label: '6 hours', value: 6 },
+  { label: '7 hours', value: 7 },
+  { label: '8 hours', value: 8 },
+  { label: '9 hours', value: 9 },
+  { label: '10 hours', value: 10 },
+  { label: '11 hours', value: 11 },
+  { label: '12 hours', value: 12 },
+  { label: '1 day', value: 24 },
+  { label: '3 days', value: 72 },
+  { label: '7 days', value: 168 },
+];
+
+const participants = [
+  { label: '1 person', value: 1 },
+  { label: '2 people', value: 2 },
+  { label: '3 people', value: 3 },
+  { label: '4 people', value: 4 },
+  { label: '5 people', value: 5 },
+  { label: '6 people', value: 6 },
+  { label: '7 people', value: 7 },
+  { label: '8 people', value: 8 },
+  { label: '9 people', value: 9 },
+  { label: '10 people', value: 10 },
+  { label: '20 people', value: 10 },
+  { label: '30 people', value: 10 },
+  { label: '50 people', value: 10 },
+  { label: '75 people', value: 10 },
+  { label: '100 people', value: 100 },
+];
+
 const formData = reactive({
   title: '',
   description: '',
   location: null,
   category: '',
   userImg: '',
+  duration: '',
+  participants: '',
 });
 
 const errors = ref({
@@ -100,7 +175,7 @@ const handleSubmit = async () => {
 
   const finalOfferData: Offer = {
     userId: user.value.uid,
-    userName: user.value.displayName,
+    userName: user.value.displayName ?? 'Anonymous',
     photoURL: user.value.photoURL,
     likes: [],
     createdAt: Date.now(),

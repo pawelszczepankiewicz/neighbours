@@ -157,6 +157,6 @@ onMounted(fetchFriendsList);
 .no-chats {
   padding: 1rem;
   text-align: center;
-  color: #6c757d;
+  color: var(--color-gray);
 }
 </style>

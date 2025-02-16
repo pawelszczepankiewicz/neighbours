@@ -2,7 +2,7 @@
   <section>
     <h2>Favorites</h2>
     <NeighborsCards v-if="myFavourites.length > 0" :cards-list="myFavourites" />
-    <div v-else>No favs now</div>
+    <div v-else class="no-favs">No favs now</div>
   </section>
 </template>
 
@@ -27,5 +27,11 @@ watch(
 <style lang="scss" scoped>
 h2 {
   margin: 0 0 10px 0;
+}
+
+.no-favs {
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-gray);
 }
 </style>

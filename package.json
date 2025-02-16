@@ -12,15 +12,19 @@
     "format": "prettier . --check",
     "lint": "eslint .",
     "p:fix": "prettier . --write && eslint . --fix",
-    "deploy": "npm run build -- --preset=firebase && firebase deploy"
+    "deploy": "npm run build -- --preset=firebase && firebase deploy",
+    "android": "nuxt generate && npx cap sync && npx cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.1",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
     "@capacitor/core": "^7.0.1",
     "@nuxt/eslint": "^1.0.0",
+    "@nuxtjs/i18n": "^9.2.0",
     "axios": "^1.7.9",
     "eslint": "^9.19.0",
-    "firebase": "^11.2.0",
+    "firebase": "^11.3.1",
     "firebase-functions": "^6.3.1",
     "nuxt": "^3.15.4",
     "prettier": "^3.4.2",
@@ -28,6 +32,7 @@
     "vue-router": "latest"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^7.0.1",
     "husky": "^9.1.7",
     "sass-embedded": "^1.83.4"

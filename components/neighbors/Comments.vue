@@ -34,10 +34,6 @@ import {
 } from 'firebase/firestore';
 
 const props = defineProps({
-  currentCard: {
-    type: Object,
-    required: true,
-  },
   currentCardId: {
     type: String,
     required: true,

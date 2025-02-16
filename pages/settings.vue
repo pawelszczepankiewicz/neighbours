@@ -4,7 +4,14 @@
       <!-- Profile Section -->
       <section class="profile-section">
         <div class="profile-image" @click="triggerFileInput">
-          <img :src="user.photoURL" :alt="`${user.displayName}'s avatar`" />
+          <img
+            v-if="user.photoURL"
+            :src="user.photoURL"
+            :alt="user.displayName"
+          />
+          <div v-else class="profile-image-default">
+            <span class="fas fa-user fa-xl"></span>
+          </div>
           <div class="image-overlay">
             <i
               :class="isUploading ? 'fas fa-spinner fa-spin' : 'fas fa-camera'"
@@ -21,16 +28,16 @@
 
         <div class="user-info">
           <div class="name-section">
-            <h2>{{ user.displayName }}</h2>
+            <h2>{{ user.displayName ?? $t('settings.profile.anonymous') }}</h2>
             <button
               class="edit-btn"
               :disabled="!canChangeName"
               @click="isNameModalOpen = true"
             >
               <i class="fas fa-pencil" />
-              <span v-if="!canChangeName" class="limit-text">{{
-                remainingTime
-              }}</span>
+              <span v-if="!canChangeName" class="limit-text">
+                {{ remainingTime }}
+              </span>
             </button>
           </div>
           <p class="email">{{ user.email }}</p>
@@ -43,7 +50,7 @@
           <div class="item-content">
             <i class="fa-regular fa-folder"></i>
             <div class="item-text">
-              <h3>My offers</h3>
+              <h3>{{ $t('settings.menu.myOffers') }}</h3>
             </div>
           </div>
           <i class="fas fa-chevron-right" />
@@ -52,7 +59,7 @@
           <div class="item-content">
             <i class="fa-solid fa-user-group"></i>
             <div class="item-text">
-              <h3>Friends</h3>
+              <h3>{{ $t('settings.menu.friends') }}</h3>
             </div>
           </div>
           <i class="fas fa-chevron-right" />
@@ -61,8 +68,13 @@
           <div class="item-content">
             <i class="fas fa-map-marker-alt" />
             <div class="item-text">
-              <h3>Default Location</h3>
-              <p>{{ defaultLocation?.address?.name || 'Not set' }}</p>
+              <h3>{{ $t('settings.menu.defaultLocation') }}</h3>
+              <p>
+                {{
+                  defaultLocation?.address?.name ||
+                  $t('settings.menu.locationNotSet')
+                }}
+              </p>
             </div>
           </div>
           <i class="fas fa-chevron-right" />
@@ -72,7 +84,7 @@
           <div class="item-content">
             <i class="fas fa-sign-out-alt" />
             <div class="item-text">
-              <h3>Logout</h3>
+              <h3>{{ $t('settings.menu.logout') }}</h3>
             </div>
           </div>
           <i class="fas fa-chevron-right" />
@@ -82,7 +94,17 @@
           <div class="item-content">
             <i class="fas fa-trash" />
             <div class="item-text">
-              <h3>Delete Account</h3>
+              <h3>{{ $t('settings.menu.deleteAccount') }}</h3>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
+
+        <button class="settings-item" @click="isLangModalOpen = true">
+          <div class="item-content">
+            <i class="fa-solid fa-language"></i>
+            <div class="item-text">
+              <h3>{{ $t('settings.menu.language') }}</h3>
             </div>
           </div>
           <i class="fas fa-chevron-right" />
@@ -91,27 +113,42 @@
     </div>
 
     <!-- Modals -->
-    <BaseModal v-model="isNameModalOpen" title="Change username">
+    <BaseModal
+      v-model="isNameModalOpen"
+      :title="$t('settings.modals.changeName.title')"
+      set-yinset-auto
+    >
       <form class="modal-form" @submit.prevent="handleNameChange">
         <input
           v-model="newDisplayName"
-          placeholder="New display name"
+          :placeholder="$t('settings.profile.newDisplayName')"
           class="material-input"
         />
-        <button type="submit" :disabled="!newDisplayName">Save</button>
+        <button type="submit" :disabled="!newDisplayName">
+          {{ $t('settings.profile.save') }}
+        </button>
       </form>
     </BaseModal>
 
-    <BaseModal v-model="isLocationModalOpen" title="Set default location">
+    <BaseModal
+      v-model="isLocationModalOpen"
+      :title="$t('settings.modals.location.title')"
+      set-yinset-auto
+      min-height="300px"
+    >
       <LocationAutocomplete @update:selected-location="handleLocationChange" />
     </BaseModal>
 
-    <BaseModal v-model="isDeleteModalOpen" title="Delete account">
+    <BaseModal
+      v-model="isDeleteModalOpen"
+      :title="$t('settings.modals.deleteAccount.title')"
+      set-yinset-auto
+    >
       <div class="delete-confirmation">
-        <p>Type your email to confirm account deletion:</p>
+        <p>{{ $t('settings.modals.deleteAccount.confirmText') }}</p>
         <input
           v-model="deleteConfirmation"
-          placeholder="Your email"
+          :placeholder="$t('settings.modals.deleteAccount.emailPlaceholder')"
           class="material-input"
         />
         <button
@@ -119,9 +156,18 @@
           :disabled="deleteConfirmation !== user?.email"
           @click="handleDeleteAccount"
         >
-          Delete Account
+          {{ $t('settings.modals.deleteAccount.deleteButton') }}
         </button>
       </div>
+    </BaseModal>
+
+    <BaseModal
+      v-model="isLangModalOpen"
+      :title="$t('settings.menu.language')"
+      set-yinset-auto
+      min-height="300px"
+    >
+      <LocaleSwitcher />
     </BaseModal>
   </div>
 </template>
@@ -147,11 +193,13 @@ const { user } = useAuth();
 const { $auth, $firestore } = useNuxtApp();
 const defaultLocation = useState('defaultLocation');
 const { showToast } = useToast();
+const selectedLocation = useState('selectedLocation');
 
 // Refs
 const fileInput = ref<HTMLInputElement | null>(null);
 const isNameModalOpen = ref(false);
 const isLocationModalOpen = ref(false);
+const isLangModalOpen = ref(false);
 const isDeleteModalOpen = ref(false);
 const newDisplayName = ref('');
 const deleteConfirmation = ref('');
@@ -234,19 +282,6 @@ const checkAndResetNameChanges = async () => {
   return false;
 };
 
-// const resetNameChangesIfNeeded = async () => {
-//   const nextReset = new Date(nameChanges.value.nextReset);
-//   const now = new Date();
-
-//   if (now.getTime() >= nextReset.getTime()) {
-//     const newLimits = {
-//       count: 0,
-//       lastReset: now.toISOString(),
-//     };
-//     await updateNameChangeLimits(newLimits);
-//   }
-// };
-
 const triggerFileInput = () => {
   fileInput.value?.click();
 };
@@ -320,6 +355,7 @@ const handleLocationChange = async (location: { lat: number; lon: number }) => {
     await setDoc(userDocRef, { defaultLocation: location }, { merge: true });
     defaultLocation.value = location;
     isLocationModalOpen.value = false;
+    selectedLocation.value = location;
     showToast('Default location updated', 'success');
   } catch (error) {
     console.error('Error updating default location:', error);
@@ -426,6 +462,15 @@ watchEffect(async () => {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  &-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-gray-light);
+    color: var(--color-gray);
+    height: 100%;
   }
 
   .image-overlay {

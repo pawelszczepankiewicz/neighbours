@@ -8,7 +8,10 @@
       ></div>
       <div
         class="modal-container"
-        :style="{ inset: setYinsetAuto ? 'auto 1rem' : '1rem' }"
+        :style="{
+          inset: setYinsetAuto ? 'auto 1rem' : '1rem',
+          'min-height': minHeight,
+        }"
       >
         <div class="modal-title-close">
           <h2 class="modal-title">{{ title }}</h2>
@@ -41,6 +44,10 @@ defineProps({
   title: {
     type: String,
     default: '',
+  },
+  minHeight: {
+    type: String,
+    default: 'auto',
   },
 });
 

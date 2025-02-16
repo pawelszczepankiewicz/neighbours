@@ -23,7 +23,7 @@ header {
   align-items: center;
   gap: 10px;
   height: 60px;
-  padding: 0 20px;
+  padding: env(safe-area-inset-top) 20px 0 20px;
 
   display: flex;
   justify-content: center;

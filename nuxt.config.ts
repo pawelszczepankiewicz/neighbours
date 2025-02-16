@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  modules: ['@nuxt/eslint'],
+  modules: ['@nuxt/eslint', '@nuxtjs/i18n'],
   ssr: false,
   app: {
     head: {
@@ -58,5 +58,15 @@ export default defineNuxtConfig({
         'https://neightboursfind-default-rtdb.europe-west1.firebasedatabase.app',
       locationIqToken: 'pk.4e9688547ebabb7adfa5d71d088e4c7f',
     },
+  },
+  i18n: {
+    locales: ['en', 'pl'],
+    defaultLocale: 'en',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+    },
+    vueI18n: './i18n.config.ts',
   },
 });

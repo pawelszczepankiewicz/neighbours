@@ -1,5 +1,12 @@
 <template>
-  <div>
+  <div class="clean-layout">
     <slot />
   </div>
 </template>
+
+<style lang="scss" scoped>
+.clean-layout {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+</style>

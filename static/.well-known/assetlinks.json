@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.neighborsfind.app",
+      "sha256_cert_fingerprints": [
+        "3D:87:A1:DD:7F:11:FA:74:5D:CA:DB:2E:02:06:6E:27:DF:B9:47:E2:A2:37:30:6C:42:F5:4A:95:CE:43:F2:9D"
+      ]
+    }
+  }
+]

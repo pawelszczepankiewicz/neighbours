@@ -33,6 +33,7 @@ watchEffect(async () => {
 
     if (userDoc.exists()) {
       const userData = userDoc.data();
+
       if (userData.defaultLocation) {
         selectedLocation.value = userData.defaultLocation;
       }

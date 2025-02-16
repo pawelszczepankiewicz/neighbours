@@ -1,0 +1,194 @@
+# NeighborCard.vue
+<template>
+  <div class="neightbours-card">
+    <NeighborsDelete :card="card" />
+
+    <div class="user">
+      <NeighborsImage :card="card" />
+      <NeighborsUsernameFriend :card="card" />
+    </div>
+
+    <NeighborsUserRating :card="card" />
+
+    <div>
+      <h2 @click="$router.push(`/offer/${card.id}`)">
+        {{ card.title }}
+      </h2>
+    </div>
+    <div>
+      <p class="category">{{ card.category ?? 'no category' }}</p>
+    </div>
+    <h4>{{ card.description }}</h4>
+    <div class="location">
+      <p>{{ card.location.address.name }}</p>
+      &#x2022;
+      <p>{{ distance ?? 'select a location' }}</p>
+      &#x2022;
+      <p>
+        <span
+          class="fa-solid fa-person"
+          @click="$emit('friend-toggle', card)"
+        ></span>
+        {{ card.participants ?? 1 }}
+      </p>
+    </div>
+
+    <NeighborsInteractions
+      :user-id="card.userId"
+      :current-user-id="user?.uid"
+      :is-liked="card.likes.includes(user?.uid)"
+      :likes-count="card.likes.length"
+      :is-favorite="isInFavorites"
+      @like-click="handleLikeClick(card)"
+      @show-comments="showComments(card)"
+      @toggle-favorite="addToFavorites(card)"
+      @set-chat="setCurrentChat(card)"
+    />
+
+    <BaseModal
+      v-model="isCommentsModalOpen"
+      title="Comments"
+      @closed="currentCardId = null"
+    >
+      <NeighborsComments :current-card-id="card.id" />
+    </BaseModal>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
+
+const props = defineProps({
+  card: {
+    type: Object,
+    required: true,
+  },
+});
+
+defineEmits([
+  'delete-card',
+  'image-click',
+  'friend-toggle',
+  'rate-user',
+  'like-click',
+  'show-comments',
+  'toggle-favorite',
+  'set-chat',
+]);
+
+const { $firestore } = useNuxtApp();
+const { user } = useAuth();
+const { showChatModal } = useUi();
+
+const receiverId = useState('receiverId');
+const myFavourites = useState('myFavourites');
+const selectedLocation = useState('selectedLocation');
+
+const distance = computed(() => {
+  if (
+    selectedLocation.value?.lat &&
+    selectedLocation.value?.lon &&
+    props.card.location.lat &&
+    props.card.location.lon
+  ) {
+    const dist = calculateDistance(
+      selectedLocation.value.lat,
+      selectedLocation.value.lon,
+      props.card.location.lat,
+      props.card.location.lon
+    );
+
+    return dist === 0 ? 'Nearby' : dist + ' km';
+  }
+  return null;
+});
+
+const currentCardId = ref(null);
+const isCommentsModalOpen = ref(false);
+
+const isInFavorites = computed(() => {
+  return myFavourites.value.some((f) => f.id === props.card.id);
+});
+
+// Likes
+const handleLikeClick = async (neightbour) => {
+  const offerRef = doc($firestore, 'offers', neightbour.id);
+  const newLikes = neightbour.likes.includes(user.value?.uid)
+    ? neightbour.likes.filter((id) => id !== user.value?.uid)
+    : [...neightbour.likes, user.value?.uid];
+
+  neightbour.likes = newLikes;
+  await updateDoc(offerRef, { likes: newLikes });
+};
+
+// Comments
+const showComments = (neightbour) => {
+  currentCardId.value = neightbour.id;
+  isCommentsModalOpen.value = true;
+};
+
+// Favorites
+const addToFavorites = async (neightbour) => {
+  const docRef = doc($firestore, 'users', user.value.uid);
+  const docSnap = await getDoc(docRef);
+  if (docSnap.exists()) {
+    const favorites = docSnap.get('favorites') || [];
+    const index = favorites.indexOf(neightbour.id);
+    if (index === -1) {
+      favorites.push(neightbour.id);
+    } else {
+      favorites.splice(index, 1);
+    }
+    await updateDoc(docRef, {
+      favorites,
+    });
+  } else {
+    await setDoc(docRef, {
+      favorites: [neightbour.id],
+    });
+  }
+};
+
+// Chat
+const setCurrentChat = (neightbour) => {
+  receiverId.value = neightbour.userId;
+  showChatModal();
+};
+</script>
+
+<style lang="scss" scoped>
+.neightbours-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.user {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.category {
+  display: inline-block;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  background-color: var(--color-blue-light);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.location {
+  color: var(--color-gray);
+  font-style: italic;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+}
+</style>

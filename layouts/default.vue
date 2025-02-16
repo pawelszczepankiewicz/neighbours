@@ -8,6 +8,6 @@
 
 <style lang="scss" scoped>
 .default-layout {
-  margin-top: 50px;
+  margin-top: calc(50px + env(safe-area-inset-top));
 }
 </style>
