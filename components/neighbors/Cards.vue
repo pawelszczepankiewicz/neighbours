@@ -12,6 +12,8 @@
       :key="neightbour.id"
       :card="neightbour"
     />
+
+    <p v-if="filteredCards.length == 0">No results</p>
   </section>
 
   <section v-else class="start-search">
@@ -79,6 +81,6 @@ const handleSearch = (query: string) => {
 .neightbours {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
 }
 </style>

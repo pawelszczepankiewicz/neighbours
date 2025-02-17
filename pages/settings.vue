@@ -165,7 +165,6 @@
       v-model="isLangModalOpen"
       :title="$t('settings.menu.language')"
       set-yinset-auto
-      min-height="300px"
     >
       <LocaleSwitcher />
     </BaseModal>

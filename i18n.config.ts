@@ -3,6 +3,52 @@ export default defineI18nConfig(() => ({
   locale: 'en',
   messages: {
     en: {
+      auth: {
+        titles: {
+          login: 'Welcome Back',
+          register: 'Create Account',
+        },
+        subtitles: {
+          login: 'Sign in to continue to your account',
+          register: 'Sign up to get started',
+        },
+        form: {
+          email: {
+            label: 'Email',
+            errors: {
+              required: 'Email is required',
+              invalid: 'Invalid email format',
+            },
+          },
+          password: {
+            label: 'Password',
+            errors: {
+              required: 'Password is required',
+              tooShort: 'Password must be at least 6 characters',
+            },
+          },
+          confirmPassword: {
+            label: 'Confirm Password',
+            errors: {
+              required: 'Please confirm your password',
+              mismatch: 'Passwords do not match',
+            },
+          },
+          buttons: {
+            login: 'Sign In',
+            register: 'Create Account',
+            signingIn: 'Signing in...',
+            creating: 'Creating account...',
+          },
+          error: 'Something went wrong',
+          toggles: {
+            noAccount: "Don't have an account?",
+            hasAccount: 'Already have an account?',
+            signUp: 'Sign up',
+            signIn: 'Sign in',
+          },
+        },
+      },
       settings: {
         profile: {
           anonymous: 'Anonymous',
@@ -57,8 +103,73 @@ export default defineI18nConfig(() => ({
           },
         },
       },
+      categories: {
+        skillExchange: 'Skill Exchange',
+        communitySupport: 'Community Support',
+        socialActivities: 'Social Activities',
+        educationMentoring: 'Education & Mentoring',
+        healthWellness: 'Health & Wellness',
+        creativeCollaboration: 'Creative Collaboration',
+        sportsRecreation: 'Sports & Recreation',
+        professionalNetworking: 'Professional Networking',
+        culturalExchange: 'Cultural Exchange',
+        volunteerOpportunities: 'Volunteer Opportunities',
+      },
+      time: {
+        hours: '0 hours | 1 hour | {n} hours',
+        days: '0 days | 1 day | {n} days',
+      },
+      participants: {
+        count: '0 people | 1 person | {n} people',
+      },
     },
     pl: {
+      auth: {
+        titles: {
+          login: 'Witaj ponownie',
+          register: 'Utwórz konto',
+        },
+        subtitles: {
+          login: 'Zaloguj się, aby kontynuować',
+          register: 'Zarejestruj się, aby rozpocząć',
+        },
+        form: {
+          email: {
+            label: 'Email',
+            errors: {
+              required: 'Email jest wymagany',
+              invalid: 'Nieprawidłowy format emaila',
+            },
+          },
+          password: {
+            label: 'Hasło',
+            errors: {
+              required: 'Hasło jest wymagane',
+              tooShort: 'Hasło musi mieć co najmniej 6 znaków',
+            },
+          },
+          confirmPassword: {
+            label: 'Potwierdź hasło',
+            errors: {
+              required: 'Proszę potwierdzić hasło',
+              mismatch: 'Hasła nie są takie same',
+            },
+          },
+          buttons: {
+            login: 'Zaloguj się',
+            register: 'Utwórz konto',
+            signingIn: 'Logowanie...',
+            creating: 'Tworzenie konta...',
+          },
+          error: 'Coś poszło nie tak',
+          toggles: {
+            noAccount: 'Nie masz konta?',
+            hasAccount: 'Masz już konto?',
+            signUp: 'Zarejestruj się',
+            signIn: 'Zaloguj się',
+          },
+        },
+      },
       settings: {
         profile: {
           anonymous: 'Anonimowy',
@@ -112,6 +223,25 @@ export default defineI18nConfig(() => ({
             error: 'Nie udało się usunąć konta',
           },
         },
+      },
+      categories: {
+        skillExchange: 'Wymiana Umiejętności',
+        communitySupport: 'Wsparcie Społeczności',
+        socialActivities: 'Aktywności Społeczne',
+        educationMentoring: 'Edukacja i Mentoring',
+        healthWellness: 'Zdrowie i Dobre Samopoczucie',
+        creativeCollaboration: 'Współpraca Kreatywna',
+        sportsRecreation: 'Sport i Rekreacja',
+        professionalNetworking: 'Networking Zawodowy',
+        culturalExchange: 'Wymiana Kulturowa',
+        volunteerOpportunities: 'Możliwości Wolontariatu',
+      },
+      time: {
+        hours: '0 godzin | 1 godzina | {n} godziny | {n} godzin',
+        days: '0 dni | 1 dzień | {n} dni | {n} dni',
+      },
+      participants: {
+        count: '0 osób | 1 osoba | {n} osoby | {n} osób',
       },
     },
   },

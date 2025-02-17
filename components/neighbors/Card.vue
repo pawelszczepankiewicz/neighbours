@@ -1,7 +1,7 @@
 # NeighborCard.vue
 <template>
   <div class="neightbours-card">
-    <NeighborsDelete :card="card" />
+    <NeighborsDeleteEdit :card="card" />
 
     <div class="user">
       <NeighborsImage :card="card" />
@@ -31,6 +31,10 @@
         ></span>
         {{ card.participants ?? 1 }}
       </p>
+    </div>
+
+    <div class="time-left">
+      {{ getTimeLeft() }}
     </div>
 
     <NeighborsInteractions
@@ -110,6 +114,37 @@ const isInFavorites = computed(() => {
   return myFavourites.value.some((f) => f.id === props.card.id);
 });
 
+// Ofer duration
+const getTimeLeft = () => {
+  // Calculate total hours left
+  const totalHoursLeft =
+    Math.max(
+      0,
+      new Date(props.card.createdAt).getTime() +
+        props.card.duration * 60 * 60 * 1000 -
+        new Date().getTime()
+    ) /
+    (60 * 60 * 1000);
+
+  // Calculate days and remaining hours
+  const days = Math.floor(totalHoursLeft / 24);
+  const hours = Math.floor(totalHoursLeft % 24);
+
+  if (isNaN(days) || isNaN(hours)) {
+    return 'Not set';
+  }
+
+  // Format the output
+  if (days == 0 && hours == 0) {
+    return 'Expired';
+  }
+
+  if (days > 0) {
+    return `Time left: ${days} day${days > 1 ? 's' : ''} ${hours} h`;
+  } else {
+    return `Time left: ${hours} h`;
+  }
+};
 // Likes
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
@@ -188,6 +223,15 @@ const setCurrentChat = (neightbour) => {
   color: var(--color-gray);
   font-style: italic;
   font-size: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.time-left {
+  color: var(--color-gray);
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 600;
   display: flex;
   gap: 10px;
 }

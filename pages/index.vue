@@ -2,7 +2,6 @@
   <div>
     <NeighborsCards :cards-list="offers" />
 
-    <!-- Load More button -->
     <div class="flex justify-center mt-4">
       <button
         v-if="hasMore && offers.length > 0"

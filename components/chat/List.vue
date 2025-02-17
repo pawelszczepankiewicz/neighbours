@@ -79,10 +79,8 @@ onMounted(fetchFriendsList);
 
 .chat-item.unread .last-message {
   color: var(--color-green);
-}
 
-.chat-item.is-friend {
-  border-color: var(--color-blue);
+  border-color: var(--color-green);
 }
 
 .chat-list {
@@ -106,7 +104,6 @@ onMounted(fetchFriendsList);
 
 .chat-item:hover {
   background-color: #f8f9fa;
-  transform: translateY(-1px);
 }
 
 .chat-info {
@@ -124,8 +121,8 @@ onMounted(fetchFriendsList);
 
 .friend-badge {
   position: absolute;
-  right: 5px;
-  bottom: 5px;
+  right: 11px;
+  bottom: 10px;
   display: inline-flex;
   align-items: center;
   gap: 4px;

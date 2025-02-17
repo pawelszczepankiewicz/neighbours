@@ -4,6 +4,10 @@
     class="delete-offer"
   >
     <span class="fa-solid fa-trash" @click="showDeleteConfirmation"></span>
+    <span
+      class="fa-solid fa-edit"
+      @click="$router.push(`/offer/${card.id}/edit`)"
+    ></span>
 
     <BaseModal
       v-model="isDeleteModalOpen"
@@ -131,6 +135,11 @@ const confirmDelete = async () => {
   position: absolute;
   right: 20px;
   top: 20px;
+
+  .fa-trash {
+    color: var(--color-red);
+    margin-right: 10px;
+  }
 }
 
 .delete-confirmation {

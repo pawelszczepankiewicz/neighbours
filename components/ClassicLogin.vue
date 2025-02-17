@@ -1,19 +1,17 @@
 <template>
   <div class="auth-card">
     <h2 class="auth-card__title">
-      {{ isLogin ? 'Welcome Back' : 'Create Account' }}
+      {{ $t(`auth.titles.${isLogin ? 'login' : 'register'}`) }}
     </h2>
     <p class="auth-card__subtitle">
-      {{
-        isLogin
-          ? 'Sign in to continue to your account'
-          : 'Sign up to get started'
-      }}
+      {{ $t(`auth.subtitles.${isLogin ? 'login' : 'register'}`) }}
     </p>
 
     <form class="auth-form" @submit.prevent="handleSubmit">
       <div class="auth-input">
-        <label for="email" class="auth-input__label">Email</label>
+        <label for="email" class="auth-input__label">{{
+          $t('auth.form.email.label')
+        }}</label>
         <input
           id="email"
           v-model="email"
@@ -27,7 +25,9 @@
       </div>
 
       <div class="auth-input">
-        <label for="password" class="auth-input__label">Password</label>
+        <label for="password" class="auth-input__label">{{
+          $t('auth.form.password.label')
+        }}</label>
         <input
           id="password"
           v-model="password"
@@ -43,9 +43,9 @@
       </div>
 
       <div v-if="!isLogin" class="auth-input">
-        <label for="confirmPassword" class="auth-input__label"
-          >Confirm Password</label
-        >
+        <label for="confirmPassword" class="auth-input__label">
+          {{ $t('auth.form.confirmPassword.label') }}
+        </label>
         <input
           id="confirmPassword"
           v-model="confirmPassword"
@@ -64,27 +64,30 @@
         {{ buttonText }}
       </button>
 
-      <p v-if="error" class="auth-form__error">{{ error }}</p>
+      <p v-if="error" class="auth-form__error">{{ $t('auth.form.error') }}</p>
 
       <p class="auth-form__link">
-        {{ isLogin ? "Don't have an account?" : 'Already have an account?' }}
+        {{ $t(`auth.form.toggles.${isLogin ? 'noAccount' : 'hasAccount'}`) }}
         <br />
         <a href="#" @click.prevent="toggleMode">
-          {{ isLogin ? 'Sign up' : 'Sign in' }}
+          {{ $t(`auth.form.toggles.${isLogin ? 'signUp' : 'signIn'}`) }}
         </a>
       </p>
     </form>
+
+    <LocaleSwitcher class="auth-card__locale" />
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
 } from 'firebase/auth';
 
+const { t } = useI18n();
 const isLogin = ref(true);
 const email = ref('');
 const password = ref('');
@@ -99,9 +102,9 @@ const errors = ref({
 
 const buttonText = computed(() => {
   if (loading.value) {
-    return isLogin.value ? 'Signing in...' : 'Creating account...';
+    return t(`auth.form.buttons.${isLogin.value ? 'signingIn' : 'creating'}`);
   }
-  return isLogin.value ? 'Sign In' : 'Create Account';
+  return t(`auth.form.buttons.${isLogin.value ? 'login' : 'register'}`);
 });
 
 const validateForm = () => {
@@ -112,22 +115,26 @@ const validateForm = () => {
   };
 
   if (!email.value) {
-    errors.value.email = 'Email is required';
+    errors.value.email = t('auth.form.email.errors.required');
   } else if (!/^\S+@\S+\.\S+$/.test(email.value)) {
-    errors.value.email = 'Invalid email format';
+    errors.value.email = t('auth.form.email.errors.invalid');
   }
 
   if (!password.value) {
-    errors.value.password = 'Password is required';
+    errors.value.password = t('auth.form.password.errors.required');
   } else if (password.value.length < 6) {
-    errors.value.password = 'Password must be at least 6 characters';
+    errors.value.password = t('auth.form.password.errors.tooShort');
   }
 
   if (!isLogin.value) {
     if (!confirmPassword.value) {
-      errors.value.confirmPassword = 'Please confirm your password';
+      errors.value.confirmPassword = t(
+        'auth.form.confirmPassword.errors.required'
+      );
     } else if (confirmPassword.value !== password.value) {
-      errors.value.confirmPassword = 'Passwords do not match';
+      errors.value.confirmPassword = t(
+        'auth.form.confirmPassword.errors.mismatch'
+      );
     }
   }
 
@@ -169,6 +176,7 @@ const toggleMode = () => {
 <style lang="scss" scoped>
 .auth-card {
   max-width: 400px;
+  width: 100%;
   margin: 2rem auto;
   padding: 1rem;
   border-radius: 8px;
@@ -186,13 +194,17 @@ const toggleMode = () => {
   &__subtitle {
     color: var(--color-gray);
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     font-size: 0.9rem;
+  }
+
+  &__locale {
+    margin-top: 1rem;
   }
 }
 
 .auth-input {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 
   &__label {
     display: block;
@@ -219,7 +231,7 @@ const toggleMode = () => {
 
 .auth-form {
   &__submit {
-    margin: 1.5rem 0;
+    margin: 0 0 1rem 0;
     color: var(--color-white);
     transition: background-color 0.3s ease;
 

@@ -14,7 +14,7 @@
       :class="{ active: modelValue === category }"
       @click="$emit('update:modelValue', category)"
     >
-      {{ category }}
+      {{ $t(`categories.${category}`) }}
     </button>
   </div>
 </template>
@@ -54,7 +54,7 @@ defineEmits(['update:modelValue']);
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   background-color: var(--color-gray-light);
   color: var(--color-black);
   width: auto;

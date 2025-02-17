@@ -1,7 +1,10 @@
 <template>
   <header>
-    <LocationAutocomplete @update:selected-location="setGlobalLocation" />
-    <LocationRadius />
+    <div class="mobile-safe-area"></div>
+    <div class="location">
+      <LocationAutocomplete @update:selected-location="setGlobalLocation" />
+      <LocationRadius />
+    </div>
   </header>
 </template>
 
@@ -18,20 +21,25 @@ header {
   position: fixed;
   inset: 0 0 auto 0;
   border-bottom: 1px solid var(--color-gray-light);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 2;
+}
+
+.location {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
   height: 60px;
-  padding: env(safe-area-inset-top) 20px 0 20px;
-
+  padding: 0 20px 0 20px;
   display: flex;
   justify-content: center;
   align-items: center;
+}
 
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-
-  z-index: 2;
+.mobile-safe-area {
+  height: env(safe-area-inset-top);
+  background-color: #767676;
 }
 </style>

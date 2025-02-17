@@ -6,7 +6,10 @@
         :key="item.item"
         :class="{ active: isActive(item.link) }"
       >
-        <NuxtLink :to="item.link" :class="{ active: isActive(item.link) }">
+        <NuxtLink
+          :to="localePath(item.link)"
+          :class="{ active: isActive(item.link) }"
+        >
           <div class="icon-container">
             <span :class="item.icon"></span>
             <span v-if="item.item === 'chat' && unreadCount > 0" class="badge">
@@ -22,6 +25,7 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
 const { chats } = useChats();
+const localePath = useLocalePath();
 
 const route = useRoute();
 const unreadCount = computed(
