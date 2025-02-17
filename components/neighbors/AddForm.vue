@@ -1,5 +1,18 @@
 <template>
   <form class="add-form" @submit.prevent="handleSubmit">
+    <div
+      class="offers-limit-info"
+      :class="{ 'near-limit': userOffersCount >= 2 }"
+    >
+      <p v-if="!isLoading">
+        You have {{ MAX_OFFERS - userOffersCount }} offer{{
+          MAX_OFFERS - userOffersCount !== 1 ? 's' : ''
+        }}
+        left
+      </p>
+      <p v-else>Checking availability</p>
+    </div>
+
     <div class="form-group">
       <label for="title">Title</label>
       <input
@@ -11,6 +24,7 @@
       />
       <p v-if="errors.titleError" class="error">{{ errors.titleError }}</p>
     </div>
+
     <div class="form-group">
       <label for="description">Description</label>
       <textarea
@@ -24,6 +38,7 @@
         {{ errors.descriptionError }}
       </p>
     </div>
+
     <div class="form-group">
       <label>Location</label>
       <LocationAutocomplete @update:selected-location="setOfferLocation" />
@@ -31,6 +46,7 @@
         {{ errors.locationError }}
       </p>
     </div>
+
     <div class="form-group">
       <label for="category">Category</label>
       <select
@@ -49,10 +65,11 @@
         </option>
       </select>
     </div>
+
     <div class="form-group">
-      <label for="category">Duration</label>
+      <label for="duration">Duration</label>
       <select
-        id="category"
+        id="duration"
         v-model="formData.duration"
         required
         class="category-select"
@@ -67,10 +84,11 @@
         </option>
       </select>
     </div>
+
     <div class="form-group">
-      <label for="category">Number of participants</label>
+      <label for="participants">Number of participants</label>
       <select
-        id="category"
+        id="participants"
         v-model="formData.participants"
         required
         class="category-select"
@@ -86,18 +104,27 @@
       </select>
     </div>
 
-    <button type="submit" class="submit-btn">Add Offer</button>
+    <button
+      type="submit"
+      class="submit-btn"
+      :disabled="userOffersCount >= MAX_OFFERS"
+    >
+      Add Offer
+    </button>
   </form>
 </template>
 
 <script setup lang="ts">
-import { collection, addDoc } from 'firebase/firestore';
+import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 
 const { user } = useAuth();
 const router = useRouter();
 const { showToast } = useToast();
-
 const { categories, durations, participants } = useOfferConstants();
+
+const MAX_OFFERS = 3;
+const userOffersCount = ref(0);
+const isLoading = ref(false);
 
 const formData = reactive({
   title: '',
@@ -115,12 +142,39 @@ const errors = ref({
   locationError: '',
 });
 
+const checkUserOffersCount = async () => {
+  isLoading.value = true;
+
+  if (!user.value) return;
+
+  const { $firestore } = useNuxtApp();
+  const offersRef = collection($firestore, 'offers');
+  const q = query(
+    offersRef,
+    where('userId', '==', user.value.uid),
+    where('archived', '==', false)
+  );
+
+  const querySnapshot = await getDocs(q);
+  userOffersCount.value = querySnapshot.size;
+
+  isLoading.value = false;
+};
+
 const setOfferLocation = (location: IqLocation) => {
   formData.location = location;
 };
 
 const handleSubmit = async () => {
   if (!user.value) return;
+
+  // Check offers count
+  await checkUserOffersCount();
+  if (userOffersCount.value >= MAX_OFFERS) {
+    showToast('You can only have up to 3 active offers at a time', 'error');
+    return;
+  }
+
   if (!formData.location) {
     errors.value.locationError = 'Please select a location';
     return;
@@ -143,20 +197,62 @@ const handleSubmit = async () => {
     router.push('/');
     showToast('Operation successful!', 'success');
   } catch (error) {
-    // eslint-disable-next-line no-console
-    console.log(error);
+    console.error('Error adding offer:', error);
+    showToast('Failed to add offer', 'error');
   }
 };
+
+// Check offers count when component mounts
+onMounted(() => {
+  checkUserOffersCount();
+});
 </script>
 
 <style lang="scss" scoped>
-.form-group {
+.add-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.offers-limit-info {
   margin: 10px 0;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: var(--color-blue-light);
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &.near-limit {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+}
+
+.form-group {
+  margin: 20px 0;
 
   label {
     display: block;
     margin-bottom: 10px;
     font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 4px;
+    font-size: 16px;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-blue);
+    }
   }
 }
 
@@ -173,7 +269,9 @@ const handleSubmit = async () => {
   }
 }
 
-.submit-btn {
-  margin-top: 10px;
+.error {
+  color: var(--color-error);
+  font-size: 14px;
+  margin-top: 5px;
 }
 </style>

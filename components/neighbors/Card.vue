@@ -1,6 +1,10 @@
 # NeighborCard.vue
 <template>
-  <div class="neightbours-card">
+  <div class="neightbours-card" :style="{ background: categoryDetails.style }">
+    <div v-if="$route.path !== '/my-offers'" class="category-corner">
+      <span :class="categoryDetails.icon"></span>
+    </div>
+
     <NeighborsDeleteEdit :card="card" />
 
     <div class="user">
@@ -25,10 +29,7 @@
       <p>{{ distance ?? 'select a location' }}</p>
       &#x2022;
       <p>
-        <span
-          class="fa-solid fa-person"
-          @click="$emit('friend-toggle', card)"
-        ></span>
+        <span class="fa-solid fa-person"></span>
         {{ card.participants ?? 1 }}
       </p>
     </div>
@@ -69,24 +70,17 @@ const props = defineProps({
   },
 });
 
-defineEmits([
-  'delete-card',
-  'image-click',
-  'friend-toggle',
-  'rate-user',
-  'like-click',
-  'show-comments',
-  'toggle-favorite',
-  'set-chat',
-]);
-
 const { $firestore } = useNuxtApp();
 const { user } = useAuth();
 const { showChatModal } = useUi();
+const { categories } = useOfferConstants();
 
 const receiverId = useState('receiverId');
 const myFavourites = useState('myFavourites');
 const selectedLocation = useState('selectedLocation');
+
+const currentCardId = ref(null);
+const isCommentsModalOpen = ref(false);
 
 const distance = computed(() => {
   if (
@@ -107,11 +101,19 @@ const distance = computed(() => {
   return null;
 });
 
-const currentCardId = ref(null);
-const isCommentsModalOpen = ref(false);
-
 const isInFavorites = computed(() => {
   return myFavourites.value.some((f) => f.id === props.card.id);
+});
+
+// Category styling
+const categoryDetails = computed(() => {
+  return (
+    categories.find((cat) => cat.key === props.card.category) || {
+      icon: 'fa-solid fa-tag',
+      style:
+        'linear-gradient(225deg, rgba(128, 128, 128, 1) 0%, rgba(128, 128, 128, 0) 30%, rgba(128, 128, 128, 0) 100%)',
+    }
+  );
 });
 
 // Ofer duration
@@ -145,6 +147,7 @@ const getTimeLeft = () => {
     return `Time left: ${hours} h`;
   }
 };
+
 // Likes
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
@@ -200,6 +203,7 @@ const setCurrentChat = (neightbour) => {
   border: 1px solid var(--color-gray-light);
   border-radius: 10px;
   padding: 20px;
+  overflow: hidden;
 }
 
 .user {
@@ -234,5 +238,17 @@ const setCurrentChat = (neightbour) => {
   font-weight: 600;
   display: flex;
   gap: 10px;
+}
+
+.category-corner {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  opacity: 0.7;
+
+  span {
+    color: rgba(0, 0, 0, 0.5);
+  }
 }
 </style>
