@@ -171,7 +171,7 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 $avatar-size: 1.5rem;
-$border-radius: 0.5rem;
+$border-radius: 10px;
 $spacing: 0.5rem;
 
 .comments-section {

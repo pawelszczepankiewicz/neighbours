@@ -109,7 +109,7 @@
     <button
       type="submit"
       class="submit-btn"
-      :disabled="userOffersCount >= MAX_OFFERS"
+      :disabled="userOffersCount >= MAX_OFFERS && !isSubmitting"
     >
       Add Offer
     </button>
@@ -124,6 +124,7 @@ const router = useRouter();
 const { showToast } = useToast();
 const { categories, durations, participants } = useOfferConstants();
 const localePath = useLocalePath();
+const isSubmitting = ref(false);
 
 const MAX_OFFERS = 3;
 const userOffersCount = ref(0);
@@ -176,6 +177,7 @@ const handleSubmit = async () => {
 
   if (trimmedTitle.length < 3) {
     errors.value.titleError = 'Title must be at least 3 characters long';
+
     return;
   }
 
@@ -185,15 +187,19 @@ const handleSubmit = async () => {
     return;
   }
 
+  isSubmitting.value = true;
+
   // Check offers count
   await checkUserOffersCount();
   if (userOffersCount.value >= MAX_OFFERS) {
     showToast('You can only have up to 3 active offers at a time', 'error');
+    isSubmitting.value = false;
     return;
   }
 
   if (!formData.location) {
     errors.value.locationError = 'Please select a location';
+    isSubmitting.value = false;
     return;
   }
 
@@ -211,9 +217,11 @@ const handleSubmit = async () => {
     await addDoc(colRef, finalOfferData);
     router.push(localePath('/'));
     showToast('Operation successful!', 'success');
+    isSubmitting.value = false;
   } catch (error) {
     console.error('Error adding offer:', error);
     showToast('Failed to add offer', 'error');
+    isSubmitting.value = false;
   }
 };
 
@@ -232,7 +240,7 @@ onMounted(() => {
 .offers-limit-info {
   margin: 10px 0;
   padding: 10px;
-  border-radius: 4px;
+  border-radius: 10px;
   background-color: var(--color-blue-light);
 
   p {
@@ -261,7 +269,7 @@ onMounted(() => {
     width: 100%;
     padding: 8px;
     border: 1px solid var(--color-gray-light);
-    border-radius: 4px;
+    border-radius: 10px;
     font-size: 16px;
 
     &:focus {
@@ -275,7 +283,7 @@ onMounted(() => {
   width: 100%;
   padding: 8px;
   border: 1px solid var(--color-gray-light);
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 16px;
 
   &:focus {

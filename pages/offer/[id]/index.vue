@@ -14,7 +14,7 @@
         title="Check out this awesome page!"
         text="Share"
         class="share-button"
-        :url="$route.fullPath"
+        :url="fullUrl"
       />
     </div>
     <div v-else class="no-offer">
@@ -26,14 +26,16 @@
 <script lang="ts" setup>
 import { doc, getDoc } from 'firebase/firestore';
 
+definePageMeta({
+  middleware: 'auth',
+});
+
 const { showChatModal } = useUi();
 const { user } = useAuth();
 
 const receiverId = useState('receiverId');
 
-definePageMeta({
-  middleware: 'auth',
-});
+const fullUrl = computed(() => window?.location?.href || '');
 
 const offerId = useRoute().params.id;
 

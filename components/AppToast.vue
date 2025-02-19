@@ -57,7 +57,7 @@ const toastIconClasses = {
   max-width: 80%;
   padding: 12px 20px;
   border-left-width: 4px;
-  border-radius: 4px;
+  border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   z-index: 9999;
 

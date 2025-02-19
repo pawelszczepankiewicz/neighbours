@@ -135,7 +135,7 @@ const confirmToggleFriend = async () => {
   gap: 8px;
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: 10px;
   transition: background-color 0.2s ease;
 
   &:hover {

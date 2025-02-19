@@ -1,5 +1,30 @@
 <template>
   <div class="auth-card">
+    <!-- Add modals for each policy -->
+    <BaseModal
+      v-model="modals.terms"
+      :title="$t('auth.form.policies.terms.link')"
+      set-yinset-auto
+    >
+      <NuxtPage :page-key="'/terms'" />
+    </BaseModal>
+
+    <BaseModal
+      v-model="modals.privacy"
+      :title="$t('auth.form.policies.privacy.link')"
+      set-yinset-auto
+    >
+      <NuxtPage :page-key="'/privacy'" />
+    </BaseModal>
+
+    <BaseModal
+      v-model="modals.cookies"
+      :title="$t('auth.form.policies.cookies.link')"
+      set-yinset-auto
+    >
+      <NuxtPage :page-key="'/cookies'" />
+    </BaseModal>
+
     <h2 class="auth-card__title">
       {{ $t(`auth.titles.${isLogin ? 'login' : 'register'}`) }}
     </h2>
@@ -58,7 +83,8 @@
         <p v-if="errors.confirmPassword" class="auth-input__error">
           {{ errors.confirmPassword }}
         </p>
-
+      </div>
+      <div v-if="!isLogin" class="auth-input">
         <label for="username" class="auth-input__label">
           {{ $t('auth.form.username.label') }}
         </label>
@@ -74,6 +100,71 @@
         />
         <p v-if="errors.username" class="auth-input__error">
           {{ errors.username }}
+        </p>
+      </div>
+
+      <div v-if="!isLogin" class="auth-policies">
+        <div class="policy-checkbox">
+          <input
+            id="terms"
+            v-model="policies.terms"
+            type="checkbox"
+            required
+            :class="{ 'checkbox-error': errors.policies }"
+          />
+          <label for="terms">
+            {{ $t('auth.form.policies.terms.label') }}
+            <a
+              href="#"
+              class="policy-link"
+              @click.prevent="modals.terms = true"
+            >
+              {{ $t('auth.form.policies.terms.link') }}
+            </a>
+          </label>
+        </div>
+
+        <div class="policy-checkbox">
+          <input
+            id="privacy"
+            v-model="policies.privacy"
+            type="checkbox"
+            required
+            :class="{ 'checkbox-error': errors.policies }"
+          />
+          <label for="privacy">
+            {{ $t('auth.form.policies.privacy.label') }}
+            <a
+              href="#"
+              class="policy-link"
+              @click.prevent="modals.privacy = true"
+            >
+              {{ $t('auth.form.policies.privacy.link') }}
+            </a>
+          </label>
+        </div>
+
+        <div class="policy-checkbox">
+          <input
+            id="cookies"
+            v-model="policies.cookies"
+            type="checkbox"
+            required
+            :class="{ 'checkbox-error': errors.policies }"
+          />
+          <label for="cookies">
+            {{ $t('auth.form.policies.cookies.label') }}
+            <a
+              href="#"
+              class="policy-link"
+              @click.prevent="modals.cookies = true"
+            >
+              {{ $t('auth.form.policies.cookies.link') }}
+            </a>
+          </label>
+        </div>
+        <p v-if="errors.policies" class="policy-error">
+          {{ errors.policies }}
         </p>
       </div>
 
@@ -121,6 +212,17 @@ const errors = ref({
   password: '',
   confirmPassword: '',
 });
+const policies = ref({
+  terms: false,
+  privacy: false,
+  cookies: false,
+});
+
+const modals = ref({
+  terms: false,
+  privacy: false,
+  cookies: false,
+});
 
 const buttonText = computed(() => {
   if (loading.value) {
@@ -136,6 +238,8 @@ const validateForm = () => {
     password: '',
     confirmPassword: '',
     username: '',
+
+    policies: '',
   };
 
   if (!email.value) {
@@ -165,6 +269,15 @@ const validateForm = () => {
       errors.value.confirmPassword = t(
         'auth.form.confirmPassword.errors.mismatch'
       );
+    }
+
+    if (
+      !policies.value.terms ||
+      !policies.value.privacy ||
+      !policies.value.cookies
+    ) {
+      errors.value.policies = t('auth.form.policies.errors.required');
+      return false;
     }
   }
 
@@ -235,10 +348,21 @@ const toggleMode = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    username: '', // Reset username errors
+    username: '',
+    policies: '',
   };
   if (isLogin.value) {
-    username.value = ''; // Clear username when switching to login
+    username.value = '';
+    policies.value = {
+      terms: false,
+      privacy: false,
+      cookies: false,
+    };
+    modals.value = {
+      terms: false,
+      privacy: false,
+      cookies: false,
+    };
   }
 };
 </script>
@@ -249,7 +373,7 @@ const toggleMode = () => {
   width: 100%;
   margin: 0;
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--color-gray-light);
   background-color: var(--color-white);
 
@@ -336,5 +460,50 @@ const toggleMode = () => {
       }
     }
   }
+}
+
+.auth-policies {
+  margin: 1rem 0;
+}
+
+.policy-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  input[type='checkbox'] {
+    margin-top: 0.25rem;
+    cursor: pointer;
+    width: 10px;
+
+    &.checkbox-error {
+      outline: 2px solid var(--color-red);
+      outline-offset: 2px;
+    }
+  }
+
+  label {
+    font-size: 0.85rem;
+    color: var(--color-gray);
+    line-height: 1.4;
+  }
+}
+
+.policy-link {
+  color: var(--color-blue);
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.policy-error {
+  color: var(--color-red);
+  font-size: 0.8rem;
+  margin: 0.25rem 0 0 0;
+  font-style: italic;
 }
 </style>

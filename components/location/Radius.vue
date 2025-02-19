@@ -58,7 +58,7 @@ const handleRadiusSelect = (value: number) => {
   text-align: center;
   cursor: pointer;
   border: 1px solid var(--color-gray-light);
-  border-radius: 5px;
+  border-radius: 10px;
   min-width: 70px;
   height: 40px;
   transition: background-color 0.2s ease;
@@ -104,7 +104,7 @@ const handleRadiusSelect = (value: number) => {
     cursor: pointer;
     background-color: transparent;
     border: 1px solid var(--color-gray-light);
-    border-radius: 5px;
+    border-radius: 10px;
     padding: 12px;
     transition: all 0.2s ease;
     font-size: 14px;

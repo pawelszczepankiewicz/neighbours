@@ -11,6 +11,7 @@
         :style="{
           inset: setYinsetAuto ? 'auto 1rem' : '1rem',
           'min-height': minHeight,
+          'max-height': maxHeight,
         }"
       >
         <div class="modal-title-close">
@@ -49,6 +50,10 @@ defineProps({
     type: String,
     default: 'auto',
   },
+  maxHeight: {
+    type: String,
+    default: 'auto',
+  },
 });
 
 const emit = defineEmits(['update:modelValue', 'closed']);
@@ -83,9 +88,9 @@ $modal-padding: 1rem;
 
   &-container {
     position: fixed;
-    inset: 1rem;
+    margin: auto;
     background-color: $modal-bg;
-    border-radius: 0.5rem;
+    border-radius: 10px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     overflow: auto;
     padding: $modal-padding;

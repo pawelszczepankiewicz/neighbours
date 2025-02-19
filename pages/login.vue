@@ -5,8 +5,6 @@
 </template>
 
 <script lang="ts" setup>
-import ClassicLogin from '~/components/ClassicLogin.vue';
-
 definePageMeta({
   middleware: 'already-auth',
   layout: 'clean',
@@ -19,6 +17,6 @@ section {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 90vh;
+  height: 100%;
 }
 </style>

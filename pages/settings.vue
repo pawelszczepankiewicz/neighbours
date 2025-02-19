@@ -500,7 +500,7 @@ watchEffect(async () => {
 
 <style lang="scss" scoped>
 .settings-card {
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--color-gray-light);
 }
 
@@ -511,7 +511,7 @@ watchEffect(async () => {
     var(--color-green-light),
     var(--color-green)
   );
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -584,7 +584,7 @@ watchEffect(async () => {
     display: inline-block;
     font-size: 0.9rem;
     border: 1px solid var(--color-black);
-    border-radius: 20px;
+    border-radius: 10px;
     padding: 5px 15px;
   }
 }
@@ -615,7 +615,7 @@ watchEffect(async () => {
   cursor: pointer;
   transition: background-color 0.2s;
   box-sizing: border-box;
-  min-height: 75px;
+  min-height: 70px;
   width: 100%;
   background: none;
   border: none;
@@ -689,7 +689,7 @@ watchEffect(async () => {
     background-color: var(--color-red);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 0.75rem 1.5rem;
     margin-top: 1rem;
     cursor: pointer;

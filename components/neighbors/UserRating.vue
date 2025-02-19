@@ -22,6 +22,7 @@
       <NeighborsRating
         :user-id="card.userId"
         :user-name="userName"
+        :rating-comments="userRatingComments"
         @close="isRatingModalOpen = false"
         @rating-updated="fetchUserRatings"
       />
@@ -46,7 +47,8 @@ const props = defineProps({
 const { $firestore } = useNuxtApp();
 
 const isRatingModalOpen = ref(false);
-const userRatings = ref<{ [key: string]: UserRatingsData }>({});
+const userRatingComments = ref([]);
+const userRatings = ref({});
 
 onMounted(() => {
   fetchUserRatings();
@@ -67,12 +69,13 @@ const getCardRatingCount = () => {
 
 const fetchUserRatings = async () => {
   try {
-    const userDocRef = doc($firestore, 'users', props.card.userId);
+    const userDocRef = doc($firestore, 'userProfiles', props.card.userId);
     const userDoc = await getDoc(userDocRef);
 
     if (userDoc.exists()) {
       const userData = userDoc.data();
       const ratings = userData.ratings || [];
+      userRatingComments.value = userData.ratings || [];
       userRatings.value = calculateRatingStats(ratings);
     }
   } catch (error) {

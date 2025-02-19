@@ -130,7 +130,7 @@ onMounted(fetchFriendsList);
   color: var(--color-blue);
   background-color: var(--color-blue-light);
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 10px;
   font-weight: normal;
 }
 

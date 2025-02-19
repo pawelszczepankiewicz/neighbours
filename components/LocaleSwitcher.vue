@@ -36,7 +36,7 @@ const languages = [
   gap: 8px;
   background-color: var(--color-gray-light);
   padding: 4px;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .language-button {
@@ -45,7 +45,7 @@ const languages = [
   gap: 6px;
   padding: 6px 12px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   background: transparent;
   color: var(--color-gray);
   font-size: 14px;

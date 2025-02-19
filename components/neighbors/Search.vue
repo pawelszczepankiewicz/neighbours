@@ -59,7 +59,7 @@ const clearSearch = () => {
   width: 100%;
   padding: 5px 2.5rem;
   border: 1px solid var(--color-gray-light);
-  border-radius: 8px;
+  border-radius: 10px;
   transition: all 0.3s ease;
   background-color: var(--color-white);
 

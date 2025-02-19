@@ -85,7 +85,7 @@ const signInWithGoogle = async () => {
     background-color: transparent;
     border: 1px solid var(--color-gray);
     padding: 10px 15px;
-    border-radius: 20px;
+    border-radius: 10px;
     font-weight: 600;
   }
 }

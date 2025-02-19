@@ -83,6 +83,6 @@ const handleImageClick = (imageUrl: string) => {
 .enlarged-image {
   max-width: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 </style>

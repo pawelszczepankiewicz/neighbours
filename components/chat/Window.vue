@@ -97,7 +97,7 @@ watch(messages, () => {
 .message {
   max-width: 70%;
   padding: 0.5rem 1rem;
-  border-radius: 1rem;
+  border-radius: 10px;
   word-break: break-word;
 
   &-text {

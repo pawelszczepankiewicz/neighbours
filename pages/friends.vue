@@ -63,7 +63,11 @@
       </div>
     </div>
 
-    <BaseModal v-model="isRemoveModalOpen" title="Remove Friend">
+    <BaseModal
+      v-model="isRemoveModalOpen"
+      title="Remove Friend"
+      set-yinset-auto
+    >
       <div class="remove-confirmation">
         <p>
           Are you sure you want to remove
@@ -252,7 +256,7 @@ watchEffect(() => {
   padding: 16px;
   background: var(--color-white);
   border: 1px solid var(--color-gray-light);
-  border-radius: 12px;
+  border-radius: 10px;
   transition: transform 0.2s ease;
 
   &:hover {
@@ -321,7 +325,7 @@ watchEffect(() => {
   gap: 6px;
   padding: 8px 16px;
   font-size: 0.875rem;
-  border-radius: 8px;
+  border-radius: 10px;
   width: auto;
 
   &.message-btn {
@@ -340,10 +344,15 @@ watchEffect(() => {
   }
 }
 
+.remove-confirmation {
+  text-align: center;
+}
+
 .modal-actions {
   display: flex;
   gap: 12px;
-  justify-content: flex-end;
+  justify-content: center;
+  margin-top: 20px;
 
   button {
     width: auto;

@@ -25,7 +25,13 @@
     <NeighborsUserRating :card="card" :user-name="userProfile?.userName" />
 
     <div>
-      <h2 @click="$router.push(localePath(`/offer/${card.id}`))">
+      <h2
+        @click="
+          !$route.fullPath.includes('/offer/')
+            ? $router.push(localePath(`/offer/${card.id}`))
+            : ''
+        "
+      >
         {{ card.title }}
       </h2>
     </div>
@@ -68,6 +74,7 @@
     <BaseModal
       v-model="isCommentsModalOpen"
       title="Comments"
+      max-height="80vh"
       @closed="currentCardId = null"
     >
       <NeighborsComments :current-card-id="card.id" />
@@ -264,7 +271,7 @@ watchEffect(() => {
   font-size: 12px;
   font-weight: 600;
   padding: 5px 10px;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .location {

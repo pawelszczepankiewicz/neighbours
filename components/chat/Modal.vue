@@ -2,6 +2,7 @@
   <BaseModal
     v-model="isChatModalVisible"
     title="Chat"
+    max-height="80vh"
     @closed="handleModalClose"
   >
     <ChatWindow :receiver-id="receiverId" />

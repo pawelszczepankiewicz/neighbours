@@ -52,7 +52,7 @@ defineEmits(['update:modelValue']);
 .category-btn {
   white-space: nowrap;
   padding: 8px 16px;
-  border-radius: 20px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   background-color: var(--color-gray-light);

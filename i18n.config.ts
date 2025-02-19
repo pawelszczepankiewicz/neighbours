@@ -55,6 +55,23 @@ export default defineI18nConfig(() => ({
             signUp: 'Sign up',
             signIn: 'Sign in',
           },
+          policies: {
+            terms: {
+              label: 'I accept the ',
+              link: 'Terms and Conditions',
+            },
+            privacy: {
+              label: 'I agree to the ',
+              link: 'Privacy Policy',
+            },
+            cookies: {
+              label: 'I accept the ',
+              link: 'Cookies Policy',
+            },
+            errors: {
+              required: 'You must accept all policies to continue',
+            },
+          },
         },
       },
       settings: {
@@ -213,6 +230,23 @@ export default defineI18nConfig(() => ({
             hasAccount: 'Masz już konto?',
             signUp: 'Zarejestruj się',
             signIn: 'Zaloguj się',
+          },
+          policies: {
+            terms: {
+              label: 'I accept the ',
+              link: 'Terms and Conditions',
+            },
+            privacy: {
+              label: 'I agree to the ',
+              link: 'Privacy Policy',
+            },
+            cookies: {
+              label: 'I accept the ',
+              link: 'Cookies Policy',
+            },
+            errors: {
+              required: 'You must accept all policies to continue',
+            },
           },
         },
       },

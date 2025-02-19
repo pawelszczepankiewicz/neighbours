@@ -217,7 +217,7 @@ onMounted(fetchOfferData);
   width: 100%;
   padding: 8px;
   border: 1px solid var(--color-gray-light);
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 16px;
 
   &:focus {

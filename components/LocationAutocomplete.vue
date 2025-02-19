@@ -95,7 +95,7 @@ const selectLocation = (location) => {
   width: 100%;
   padding: 10px;
   border: 1px solid var(--color-gray-light);
-  border-radius: 5px;
+  border-radius: 10px;
   text-overflow: ellipsis;
 
   &-icon {
@@ -114,7 +114,7 @@ const selectLocation = (location) => {
   padding: 0;
   margin: 0;
   border: 1px solid var(--color-gray-light);
-  border-radius: 5px;
+  border-radius: 10px;
   max-height: 150px;
   overflow-y: auto;
   background-color: white;
