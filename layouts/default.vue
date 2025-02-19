@@ -1,13 +1,24 @@
 <template>
   <div class="default-layout">
+    <AppPullDownToRefresh
+      v-if="!$route.path.includes('/offers')"
+      @refresh="handleRefresh"
+    />
     <AppHeader />
     <slot />
     <AppMenu />
   </div>
 </template>
 
+<script setup>
+const handleRefresh = async () => {
+  window.location.reload();
+};
+</script>
+
 <style lang="scss" scoped>
 .default-layout {
-  margin-top: calc(50px + env(safe-area-inset-top));
+  margin: calc(50px + env(safe-area-inset-top)) 0
+    calc(70px + env(safe-area-inset-bottom)) 0;
 }
 </style>

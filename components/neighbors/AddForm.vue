@@ -21,6 +21,7 @@
         type="text"
         required
         maxlength="100"
+        minlength="3"
       />
       <p v-if="errors.titleError" class="error">{{ errors.titleError }}</p>
     </div>
@@ -33,6 +34,7 @@
         rows="4"
         required
         maxlength="250"
+        minlength="3"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
         {{ errors.descriptionError }}
@@ -121,6 +123,7 @@ const { user } = useAuth();
 const router = useRouter();
 const { showToast } = useToast();
 const { categories, durations, participants } = useOfferConstants();
+const localePath = useLocalePath();
 
 const MAX_OFFERS = 3;
 const userOffersCount = ref(0);
@@ -168,6 +171,20 @@ const setOfferLocation = (location: IqLocation) => {
 const handleSubmit = async () => {
   if (!user.value) return;
 
+  const trimmedTitle = formData.title.trim();
+  const trimmedDescription = formData.description.trim();
+
+  if (trimmedTitle.length < 3) {
+    errors.value.titleError = 'Title must be at least 3 characters long';
+    return;
+  }
+
+  if (trimmedDescription.length < 3) {
+    errors.value.descriptionError =
+      'Description must be at least 3 characters long';
+    return;
+  }
+
   // Check offers count
   await checkUserOffersCount();
   if (userOffersCount.value >= MAX_OFFERS) {
@@ -182,8 +199,6 @@ const handleSubmit = async () => {
 
   const finalOfferData: Offer = {
     userId: user.value.uid,
-    userName: user.value.displayName ?? 'Anonymous',
-    photoURL: user.value.photoURL,
     likes: [],
     createdAt: Date.now(),
     archived: false,
@@ -194,7 +209,7 @@ const handleSubmit = async () => {
     const { $firestore } = useNuxtApp();
     const colRef = collection($firestore, 'offers');
     await addDoc(colRef, finalOfferData);
-    router.push('/');
+    router.push(localePath('/'));
     showToast('Operation successful!', 'success');
   } catch (error) {
     console.error('Error adding offer:', error);
@@ -270,7 +285,8 @@ onMounted(() => {
 }
 
 .error {
-  color: var(--color-error);
+  color: var(--color-red);
+  font-style: italic;
   font-size: 14px;
   margin-top: 5px;
 }

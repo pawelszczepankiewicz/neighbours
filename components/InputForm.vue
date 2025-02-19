@@ -1,6 +1,6 @@
 # CommentForm.vue
 <template>
-  <div class="comment-form">
+  <div class="comment-form" :class="{ 'keyboard-visible': isKeyboardVisible }">
     <form @submit.prevent="handleSubmit">
       <div class="input-wrapper">
         <textarea
@@ -38,6 +38,9 @@
 </template>
 
 <script setup lang="ts">
+import { Capacitor } from '@capacitor/core';
+import { Keyboard } from '@capacitor/keyboard';
+
 const props = defineProps({
   disabled: {
     type: Boolean,
@@ -53,9 +56,33 @@ const emit = defineEmits<{
   (e: 'submit', text: string): void;
 }>();
 
+const isKeyboardVisible = ref(false);
 const inputText = ref('');
 const showEmojiPicker = ref(false);
 const textareaRef = ref<HTMLTextAreaElement | null>(null);
+
+// Check if running on native platform
+const isNativePlatform = Capacitor.isNativePlatform();
+
+onMounted(async () => {
+  if (isNativePlatform) {
+    // Only add keyboard listeners on native platforms
+    await Keyboard.addListener('keyboardWillShow', () => {
+      isKeyboardVisible.value = true;
+    });
+
+    await Keyboard.addListener('keyboardWillHide', () => {
+      isKeyboardVisible.value = false;
+    });
+  }
+});
+
+onUnmounted(async () => {
+  if (isNativePlatform) {
+    // Only remove listeners if we're on native platform
+    await Keyboard.removeAllListeners();
+  }
+});
 
 const onSelectEmoji = (emoji: string) => {
   inputText.value += emoji;
@@ -106,6 +133,18 @@ const handleSubmit = () => {
   flex-direction: column;
   min-height: 30px;
   background-color: var(--color-white);
+  position: relative;
+  z-index: 1000;
+
+  &.keyboard-visible {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    background-color: var(--color-white);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
 
   form {
     display: flex;
@@ -191,9 +230,23 @@ const handleSubmit = () => {
   }
 }
 
+.keyboard-visible {
+  .emoji-picker {
+    bottom: 100%;
+    right: 0;
+  }
+}
+
+// Add CSS to handle viewport height on Android
+@supports (-webkit-touch-callout: none) {
+  .comment-form {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 .emoji-picker {
   position: absolute;
-  bottom: 100%;
+  bottom: 50px;
   right: 0;
   margin-bottom: 8px;
   z-index: 10;

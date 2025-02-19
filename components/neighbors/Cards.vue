@@ -13,11 +13,17 @@
       :card="neightbour"
     />
 
-    <p v-if="filteredCards.length == 0">No results</p>
+    <p v-if="filteredCards.length == 0" class="no-results">No results</p>
   </section>
 
   <section v-else class="start-search">
-    <h2>Select location to search</h2>
+    <div v-if="!$route.path.includes('/my-offers')">
+      <h2 class="start-search-title">Where to look?</h2>
+      <LocationAutocomplete @update:selected-location="setGlobalLocation" />
+    </div>
+    <div v-else>
+      <h2>No activities added</h2>
+    </div>
     <RadarIcon />
   </section>
 </template>
@@ -32,6 +38,12 @@ const props = defineProps({
 
 const searchQuery = ref('');
 const selectedCategory = ref(null);
+
+const selectedLocation = useState('selectedLocation');
+
+const setGlobalLocation = (location: IqLocation) => {
+  selectedLocation.value = location;
+};
 
 const uniqueCategories = computed(() => {
   return [...new Set(props.cardsList.map((card) => card.category))].filter(
@@ -76,11 +88,22 @@ const handleSearch = (query: string) => {
   gap: 10px;
   text-align: center;
   height: 80vh;
+
+  &-title {
+    margin-bottom: 10px;
+  }
 }
 
 .neightbours {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.no-results {
+  text-align: center;
+  color: var(--color-gray);
+  margin-top: 20px;
+  font-style: italic;
 }
 </style>

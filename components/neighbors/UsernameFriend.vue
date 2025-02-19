@@ -1,6 +1,6 @@
 <template>
   <p class="username-container">
-    <span class="username">{{ card.userName }}</span>
+    <span class="username">{{ userName }}</span>
     <span
       v-if="card.userId !== user?.uid"
       :class="[
@@ -17,7 +17,7 @@
     <div class="friend-confirmation">
       <p>
         Are you sure you want to {{ isFriend ? 'remove' : 'add' }}
-        <strong>{{ friendToToggle?.userName }}</strong>
+        <strong>{{ userName }}</strong>
         {{ isFriend ? 'from' : 'to' }} your friends list?
       </p>
       <div class="modal-actions">
@@ -51,6 +51,10 @@ const props = defineProps({
   card: {
     type: Object,
     required: true,
+  },
+  userName: {
+    type: String,
+    default: 'Anonymous',
   },
 });
 

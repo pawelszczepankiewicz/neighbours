@@ -24,6 +24,7 @@ import { Capacitor } from '@capacitor/core';
 const { $auth } = useNuxtApp();
 const { user } = useAuth();
 const router = useRouter();
+const localePath = useLocalePath();
 
 const loading = ref(false);
 const error = ref('');
@@ -42,7 +43,7 @@ const signInWithGoogle = async () => {
     } else {
       // Use popup for web platform
       await signInWithPopup($auth, provider);
-      router.push('/');
+      router.push(localePath('/'));
     }
   } catch (err) {
     error.value = err.message;

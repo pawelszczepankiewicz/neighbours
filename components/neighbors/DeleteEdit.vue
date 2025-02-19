@@ -1,12 +1,12 @@
 <template>
   <div
-    v-if="user?.uid === card.userId && $route.path === '/my-offers'"
+    v-if="user?.uid === card.userId && $route.path.includes('/my-offers')"
     class="delete-offer"
   >
     <span class="fa-solid fa-trash" @click="showDeleteConfirmation"></span>
     <span
       class="fa-solid fa-edit"
-      @click="$router.push(`/offer/${card.id}/edit`)"
+      @click="$router.push(localePath(`/offer/${card.id}/edit`))"
     ></span>
 
     <BaseModal
@@ -62,6 +62,7 @@ const { $firestore } = useNuxtApp();
 const { user } = useAuth();
 const { showToast } = useToast();
 const myOffers = useState('myOffers');
+const localePath = useLocalePath();
 
 const isDeleteModalOpen = ref(false);
 const offerToDelete = ref(null);

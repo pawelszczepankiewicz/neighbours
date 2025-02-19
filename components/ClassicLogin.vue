@@ -58,6 +58,23 @@
         <p v-if="errors.confirmPassword" class="auth-input__error">
           {{ errors.confirmPassword }}
         </p>
+
+        <label for="username" class="auth-input__label">
+          {{ $t('auth.form.username.label') }}
+        </label>
+        <input
+          id="username"
+          v-model="username"
+          type="text"
+          class="auth-input__field"
+          :class="{ 'auth-input__field--error': errors.username }"
+          required
+          autocomplete="username"
+          minlength="3"
+        />
+        <p v-if="errors.username" class="auth-input__error">
+          {{ errors.username }}
+        </p>
       </div>
 
       <button type="submit" :disabled="loading" class="auth-form__submit">
@@ -85,13 +102,18 @@ import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  updateProfile,
 } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 
 const { t } = useI18n();
+const { $firestore } = useNuxtApp();
+
 const isLogin = ref(true);
 const email = ref('');
 const password = ref('');
 const confirmPassword = ref('');
+const username = ref('');
 const loading = ref(false);
 const error = ref('');
 const errors = ref({
@@ -107,11 +129,13 @@ const buttonText = computed(() => {
   return t(`auth.form.buttons.${isLogin.value ? 'login' : 'register'}`);
 });
 
+// Update validation to include username
 const validateForm = () => {
   errors.value = {
     email: '',
     password: '',
     confirmPassword: '',
+    username: '',
   };
 
   if (!email.value) {
@@ -127,6 +151,12 @@ const validateForm = () => {
   }
 
   if (!isLogin.value) {
+    if (!username.value) {
+      errors.value.username = t('auth.form.username.errors.required');
+    } else if (username.value.length < 3) {
+      errors.value.username = t('auth.form.username.errors.tooShort');
+    }
+
     if (!confirmPassword.value) {
       errors.value.confirmPassword = t(
         'auth.form.confirmPassword.errors.required'
@@ -141,6 +171,35 @@ const validateForm = () => {
   return !Object.values(errors.value).some((error) => error);
 };
 
+// Function to create user profile documents
+const createUserProfiles = async (user) => {
+  try {
+    // Update Firebase Auth profile
+    await updateProfile(user, {
+      displayName: username.value,
+    });
+
+    // Create public profile document
+    await setDoc(doc($firestore, 'userProfiles', user.uid), {
+      userName: username.value,
+      photoURL: null,
+      createdAt: Date.now(),
+    });
+
+    // Create private user document
+    await setDoc(doc($firestore, 'users', user.uid), {
+      email: user.email,
+      userName: username.value,
+      photoURL: null,
+      friends: [],
+      createdAt: Date.now(),
+    });
+  } catch (err) {
+    console.error('Error creating user profiles:', err);
+    throw new Error('Failed to create user profiles');
+  }
+};
+
 const handleSubmit = async () => {
   if (!validateForm()) return;
 
@@ -152,10 +211,17 @@ const handleSubmit = async () => {
     if (isLogin.value) {
       await signInWithEmailAndPassword(auth, email.value, password.value);
     } else {
-      await createUserWithEmailAndPassword(auth, email.value, password.value);
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email.value,
+        password.value
+      );
+      await createUserProfiles(userCredential.user);
     }
     navigateTo('/');
   } catch (err) {
+    console.log(err);
+
     error.value = err.message;
   } finally {
     loading.value = false;
@@ -169,7 +235,11 @@ const toggleMode = () => {
     email: '',
     password: '',
     confirmPassword: '',
+    username: '', // Reset username errors
   };
+  if (isLogin.value) {
+    username.value = ''; // Clear username when switching to login
+  }
 };
 </script>
 
@@ -177,7 +247,7 @@ const toggleMode = () => {
 .auth-card {
   max-width: 400px;
   width: 100%;
-  margin: 2rem auto;
+  margin: 0;
   padding: 1rem;
   border-radius: 8px;
   border: 1px solid var(--color-gray-light);
@@ -205,6 +275,7 @@ const toggleMode = () => {
 
 .auth-input {
   margin-bottom: 1rem;
+  position: relative;
 
   &__label {
     display: block;
@@ -226,12 +297,13 @@ const toggleMode = () => {
     color: var(--color-red);
     font-size: 0.8rem;
     margin: 0.25rem 0 0 0;
+    font-style: italic;
   }
 }
 
 .auth-form {
   &__submit {
-    margin: 0 0 1rem 0;
+    margin: 20px 0 1rem 0;
     color: var(--color-white);
     transition: background-color 0.3s ease;
 
@@ -245,6 +317,7 @@ const toggleMode = () => {
     text-align: center;
     margin-bottom: 1rem;
     font-size: 0.9rem;
+    font-style: italic;
   }
 
   &__link {

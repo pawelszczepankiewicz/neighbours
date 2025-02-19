@@ -1,6 +1,6 @@
 <template>
   <nav>
-    <ul>
+    <ul class="navigation-menu">
       <li
         v-for="item in menuItems"
         :key="item.item"
@@ -19,6 +19,7 @@
         </NuxtLink>
       </li>
     </ul>
+    <div class="mobile-safe-area"></div>
   </nav>
 </template>
 
@@ -48,25 +49,28 @@ nav {
   position: fixed;
   inset: auto 0 0 0;
   border-top: 1px solid var(--color-gray-light);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.navigation-menu {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 50px;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
   z-index: 10;
-  padding-bottom: env(safe-area-inset-bottom);
-
-  ul {
-    width: 100%;
-    max-width: 300px;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
 
   li {
     cursor: pointer;
@@ -101,5 +105,11 @@ nav {
   align-items: center;
   justify-content: center;
   font-weight: bold;
+}
+
+.mobile-safe-area {
+  background-color: #767676;
+  height: env(safe-area-inset-bottom);
+  min-height: env(safe-area-inset-bottom);
 }
 </style>

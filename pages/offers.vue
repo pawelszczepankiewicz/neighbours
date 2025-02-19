@@ -1,6 +1,6 @@
 <template>
   <section>
-    <h2>Add offer</h2>
+    <h2>Add activity</h2>
     <NeighborsAddForm />
   </section>
 </template>

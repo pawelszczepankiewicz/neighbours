@@ -111,6 +111,7 @@ const props = defineProps({
 const { user } = useAuth();
 const router = useRouter();
 const { showToast } = useToast();
+const localePath = useLocalePath();
 
 const { categories, durations, participants } = useOfferConstants();
 
@@ -151,7 +152,7 @@ const fetchOfferData = async () => {
       formData.participants = data.participants;
     } else {
       showToast('Offer not found', 'error');
-      router.push('/');
+      router.push(localePath('/'));
     }
   } catch (error) {
     console.error('Error fetching offer:', error);
@@ -180,7 +181,7 @@ const handleSubmit = async () => {
       updatedAt: Date.now(),
     });
 
-    router.push(`/offer/${props.offerId}`);
+    router.push(localePath(`/offer/${props.offerId}`));
     showToast('Offer updated successfully!', 'success');
   } catch (error) {
     console.error('Error updating offer:', error);

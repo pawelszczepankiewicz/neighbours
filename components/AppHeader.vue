@@ -32,7 +32,7 @@ header {
   align-items: center;
   gap: 10px;
   height: 60px;
-  padding: 0 20px 0 20px;
+  padding: 0 10px 0 10px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -40,6 +40,7 @@ header {
 
 .mobile-safe-area {
   height: env(safe-area-inset-top);
+  min-height: env(safe-area-inset-top);
   background-color: #767676;
 }
 </style>

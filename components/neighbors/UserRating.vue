@@ -17,10 +17,11 @@
       v-model="isRatingModalOpen"
       set-yinset-auto
       title="Submit rating"
+      @click.stop
     >
       <NeighborsRating
         :user-id="card.userId"
-        :user-name="card.userName"
+        :user-name="userName"
         @close="isRatingModalOpen = false"
         @rating-updated="fetchUserRatings"
       />
@@ -35,6 +36,10 @@ const props = defineProps({
   card: {
     type: Object,
     required: true,
+  },
+  userName: {
+    type: String,
+    default: 'Anonymous',
   },
 });
 

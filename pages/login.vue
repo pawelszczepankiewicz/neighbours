@@ -15,6 +15,7 @@ definePageMeta({
 
 <style lang="scss" scoped>
 section {
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;

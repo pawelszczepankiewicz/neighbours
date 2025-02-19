@@ -43,10 +43,7 @@
             <span v-else class="fa-regular fa-user"></span>
           </div>
           <div class="friend-details">
-            <h4 class="friend-name">{{ friend.uid }}</h4>
-            <p class="friend-status" :class="{ 'is-online': friend.isOnline }">
-              {{ friend.isOnline ? 'Online' : 'Offline' }}
-            </p>
+            <h4 class="friend-name">{{ friend.userName }}</h4>
           </div>
         </div>
 
@@ -95,6 +92,7 @@ const { user } = useAuth();
 const router = useRouter();
 const receiverId = useState('receiverId');
 const { showChatModal } = useUi();
+const localePath = useLocalePath();
 
 const isLoading = ref(true);
 const friendsList = ref([]);
@@ -106,7 +104,7 @@ const filteredFriends = computed(() => {
   if (!searchQuery.value) return friendsList.value;
   const query = searchQuery.value.toLowerCase();
   return friendsList.value.filter((friend) =>
-    friend.userName.toLowerCase().includes(query)
+    friend.userName?.toLowerCase().includes(query)
   );
 });
 
@@ -115,18 +113,24 @@ const fetchFriends = async () => {
 
   isLoading.value = true;
   try {
+    // Get the user's friends list
     const userDoc = await getDoc(doc($firestore, 'users', user.value.uid));
     if (!userDoc.exists()) return;
 
     const friendIds = userDoc.data().friends || [];
+
+    // Get only public data from userProfiles collection
     const friendsData = await Promise.all(
       friendIds.map(async (friendId: string) => {
-        const friendDoc = await getDoc(doc($firestore, 'users', friendId));
-        if (friendDoc.exists()) {
+        const profileDoc = await getDoc(
+          doc($firestore, 'userProfiles', friendId)
+        );
+
+        if (profileDoc.exists()) {
           return {
-            uid: friendDoc.id,
-            ...friendDoc.data(),
-            isOnline: Math.random() < 0.3, // Simulated online status
+            uid: profileDoc.id,
+            userName: profileDoc.data().userName || 'Anonymous',
+            photoURL: profileDoc.data().photoURL || null,
           };
         }
         return null;
@@ -136,6 +140,7 @@ const fetchFriends = async () => {
     friendsList.value = friendsData.filter(Boolean);
   } catch (error) {
     console.error('Error fetching friends:', error);
+    showToast('Failed to fetch friends', 'error');
   } finally {
     isLoading.value = false;
   }
@@ -171,7 +176,7 @@ const startChat = (friend) => {
 };
 
 const navigateToSearch = () => {
-  router.push('/search');
+  router.push(localePath('/'));
 };
 
 // Fetch friends when user is authenticated

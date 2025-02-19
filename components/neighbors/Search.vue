@@ -57,10 +57,9 @@ const clearSearch = () => {
 
 .search-input {
   width: 100%;
-  padding: 0.75rem 2.5rem;
+  padding: 5px 2.5rem;
   border: 1px solid var(--color-gray-light);
   border-radius: 8px;
-  font-size: 1rem;
   transition: all 0.3s ease;
   background-color: var(--color-white);
 
@@ -86,7 +85,7 @@ const clearSearch = () => {
 .clear-search {
   position: absolute;
   right: 0.75rem;
-  top: 50%;
+  top: 48%;
   transform: translateY(-50%);
   cursor: pointer;
   color: var(--color-gray);

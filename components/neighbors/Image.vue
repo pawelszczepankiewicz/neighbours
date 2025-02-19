@@ -1,11 +1,11 @@
 <template>
   <p class="user-image">
     <img
-      v-if="card.photoURL"
-      :src="card.photoURL"
+      v-if="userPhoto"
+      :src="userPhoto"
       alt="User Image"
-      class="cursor-pointer"
-      @click="handleImageClick(card.photoURL)"
+      class="mini-image"
+      @click="handleImageClick(userPhoto)"
     />
     <span v-else class="fa-regular fa-user"></span>
 
@@ -32,6 +32,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  userPhoto: {
+    type: String,
+    default: null,
+  },
 });
 
 const isImageModalOpen = ref(false);
@@ -55,7 +59,7 @@ const handleImageClick = (imageUrl: string) => {
   align-items: center;
   background-color: var(--color-green);
 
-  img {
+  .mini-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -78,7 +82,6 @@ const handleImageClick = (imageUrl: string) => {
 
 .enlarged-image {
   max-width: 100%;
-  max-height: 80vh;
   object-fit: contain;
   border-radius: 8px;
 }

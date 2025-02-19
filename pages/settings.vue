@@ -46,7 +46,10 @@
 
       <!-- Settings List -->
       <div class="settings-list">
-        <button class="settings-item" @click="$router.push('/my-offers')">
+        <button
+          class="settings-item"
+          @click="$router.push(localePath('/my-offers'))"
+        >
           <div class="item-content">
             <i class="fa-regular fa-folder"></i>
             <div class="item-text">
@@ -55,7 +58,10 @@
           </div>
           <i class="fas fa-chevron-right" />
         </button>
-        <button class="settings-item" @click="$router.push('/friends')">
+        <button
+          class="settings-item"
+          @click="$router.push(localePath('/friends'))"
+        >
           <div class="item-content">
             <i class="fa-solid fa-user-group"></i>
             <div class="item-text">
@@ -174,12 +180,13 @@
 <script setup lang="ts">
 import { ref, computed, watchEffect } from 'vue';
 import { updateProfile, deleteUser, signOut } from 'firebase/auth';
-import { doc, setDoc, getDoc } from 'firebase/firestore';
+import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore';
 import {
   getStorage,
   ref as storageRef,
   uploadBytes,
   getDownloadURL,
+  deleteObject,
 } from 'firebase/storage';
 
 // Page metadata
@@ -193,6 +200,7 @@ const { $auth, $firestore } = useNuxtApp();
 const defaultLocation = useState('defaultLocation');
 const { showToast } = useToast();
 const selectedLocation = useState('selectedLocation');
+const localePath = useLocalePath();
 
 // Refs
 const fileInput = ref<HTMLInputElement | null>(null);
@@ -230,6 +238,39 @@ const remainingTime = computed(() => {
 
   return `${hours}h ${minutes}m`;
 });
+
+// Helper Functions
+const updateUserProfiles = async (updates: {
+  displayName?: string;
+  photoURL?: string;
+}) => {
+  if (!user.value?.uid) return;
+
+  try {
+    // Update private user document
+    const userDocRef = doc($firestore, 'users', user.value.uid);
+    await setDoc(userDocRef, updates, { merge: true });
+
+    // For public profile, only include fields that are provided
+    const publicProfileUpdates = {
+      updatedAt: Date.now(),
+    };
+
+    if (updates.displayName) {
+      publicProfileUpdates.userName = updates.displayName;
+    }
+    if (updates.photoURL) {
+      publicProfileUpdates.photoURL = updates.photoURL;
+    }
+
+    // Update public profile
+    const publicProfileRef = doc($firestore, 'userProfiles', user.value.uid);
+    await setDoc(publicProfileRef, publicProfileUpdates, { merge: true });
+  } catch (error) {
+    console.error('Error updating user profiles:', error);
+    throw error;
+  }
+};
 
 const updateNameChangeLimits = async (
   limits: Omit<NameChangeLimit, 'nextReset'>
@@ -281,6 +322,7 @@ const checkAndResetNameChanges = async () => {
   return false;
 };
 
+// Event Handlers
 const triggerFileInput = () => {
   fileInput.value?.click();
 };
@@ -302,7 +344,12 @@ const handleImageChange = async (event: Event) => {
     const snapshot = await uploadBytes(imageRef, optimizedImageFile);
     const downloadURL = await getDownloadURL(snapshot.ref);
 
+    // Update Firebase Auth profile
     await updateProfile($auth.currentUser, { photoURL: downloadURL });
+
+    // Update both profiles with new photo URL
+    await updateUserProfiles({ photoURL: downloadURL });
+
     user.value = { ...user.value, photoURL: downloadURL };
     showToast('Profile picture updated successfully', 'success');
   } catch (error) {
@@ -317,28 +364,33 @@ const handleNameChange = async () => {
   if (!canChangeName.value || !newDisplayName.value || !user.value) return;
 
   try {
-    // Check if we need to reset before processing the name change
     const wasReset = await checkAndResetNameChanges();
 
-    // If it wasn't reset and we're at the limit, prevent the change
     if (!wasReset && nameChanges.value.count >= 2) {
       showToast('Name change limit reached', 'error');
       return;
     }
 
+    // Update Firebase Auth profile
     await updateProfile($auth.currentUser, {
       displayName: newDisplayName.value,
     });
+
+    // Update both profiles with new display name
+    await updateUserProfiles({ displayName: newDisplayName.value });
+
     user.value = { ...user.value, displayName: newDisplayName.value };
 
     const newLimits = {
       ...nameChanges.value,
       count: nameChanges.value.count + 1,
     };
+
     await updateNameChangeLimits(newLimits);
 
     isNameModalOpen.value = false;
     newDisplayName.value = '';
+
     showToast('Display name updated successfully', 'success');
   } catch (error) {
     console.error('Error updating display name:', error);
@@ -376,7 +428,27 @@ const handleDeleteAccount = async () => {
   if (deleteConfirmation.value !== user.value?.email) return;
 
   try {
+    const uid = user.value.uid;
+
+    // Delete user's profile picture from storage
+    try {
+      const storage = getStorage();
+      const imageRef = storageRef(storage, `users/${uid}/profile`);
+      await deleteObject(imageRef);
+    } catch (error) {
+      console.error('Error deleting profile picture:', error);
+      // Continue with account deletion even if image deletion fails
+    }
+
+    // Delete user documents
+    await Promise.all([
+      deleteDoc(doc($firestore, 'users', uid)),
+      deleteDoc(doc($firestore, 'userProfiles', uid)),
+    ]);
+
+    // Delete Firebase Auth user
     await deleteUser($auth.currentUser);
+
     navigateTo('/');
     showToast('Account deleted successfully', 'success');
   } catch (error) {
@@ -398,7 +470,6 @@ watchEffect(async () => {
       defaultLocation.value = userData.defaultLocation ?? null;
 
       if (userData.nameChangeLimits) {
-        // Check if we need to calculate nextReset for existing data
         if (!userData.nameChangeLimits.nextReset) {
           const lastReset = new Date(userData.nameChangeLimits.lastReset);
           const nextReset = new Date(lastReset);
@@ -414,7 +485,6 @@ watchEffect(async () => {
           await checkAndResetNameChanges();
         }
       } else {
-        // Initialize limits if they don't exist
         const initialLimits = {
           count: 0,
           lastReset: new Date().toISOString(),

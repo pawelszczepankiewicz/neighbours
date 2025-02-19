@@ -1,26 +1,41 @@
 # NeighborCard.vue
 <template>
-  <div class="neightbours-card" :style="{ background: categoryDetails.style }">
-    <div v-if="$route.path !== '/my-offers'" class="category-corner">
+  <div
+    class="neightbours-card"
+    :style="{
+      background: categoryDetails.style,
+      'background-size': '100% 300px',
+      'background-repeat': 'no-repeat',
+    }"
+  >
+    <div v-if="!$route.path.includes('/my-offers')" class="category-corner">
       <span :class="categoryDetails.icon"></span>
     </div>
 
     <NeighborsDeleteEdit :card="card" />
 
     <div class="user">
-      <NeighborsImage :card="card" />
-      <NeighborsUsernameFriend :card="card" />
+      <NeighborsImage :card="card" :user-photo="userProfile?.photoURL" />
+      <NeighborsUsernameFriend
+        :card="card"
+        :user-name="userProfile?.userName"
+      />
     </div>
 
-    <NeighborsUserRating :card="card" />
+    <NeighborsUserRating :card="card" :user-name="userProfile?.userName" />
 
     <div>
-      <h2 @click="$router.push(`/offer/${card.id}`)">
+      <h2 @click="$router.push(localePath(`/offer/${card.id}`))">
         {{ card.title }}
       </h2>
     </div>
     <div>
-      <p class="category">{{ card.category ?? 'no category' }}</p>
+      <p class="category">
+        {{
+          categories.find((cat) => cat.key === card.category).value ??
+          'no category'
+        }}
+      </p>
     </div>
     <h4>{{ card.description }}</h4>
     <div class="location">
@@ -74,6 +89,7 @@ const { $firestore } = useNuxtApp();
 const { user } = useAuth();
 const { showChatModal } = useUi();
 const { categories } = useOfferConstants();
+const localePath = useLocalePath();
 
 const receiverId = useState('receiverId');
 const myFavourites = useState('myFavourites');
@@ -81,6 +97,7 @@ const selectedLocation = useState('selectedLocation');
 
 const currentCardId = ref(null);
 const isCommentsModalOpen = ref(false);
+const userProfile = ref(null);
 
 const distance = computed(() => {
   if (
@@ -133,7 +150,7 @@ const getTimeLeft = () => {
   const hours = Math.floor(totalHoursLeft % 24);
 
   if (isNaN(days) || isNaN(hours)) {
-    return 'Not set';
+    return 'Time not set';
   }
 
   // Format the output
@@ -192,6 +209,33 @@ const setCurrentChat = (neightbour) => {
   receiverId.value = neightbour.userId;
   showChatModal();
 };
+
+// Public user profile
+const fetchUserProfile = async () => {
+  if (!props.card.userId) return;
+
+  try {
+    const profileDoc = await getDoc(
+      doc($firestore, 'userProfiles', props.card.userId)
+    );
+
+    if (profileDoc.exists()) {
+      userProfile.value = {
+        userName: profileDoc.data().userName,
+        photoURL: profileDoc.data().photoURL,
+      };
+    }
+  } catch (error) {
+    console.error('Error fetching user profile:', error);
+  }
+};
+
+// Add this watch effect to fetch profile when card changes
+watchEffect(() => {
+  if (props.card.userId) {
+    fetchUserProfile();
+  }
+});
 </script>
 
 <style lang="scss" scoped>

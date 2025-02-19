@@ -1,4 +1,3 @@
-# RadiusSelector.vue
 <template>
   <div>
     <div class="radius" @click="isModalOpen = true">{{ displayRadius }}</div>
@@ -25,20 +24,24 @@
 const radius = useState('radius', () => 200);
 const isModalOpen = ref(false);
 
+const { t } = useI18n();
+
 const radiusOptions = [
-  { value: 1, label: '1 km' },
-  { value: 5, label: '5 km' },
-  { value: 10, label: '10 km' },
-  { value: 20, label: '20 km' },
-  { value: 50, label: '50 km' },
-  { value: 100, label: '100 km' },
-  { value: 200, label: '200 km' },
-  { value: 400, label: '400 km' },
-  { value: Infinity, label: '🌍' },
+  { value: 1, label: t('radius.options.1') },
+  { value: 5, label: t('radius.options.5') },
+  { value: 10, label: t('radius.options.10') },
+  { value: 20, label: t('radius.options.20') },
+  { value: 50, label: t('radius.options.50') },
+  { value: 100, label: t('radius.options.100') },
+  { value: 200, label: t('radius.options.200') },
+  { value: 400, label: t('radius.options.400') },
+  { value: Infinity, label: t('radius.options.infinity') },
 ];
 
 const displayRadius = computed(() =>
-  radius.value === Infinity ? '🌍' : `${radius.value} km`
+  radius.value === Infinity
+    ? t('radius.display.infinity')
+    : `${radius.value} km`
 );
 
 const handleRadiusSelect = (value: number) => {
@@ -67,10 +70,6 @@ const handleRadiusSelect = (value: number) => {
 
 .radius-container {
   box-sizing: border-box;
-  max-height: min(
-    400px,
-    70vh
-  ); // Maximum height of 70% of viewport height or 400px
   overflow: hidden; // Hide scrollbar when not needed
 }
 

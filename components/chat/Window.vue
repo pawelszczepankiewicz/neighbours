@@ -2,10 +2,12 @@
 <template>
   <div class="chat-container">
     <div ref="messageList" class="messages">
-      <div v-if="loading" class="loading">Loading...</div>
+      <div v-if="loading" class="loading">
+        {{ $t('chat.loading.messages') }}
+      </div>
       <template v-else>
         <div v-if="!messages.length" class="no-messages">
-          No messages yet. Start the conversation!
+          {{ $t('chat.empty.messages') }}
         </div>
         <div
           v-for="msg in messages"
@@ -21,7 +23,7 @@
 
     <InputForm
       :disabled="isInputDisabled"
-      placeholder="Type message..."
+      :placeholder="$t('chat.input.placeholder')"
       @submit="handleSendMessage"
     />
   </div>

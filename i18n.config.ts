@@ -4,6 +4,7 @@ export default defineI18nConfig(() => ({
   messages: {
     en: {
       auth: {
+        logout: 'Logout',
         titles: {
           login: 'Welcome Back',
           register: 'Create Account',
@@ -18,6 +19,13 @@ export default defineI18nConfig(() => ({
             errors: {
               required: 'Email is required',
               invalid: 'Invalid email format',
+            },
+          },
+          username: {
+            label: 'Username',
+            errors: {
+              required: 'Username is required',
+              tooShort: ' Username must be at least 3 characters long',
             },
           },
           password: {
@@ -122,9 +130,40 @@ export default defineI18nConfig(() => ({
       participants: {
         count: '0 people | 1 person | {n} people',
       },
+      chat: {
+        loading: {
+          chats: 'Loading chats...',
+          messages: 'Loading...',
+        },
+        empty: {
+          chats: 'No chats yet',
+          messages: 'No messages yet. Start the conversation!',
+        },
+        input: {
+          placeholder: 'Type message...',
+        },
+      },
+      radius: {
+        display: {
+          infinity: '🌍',
+          km: '{value} km',
+        },
+        options: {
+          '1': '1 km',
+          '5': '5 km',
+          '10': '10 km',
+          '20': '20 km',
+          '50': '50 km',
+          '100': '100 km',
+          '200': '200 km',
+          '400': '400 km',
+          infinity: '🌍',
+        },
+      },
     },
     pl: {
       auth: {
+        logout: 'Wyloguj',
         titles: {
           login: 'Witaj ponownie',
           register: 'Utwórz konto',
@@ -139,6 +178,13 @@ export default defineI18nConfig(() => ({
             errors: {
               required: 'Email jest wymagany',
               invalid: 'Nieprawidłowy format emaila',
+            },
+          },
+          username: {
+            label: 'Nazwa użytkownika',
+            errors: {
+              required: 'Nazwa użytkownika jest wymagana',
+              tooShort: 'Nazwa użytkownika musi mieć minimum 3 znaki',
             },
           },
           password: {
@@ -242,6 +288,36 @@ export default defineI18nConfig(() => ({
       },
       participants: {
         count: '0 osób | 1 osoba | {n} osoby | {n} osób',
+      },
+      chat: {
+        loading: {
+          chats: 'Ładowanie czatów...',
+          messages: 'Ładowanie...',
+        },
+        empty: {
+          chats: 'Brak czatów',
+          messages: 'Brak wiadomości. Rozpocznij konwersację!',
+        },
+        input: {
+          placeholder: 'Wpisz wiadomość...',
+        },
+      },
+      radius: {
+        display: {
+          infinity: '🌍',
+          km: '{value} km',
+        },
+        options: {
+          '1': '1 km',
+          '5': '5 km',
+          '10': '10 km',
+          '20': '20 km',
+          '50': '50 km',
+          '100': '100 km',
+          '200': '200 km',
+          '400': '400 km',
+          infinity: '🌍',
+        },
       },
     },
   },

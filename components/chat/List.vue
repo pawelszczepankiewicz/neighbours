@@ -1,8 +1,8 @@
 <template>
   <div class="chats-container">
-    <div v-if="loading" class="loading">Loading chats...</div>
+    <div v-if="loading" class="loading">{{ $t('chat.loading.chats') }}</div>
     <div v-else-if="!Object.keys(chats).length" class="no-chats">
-      No chats yet
+      {{ $t('chat.empty.chats') }}
     </div>
     <div v-else class="chat-list">
       <div
