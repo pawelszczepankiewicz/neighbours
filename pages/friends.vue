@@ -1,13 +1,12 @@
-<!-- pages/friends.vue -->
 <template>
   <div class="friends-container">
     <div class="friends-header">
-      <h2>My Friends</h2>
+      <h2>{{ $t('friends.title') }}</h2>
       <div class="search-box">
         <input
           v-model="searchQuery"
           type="text"
-          placeholder="Search friends..."
+          :placeholder="$t('friends.search.placeholder')"
           class="search-input"
         />
         <span class="fa-solid fa-search search-icon"></span>
@@ -16,14 +15,14 @@
 
     <div v-if="isLoading" class="friends-loading">
       <span class="fa-solid fa-circle-notch fa-spin"></span>
-      Loading friends...
+      {{ $t('friends.loading') }}
     </div>
 
     <div v-else-if="!friendsList.length" class="friends-empty">
       <span class="fa-regular fa-user-circle empty-icon"></span>
-      <p>You haven't added any friends yet</p>
+      <p>{{ $t('friends.empty.message') }}</p>
       <button class="find-friends-btn" @click="navigateToSearch">
-        Find Friends
+        {{ $t('friends.empty.button') }}
       </button>
     </div>
 
@@ -43,21 +42,23 @@
             <span v-else class="fa-regular fa-user"></span>
           </div>
           <div class="friend-details">
-            <h4 class="friend-name">{{ friend.userName }}</h4>
+            <h4 class="friend-name">
+              {{ friend.userName || $t('friends.notifications.defaultName') }}
+            </h4>
           </div>
         </div>
 
         <div class="friend-actions">
           <button class="action-btn message-btn" @click="startChat(friend)">
             <span class="fa-regular fa-comment"></span>
-            Message
+            {{ $t('friends.actions.message') }}
           </button>
           <button
             class="action-btn remove-btn"
             @click="showRemoveConfirmation(friend)"
           >
             <span class="fa-solid fa-user-minus"></span>
-            Remove
+            {{ $t('friends.actions.remove') }}
           </button>
         </div>
       </div>
@@ -65,21 +66,25 @@
 
     <BaseModal
       v-model="isRemoveModalOpen"
-      title="Remove Friend"
+      :title="$t('friends.modal.remove.title')"
       set-yinset-auto
     >
       <div class="remove-confirmation">
-        <p>
-          Are you sure you want to remove
-          <strong>{{ friendToRemove?.userName }}</strong>
-          from your friends list?
-        </p>
+        <p
+          v-html="
+            $t('friends.modal.remove.confirmation', {
+              name:
+                friendToRemove?.userName ||
+                $t('friends.notifications.defaultName'),
+            })
+          "
+        ></p>
         <div class="modal-actions">
           <button class="cancel-btn" @click="isRemoveModalOpen = false">
-            Cancel
+            {{ $t('friends.modal.remove.buttons.cancel') }}
           </button>
           <button class="confirm-btn" @click="confirmRemoveFriend">
-            Remove Friend
+            {{ $t('friends.modal.remove.buttons.confirm') }}
           </button>
         </div>
       </div>
@@ -97,6 +102,7 @@ const router = useRouter();
 const receiverId = useState('receiverId');
 const { showChatModal } = useUi();
 const localePath = useLocalePath();
+const { showToast } = useToast();
 
 const isLoading = ref(true);
 const friendsList = ref([]);
@@ -144,7 +150,7 @@ const fetchFriends = async () => {
     friendsList.value = friendsData.filter(Boolean);
   } catch (error) {
     console.error('Error fetching friends:', error);
-    showToast('Failed to fetch friends', 'error');
+    showToast(t('friends.notifications.fetchError'), 'error');
   } finally {
     isLoading.value = false;
   }
@@ -169,8 +175,9 @@ const confirmRemoveFriend = async () => {
     );
     isRemoveModalOpen.value = false;
     friendToRemove.value = null;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
-    console.error('Error removing friend:', error);
+    showToast(t('friends.notifications.removeError'), 'error');
   }
 };
 
@@ -194,7 +201,7 @@ watchEffect(() => {
 <style lang="scss" scoped>
 .friends-container {
   max-width: 800px;
-  margin: 0 auto;
+  margin: 70px 10px 10px 10px;
 }
 
 .friends-header {

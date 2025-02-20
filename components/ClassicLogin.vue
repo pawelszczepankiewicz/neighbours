@@ -32,6 +32,8 @@
       {{ $t(`auth.subtitles.${isLogin ? 'login' : 'register'}`) }}
     </p>
 
+    <LocaleSwitcher class="auth-card__locale" />
+
     <form class="auth-form" @submit.prevent="handleSubmit">
       <div class="auth-input">
         <label for="email" class="auth-input__label">{{
@@ -182,8 +184,6 @@
         </a>
       </p>
     </form>
-
-    <LocaleSwitcher class="auth-card__locale" />
   </div>
 </template>
 
@@ -371,8 +371,8 @@ const toggleMode = () => {
 .auth-card {
   max-width: 400px;
   width: 100%;
-  margin: 0;
-  padding: 1rem;
+  padding: 10px;
+  margin: 10px;
   border-radius: 10px;
   border: 1px solid var(--color-gray-light);
   background-color: var(--color-white);
@@ -427,7 +427,7 @@ const toggleMode = () => {
 
 .auth-form {
   &__submit {
-    margin: 20px 0 1rem 0;
+    margin: 10px 0 10px 0;
     color: var(--color-white);
     transition: background-color 0.3s ease;
 

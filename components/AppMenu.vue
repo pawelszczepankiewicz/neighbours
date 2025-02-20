@@ -49,12 +49,11 @@ nav {
   position: fixed;
   inset: auto 0 0 0;
   border-top: 1px solid var(--color-gray-light);
+  border-bottom: 1px solid var(--color-gray-light);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   z-index: 1;
+  width: 100%;
 }
 
 .navigation-menu {
@@ -70,7 +69,7 @@ nav {
   align-items: center;
   list-style: none;
   padding: 0;
-  margin: 0 0 10px 0;
+  margin: 0 auto;
 
   li {
     cursor: pointer;
@@ -109,6 +108,7 @@ nav {
 
 .mobile-safe-area {
   background-color: #767676;
+  width: 100%;
   height: env(safe-area-inset-bottom);
   min-height: env(safe-area-inset-bottom);
 }

@@ -159,6 +159,7 @@ export default defineI18nConfig(() => ({
         input: {
           placeholder: 'Type message...',
         },
+        noMessages: 'No messages yet',
       },
       radius: {
         display: {
@@ -177,7 +178,187 @@ export default defineI18nConfig(() => ({
           infinity: '🌍',
         },
       },
+      offers: {
+        myOffers: 'Moje oferty',
+        limits: {
+          remaining: 'You have {count} offer | You have {count} offers',
+          checking: 'Checking availability',
+          error: 'You can only have up to 3 active offers at a time',
+        },
+        form: {
+          fields: {
+            title: {
+              label: 'Title',
+              placeholder: 'Enter title',
+              error: 'Title must be at least 3 characters long',
+            },
+            description: {
+              label: 'Description',
+              placeholder: 'Enter description',
+              error: 'Description must be at least 3 characters long',
+            },
+            location: {
+              label: 'Location',
+              error: 'Please select a location',
+            },
+            category: {
+              label: 'Category',
+              placeholder: 'Select a category',
+            },
+            duration: {
+              label: 'Duration',
+              placeholder: 'Choose duration',
+            },
+            participants: {
+              label: 'Number of participants',
+              placeholder: 'Choose how many participants',
+            },
+          },
+          submit: 'Add Offer',
+          errors: {
+            title: {
+              minLength: 'Title must be at least 3 characters long',
+            },
+            description: {
+              minLength: 'Description must be at least 3 characters long',
+            },
+            location: {
+              required: 'Please select a location',
+            },
+            limit: 'You can only have up to 3 active offers at a time',
+            submission: 'Failed to add offer',
+          },
+          success: {
+            created: 'Operation successful!',
+          },
+        },
+        card: {
+          seeMore: 'See more',
+          selectLocation: 'select a location',
+          noResult: 'No results',
+          noActivities: 'No activities added',
+          sureDelete: 'Are you sure you want to delete this offer?',
+          sureDeleteUndone: 'This action cannot be undone.',
+          deleteOffer: 'Delete',
+          deletingOffer: 'Deleting',
+          offerArchivedSuccess: 'Offer archived successfully',
+          offerArchivedError: 'Error archiving offer',
+        },
+        edit: {
+          title: 'Edit Offer',
+          form: {
+            fields: {
+              title: {
+                label: 'Title',
+                error: 'Title is required',
+              },
+              description: {
+                label: 'Description',
+                error: 'Description is required',
+              },
+              location: {
+                label: 'Location',
+                error: 'Please select a location',
+              },
+              category: {
+                label: 'Category',
+                placeholder: 'Select a category',
+              },
+              duration: {
+                label: 'Duration',
+                placeholder: 'Choose duration',
+              },
+              participants: {
+                label: 'Number of participants',
+                placeholder: 'Choose how many participants',
+              },
+            },
+            buttons: {
+              update: 'Update Offer',
+              cancel: 'Cancel',
+            },
+          },
+          notifications: {
+            notFound: 'Offer not found',
+            loadError: 'Error loading offer data',
+            updateSuccess: 'Offer updated successfully!',
+            updateError: 'Error updating offer',
+          },
+        },
+        rating: {
+          previousRatings: 'Previous Ratings',
+          submitRating: 'Submit Rating',
+          submittingRating: 'Submitting Rating...',
+          ratingSubmitedSucces: 'Rating submitted successfully',
+          ratingSubmitedError: 'Failed to submit rating',
+        },
+        search: 'Search...',
+      },
+      friends: {
+        title: 'My Friends',
+        search: {
+          placeholder: 'Search friends...',
+        },
+        loading: 'Loading friends...',
+        empty: {
+          message: "You haven't added any friends yet",
+          button: 'Find Friends',
+        },
+        actions: {
+          message: 'Message',
+          remove: 'Remove',
+        },
+        modal: {
+          remove: {
+            title: 'Remove Friend',
+            confirmation:
+              'Are you sure you want to remove <strong>{name}</strong> from your friends list?',
+            buttons: {
+              cancel: 'Cancel',
+              confirm: 'Remove Friend',
+            },
+          },
+        },
+        notifications: {
+          fetchError: 'Failed to fetch friends',
+          removeError: 'Error removing friend',
+          defaultName: 'Anonymous',
+        },
+        modals: {
+          request: {
+            title: 'Friend Request',
+            confirmAdd:
+              'Are you sure you want to add <strong>{name}</strong> to your friends list?',
+            confirmRemove:
+              'Are you sure you want to remove <strong>{name}</strong> from your friends list?',
+            buttons: {
+              cancel: 'Cancel',
+              add: 'Add Friend',
+              remove: 'Remove Friend',
+            },
+          },
+        },
+        defaultName: 'Anonymous',
+        error: 'Error toggling friend status',
+      },
+      location: {
+        search: 'Search location...',
+      },
+      social: {
+        brand: {
+          name: 'Neighbours',
+          slogan: 'Find your buddy for everything!',
+        },
+        auth: {
+          google: {
+            button: 'Sign in with Google',
+            error: 'Error signing in with Google',
+            loading: 'Signing in...',
+          },
+        },
+      },
     },
+
     pl: {
       auth: {
         logout: 'Wyloguj',
@@ -335,6 +516,7 @@ export default defineI18nConfig(() => ({
         input: {
           placeholder: 'Wpisz wiadomość...',
         },
+        noMessages: 'Brak wiadomości',
       },
       radius: {
         display: {
@@ -351,6 +533,186 @@ export default defineI18nConfig(() => ({
           '200': '200 km',
           '400': '400 km',
           infinity: '🌍',
+        },
+      },
+      offers: {
+        myOffers: 'Moje oferty',
+        limits: {
+          remaining:
+            'Masz {count} ofertę | Masz {count} oferty | Masz {count} ofert',
+          checking: 'Sprawdzanie dostępności',
+          error: 'Możesz mieć maksymalnie 3 aktywne oferty',
+        },
+        form: {
+          fields: {
+            title: {
+              label: 'Tytuł',
+              placeholder: 'Wprowadź tytuł',
+              error: 'Tytuł musi mieć co najmniej 3 znaki',
+            },
+            description: {
+              label: 'Opis',
+              placeholder: 'Wprowadź opis',
+              error: 'Opis musi mieć co najmniej 3 znaki',
+            },
+            location: {
+              label: 'Lokalizacja',
+              error: 'Proszę wybrać lokalizację',
+            },
+            category: {
+              label: 'Kategoria',
+              placeholder: 'Wybierz kategorię',
+            },
+            duration: {
+              label: 'Czas trwania',
+              placeholder: 'Wybierz czas trwania',
+            },
+            participants: {
+              label: 'Liczba uczestników',
+              placeholder: 'Wybierz liczbę uczestników',
+            },
+          },
+          submit: 'Dodaj ofertę',
+          errors: {
+            title: {
+              minLength: 'Tytuł musi mieć co najmniej 3 znaki',
+            },
+            description: {
+              minLength: 'Opis musi mieć co najmniej 3 znaki',
+            },
+            location: {
+              required: 'Proszę wybrać lokalizację',
+            },
+            limit: 'Możesz mieć maksymalnie 3 aktywne oferty',
+            submission: 'Nie udało się dodać oferty',
+          },
+          success: {
+            created: 'Operacja zakończona sukcesem!',
+          },
+        },
+        card: {
+          seeMore: 'Zobacz więcej',
+          selectLocation: 'wybierz lokalizację',
+          noResult: 'Brak wyników',
+          noActivities: 'Brak dodanych aktywności',
+          sureDelete: 'Czy na pewno chcesz usunąć tę ofertę?',
+          sureDeleteUndone: 'Tej akcji nie można cofnąć.',
+          deleteOffer: 'Usuń',
+          deletingOffer: 'Usuwanie',
+          offerArchivedSuccess: 'Oferta została zarchiwizowana',
+          offerArchivedError: 'Błąd podczas archiwizacji oferty',
+        },
+        edit: {
+          title: 'Edytuj ofertę',
+          form: {
+            fields: {
+              title: {
+                label: 'Tytuł',
+                error: 'Tytuł jest wymagany',
+              },
+              description: {
+                label: 'Opis',
+                error: 'Opis jest wymagany',
+              },
+              location: {
+                label: 'Lokalizacja',
+                error: 'Proszę wybrać lokalizację',
+              },
+              category: {
+                label: 'Kategoria',
+                placeholder: 'Wybierz kategorię',
+              },
+              duration: {
+                label: 'Czas trwania',
+                placeholder: 'Wybierz czas trwania',
+              },
+              participants: {
+                label: 'Liczba uczestników',
+                placeholder: 'Wybierz liczbę uczestników',
+              },
+            },
+            buttons: {
+              update: 'Zaktualizuj ofertę',
+              cancel: 'Anuluj',
+            },
+          },
+          notifications: {
+            notFound: 'Nie znaleziono oferty',
+            loadError: 'Błąd podczas ładowania danych oferty',
+            updateSuccess: 'Oferta została zaktualizowana!',
+            updateError: 'Błąd podczas aktualizacji oferty',
+          },
+        },
+        rating: {
+          previousRatings: 'Poprzednie oceny',
+          submitRating: 'Dodaj ocenę',
+          submittingRating: 'Dodwanie oceny...',
+          ratingSubmitedSucces: 'Pomyślnie dodano ocenę',
+          ratingSubmitedError: 'Błąd przy dodawaniu oferty',
+        },
+        search: 'Szukaj...',
+      },
+      friends: {
+        title: 'Moi znajomi',
+        search: {
+          placeholder: 'Szukaj znajomych...',
+        },
+        loading: 'Ładowanie znajomych...',
+        empty: {
+          message: 'Nie masz jeszcze żadnych znajomych',
+          button: 'Znajdź znajomych',
+        },
+        actions: {
+          message: 'Wiadomość',
+          remove: 'Usuń',
+        },
+        modal: {
+          remove: {
+            title: 'Usuń znajomego',
+            confirmation:
+              'Czy na pewno chcesz usunąć <strong>{name}</strong> z listy znajomych?',
+            buttons: {
+              cancel: 'Anuluj',
+              confirm: 'Usuń znajomego',
+            },
+          },
+        },
+        notifications: {
+          fetchError: 'Nie udało się pobrać listy znajomych',
+          removeError: 'Błąd podczas usuwania znajomego',
+          defaultName: 'Anonim',
+        },
+        modals: {
+          request: {
+            title: 'Zaproszenie do znajomych',
+            confirmAdd:
+              'Czy na pewno chcesz dodać <strong>{name}</strong> do listy znajomych?',
+            confirmRemove:
+              'Czy na pewno chcesz usunąć <strong>{name}</strong> z listy znajomych?',
+            buttons: {
+              cancel: 'Anuluj',
+              add: 'Dodaj do znajomych',
+              remove: 'Usuń ze znajomych',
+            },
+          },
+        },
+        defaultName: 'Anonim',
+        error: 'Błąd podczas zmiany statusu znajomego',
+      },
+      location: {
+        search: 'Szukaj lokalizacji...',
+      },
+      social: {
+        brand: {
+          name: 'Neighbours',
+          slogan: 'Znajdź kompana do wszystkiego!',
+        },
+        auth: {
+          google: {
+            button: 'Zaloguj się przez Google',
+            error: 'Błąd logowania przez Google',
+            loading: 'Logowanie...',
+          },
         },
       },
     },

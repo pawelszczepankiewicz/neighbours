@@ -76,7 +76,11 @@
       :disabled="!currentRating || isSubmitting"
       @click="submitRating"
     >
-      {{ isSubmitting ? 'Submitting...' : 'Submit Rating' }}
+      {{
+        isSubmitting
+          ? $t('offers.rating.submittingRating')
+          : $t('offers.rating.submitRating')
+      }}
     </button>
   </div>
 </template>
@@ -103,6 +107,7 @@ const emit = defineEmits(['close', 'rating-updated']);
 const { user } = useAuth();
 const { $firestore } = useNuxtApp();
 const { showToast } = useToast();
+const { t } = useI18n();
 
 const currentRating = ref(0);
 const ratingComment = ref('');
@@ -186,12 +191,12 @@ const submitRating = async () => {
       });
     }
 
-    showToast('Rating submitted successfully', 'success');
+    showToast(t('offers.rating.ratingSubmitedSucces'), 'success');
     emit('rating-updated');
     emit('close');
   } catch (error) {
     console.error('Error submitting rating:', error);
-    showToast('Failed to submit rating', 'error');
+    showToast(t('offers.rating.ratingSubmitedError'), 'error');
   } finally {
     isSubmitting.value = false;
   }

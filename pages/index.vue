@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="offers-cards">
     <NeighborsCards :cards-list="offers" />
 
     <div class="flex justify-center mt-4">
@@ -63,6 +63,10 @@ const handleRadiusChange = async () => {
 </script>
 
 <style lang="scss" scoped>
+.offers-cards {
+  margin: 70px 10px 10px 10px;
+}
+
 .load-btn {
   margin: 10px 0 0 0;
 }

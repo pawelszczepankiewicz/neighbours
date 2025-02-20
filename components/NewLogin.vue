@@ -1,19 +1,23 @@
 <template>
   <div class="auth">
     <div class="auth-container">
-      <h1>Neighbours</h1>
-      <h2>Find your buddy for everything!</h2>
+      <h1>{{ $t('social.brand.name') }}</h1>
+      <h2>{{ $t('social.brand.slogan') }}</h2>
       <button class="google-btn" :disabled="loading" @click="signInWithGoogle">
         <span class="icon fa-brands fa-google fa-lg"></span>
-        <span>Sign in with Google</span>
+        <span>{{
+          loading
+            ? $t('social.auth.google.loading')
+            : $t('social.auth.google.button')
+        }}</span>
       </button>
-      <p v-if="error" class="error">{{ error }}</p>
-      {{ user }}
+      <p v-if="error" class="error">{{ $t('social.auth.google.error') }}</p>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n';
 import {
   signInWithPopup,
   GoogleAuthProvider,
@@ -21,8 +25,8 @@ import {
 } from 'firebase/auth';
 import { Capacitor } from '@capacitor/core';
 
+const { t } = useI18n();
 const { $auth } = useNuxtApp();
-const { user } = useAuth();
 const router = useRouter();
 const localePath = useLocalePath();
 
@@ -36,17 +40,15 @@ const signInWithGoogle = async () => {
   try {
     const provider = new GoogleAuthProvider();
 
-    // Check if running on mobile through Capacitor
     if (Capacitor.isNativePlatform()) {
-      // Use redirect for mobile platforms
       await signInWithRedirect($auth, provider);
     } else {
-      // Use popup for web platform
       await signInWithPopup($auth, provider);
       router.push(localePath('/'));
     }
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err) {
-    error.value = err.message;
+    error.value = t('social.auth.google.error');
   } finally {
     loading.value = false;
   }

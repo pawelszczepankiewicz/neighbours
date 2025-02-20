@@ -1,7 +1,7 @@
 <template>
   <form class="edit-form" @submit.prevent="handleSubmit">
     <div class="form-group">
-      <label for="title">Title</label>
+      <label for="title">{{ $t('offers.edit.form.fields.title.label') }}</label>
       <input
         id="title"
         v-model="formData.title"
@@ -9,10 +9,15 @@
         required
         maxlength="100"
       />
-      <p v-if="errors.titleError" class="error">{{ errors.titleError }}</p>
+      <p v-if="errors.titleError" class="error">
+        {{ $t('offers.edit.form.fields.title.error') }}
+      </p>
     </div>
+
     <div class="form-group">
-      <label for="description">Description</label>
+      <label for="description">{{
+        $t('offers.edit.form.fields.description.label')
+      }}</label>
       <textarea
         id="description"
         v-model="formData.description"
@@ -21,28 +26,34 @@
         maxlength="250"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
-        {{ errors.descriptionError }}
+        {{ $t('offers.edit.form.fields.description.error') }}
       </p>
     </div>
+
     <div class="form-group">
-      <label>Location</label>
+      <label>{{ $t('offers.edit.form.fields.location.label') }}</label>
       <LocationAutocomplete
         :initial-location="formData.location"
         @update:selected-location="setOfferLocation"
       />
       <p v-if="errors.locationError" class="error">
-        {{ errors.locationError }}
+        {{ $t('offers.edit.form.fields.location.error') }}
       </p>
     </div>
+
     <div class="form-group">
-      <label for="category">Category</label>
+      <label for="category">{{
+        $t('offers.edit.form.fields.category.label')
+      }}</label>
       <select
         id="category"
         v-model="formData.category"
         required
         class="category-select"
       >
-        <option value="" disabled>Select a category</option>
+        <option value="" disabled>
+          {{ $t('offers.edit.form.fields.category.placeholder') }}
+        </option>
         <option
           v-for="category in categories"
           :key="category"
@@ -52,15 +63,20 @@
         </option>
       </select>
     </div>
+
     <div class="form-group">
-      <label for="duration">Duration</label>
+      <label for="duration">{{
+        $t('offers.edit.form.fields.duration.label')
+      }}</label>
       <select
         id="duration"
         v-model="formData.duration"
         required
         class="category-select"
       >
-        <option value="" disabled>Choose duration</option>
+        <option value="" disabled>
+          {{ $t('offers.edit.form.fields.duration.placeholder') }}
+        </option>
         <option
           v-for="duration in durations"
           :key="duration.label"
@@ -70,15 +86,20 @@
         </option>
       </select>
     </div>
+
     <div class="form-group">
-      <label for="participants">Number of participants</label>
+      <label for="participants">{{
+        $t('offers.edit.form.fields.participants.label')
+      }}</label>
       <select
         id="participants"
         v-model="formData.participants"
         required
         class="category-select"
       >
-        <option value="" disabled>Choose how many participants</option>
+        <option value="" disabled>
+          {{ $t('offers.edit.form.fields.participants.placeholder') }}
+        </option>
         <option
           v-for="participant in participants"
           :key="participant.label"
@@ -90,9 +111,11 @@
     </div>
 
     <div class="button-group">
-      <button type="submit" class="submit-btn">Update Offer</button>
+      <button type="submit" class="submit-btn">
+        {{ $t('offers.edit.form.buttons.update') }}
+      </button>
       <button type="button" class="cancel-btn" @click="handleCancel">
-        Cancel
+        {{ $t('offers.edit.form.buttons.cancel') }}
       </button>
     </div>
   </form>
@@ -112,6 +135,7 @@ const { user } = useAuth();
 const router = useRouter();
 const { showToast } = useToast();
 const localePath = useLocalePath();
+const { t } = useI18n();
 
 const { categories, durations, participants } = useOfferConstants();
 
@@ -151,19 +175,19 @@ const fetchOfferData = async () => {
       formData.duration = data.duration;
       formData.participants = data.participants;
     } else {
-      showToast('Offer not found', 'error');
+      showToast(t('offers.edit.notifications.notFound'), 'error');
       router.push(localePath('/'));
     }
   } catch (error) {
     console.error('Error fetching offer:', error);
-    showToast('Error loading offer data', 'error');
+    showToast(t('offers.edit.notifications.loadError'), 'error');
   }
 };
 
 const handleSubmit = async () => {
   if (!user.value) return;
   if (!formData.location) {
-    errors.value.locationError = 'Please select a location';
+    errors.value.locationError = t('offers.edit.form.fields.location.error');
     return;
   }
 
@@ -182,10 +206,10 @@ const handleSubmit = async () => {
     });
 
     router.push(localePath(`/offer/${props.offerId}`));
-    showToast('Offer updated successfully!', 'success');
+    showToast(t('offers.edit.notifications.updateSuccess'), 'success');
   } catch (error) {
     console.error('Error updating offer:', error);
-    showToast('Error updating offer', 'error');
+    showToast(t('offers.edit.notifications.updateError'), 'error');
   }
 };
 

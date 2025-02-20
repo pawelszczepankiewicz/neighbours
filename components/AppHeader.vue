@@ -2,7 +2,10 @@
   <header>
     <div class="mobile-safe-area"></div>
     <div class="location">
-      <LocationAutocomplete @update:selected-location="setGlobalLocation" />
+      <LocationAutocomplete
+        :default-location="selectedLocation"
+        @update:selected-location="setGlobalLocation"
+      />
       <LocationRadius />
     </div>
   </header>

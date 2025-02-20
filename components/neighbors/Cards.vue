@@ -13,7 +13,9 @@
       :card="neightbour"
     />
 
-    <p v-if="filteredCards.length == 0" class="no-results">No results</p>
+    <p v-if="filteredCards.length == 0" class="no-results">
+      {{ $t('offers.card.noResults') }}
+    </p>
   </section>
 
   <section v-else class="start-search">
@@ -22,7 +24,7 @@
       <LocationAutocomplete @update:selected-location="setGlobalLocation" />
     </div>
     <div v-else>
-      <h2>No activities added</h2>
+      <h2>{{ $t('offers.card.noActivities') }}</h2>
     </div>
     <RadarIcon />
   </section>

@@ -1,5 +1,5 @@
 <template>
-  <section>
+  <section class="main-offers">
     <PageTitleBack title="Offer details" />
     <div v-if="offerRef">
       <NeighborsCard :card="offerRef" />
@@ -57,6 +57,10 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
+.main-offers {
+  margin: 70px 10px 10px 10px;
+}
+
 .request-to-join {
   margin: 10px 0 0 0;
 }

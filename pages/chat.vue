@@ -20,6 +20,10 @@ const handleChatSelect = (uid) => {
 </script>
 
 <style lang="scss" scoped>
+section {
+  margin: 70px 10px 10px 10px;
+}
+
 h2 {
   margin: 0 0 10px 0;
 }

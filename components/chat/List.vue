@@ -26,7 +26,7 @@
             </span>
           </div>
           <div class="last-message">
-            {{ chat.lastMessage?.text || 'No messages' }}
+            {{ chat.lastMessage?.text || $t('chat.noMessages') }}
           </div>
         </div>
         <div v-if="chat.lastMessage?.timestamp" class="chat-time">

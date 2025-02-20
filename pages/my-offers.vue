@@ -1,8 +1,8 @@
 <template>
-  <div class="my-offers">
-    <h2>My Offers</h2>
+  <section class="my-offers">
+    <h2>{{ $t('offers.myOffers') }}</h2>
     <NeighborsCards :cards-list="myOffers" />
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -48,8 +48,10 @@ watchEffect(() => {
 
 <style lang="scss" scoped>
 .my-offers {
-  h2 {
-    margin-bottom: 20px;
-  }
+  margin: 70px 10px 10px 10px;
+}
+
+h2 {
+  margin: 0 0 10px 0;
 }
 </style>

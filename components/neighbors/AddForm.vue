@@ -5,16 +5,15 @@
       :class="{ 'near-limit': userOffersCount >= 2 }"
     >
       <p v-if="!isLoading">
-        You have {{ MAX_OFFERS - userOffersCount }} offer{{
-          MAX_OFFERS - userOffersCount !== 1 ? 's' : ''
+        {{
+          $t('offers.limits.remaining', { count: MAX_OFFERS - userOffersCount })
         }}
-        left
       </p>
-      <p v-else>Checking availability</p>
+      <p v-else>{{ $t('offers.limits.checking') }}</p>
     </div>
 
     <div class="form-group">
-      <label for="title">Title</label>
+      <label for="title">{{ $t('offers.form.fields.title.label') }}</label>
       <input
         id="title"
         v-model="formData.title"
@@ -22,12 +21,17 @@
         required
         maxlength="100"
         minlength="3"
+        :placeholder="$t('offers.form.fields.title.placeholder')"
       />
-      <p v-if="errors.titleError" class="error">{{ errors.titleError }}</p>
+      <p v-if="errors.titleError" class="error">
+        {{ $t('offers.form.fields.title.error') }}
+      </p>
     </div>
 
     <div class="form-group">
-      <label for="description">Description</label>
+      <label for="description">{{
+        $t('offers.form.fields.description.label')
+      }}</label>
       <textarea
         id="description"
         v-model="formData.description"
@@ -35,29 +39,34 @@
         required
         maxlength="250"
         minlength="3"
+        :placeholder="$t('offers.form.fields.description.placeholder')"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
-        {{ errors.descriptionError }}
+        {{ $t('offers.form.fields.description.error') }}
       </p>
     </div>
 
     <div class="form-group">
-      <label>Location</label>
+      <label>{{ $t('offers.form.fields.location.label') }}</label>
       <LocationAutocomplete @update:selected-location="setOfferLocation" />
       <p v-if="errors.locationError" class="error">
-        {{ errors.locationError }}
+        {{ $t('offers.form.fields.location.error') }}
       </p>
     </div>
 
     <div class="form-group">
-      <label for="category">Category</label>
+      <label for="category">{{
+        $t('offers.form.fields.category.label')
+      }}</label>
       <select
         id="category"
         v-model="formData.category"
         required
         class="category-select"
       >
-        <option value="" disabled>Select a category</option>
+        <option value="" disabled>
+          {{ $t('offers.form.fields.category.placeholder') }}
+        </option>
         <option
           v-for="category in categories"
           :key="category"
@@ -69,14 +78,18 @@
     </div>
 
     <div class="form-group">
-      <label for="duration">Duration</label>
+      <label for="duration">{{
+        $t('offers.form.fields.duration.label')
+      }}</label>
       <select
         id="duration"
         v-model="formData.duration"
         required
         class="category-select"
       >
-        <option value="" disabled>Choose duration</option>
+        <option value="" disabled>
+          {{ $t('offers.form.fields.duration.placeholder') }}
+        </option>
         <option
           v-for="duration in durations"
           :key="duration.label"
@@ -88,14 +101,18 @@
     </div>
 
     <div class="form-group">
-      <label for="participants">Number of participants</label>
+      <label for="participants">{{
+        $t('offers.form.fields.participants.label')
+      }}</label>
       <select
         id="participants"
         v-model="formData.participants"
         required
         class="category-select"
       >
-        <option value="" disabled>Choose how many participants</option>
+        <option value="" disabled>
+          {{ $t('offers.form.fields.participants.placeholder') }}
+        </option>
         <option
           v-for="participant in participants"
           :key="participant.label"
@@ -109,9 +126,9 @@
     <button
       type="submit"
       class="submit-btn"
-      :disabled="userOffersCount >= MAX_OFFERS && !isSubmitting"
+      :disabled="userOffersCount >= MAX_OFFERS || isSubmitting"
     >
-      Add Offer
+      {{ $t('offers.form.submit') }}
     </button>
   </form>
 </template>
@@ -125,6 +142,7 @@ const { showToast } = useToast();
 const { categories, durations, participants } = useOfferConstants();
 const localePath = useLocalePath();
 const isSubmitting = ref(false);
+const { t } = useI18n();
 
 const MAX_OFFERS = 3;
 const userOffersCount = ref(0);
@@ -170,35 +188,35 @@ const setOfferLocation = (location: IqLocation) => {
 };
 
 const handleSubmit = async () => {
+  isSubmitting.value = true;
+
   if (!user.value) return;
 
   const trimmedTitle = formData.title.trim();
   const trimmedDescription = formData.description.trim();
 
   if (trimmedTitle.length < 3) {
-    errors.value.titleError = 'Title must be at least 3 characters long';
-
+    errors.value.titleError = t('offers.errors.title.minLength');
+    isSubmitting.value = false;
     return;
   }
 
   if (trimmedDescription.length < 3) {
-    errors.value.descriptionError =
-      'Description must be at least 3 characters long';
+    errors.value.descriptionError = t('offers.errors.description.minLength');
+    isSubmitting.value = false;
     return;
   }
-
-  isSubmitting.value = true;
 
   // Check offers count
   await checkUserOffersCount();
   if (userOffersCount.value >= MAX_OFFERS) {
-    showToast('You can only have up to 3 active offers at a time', 'error');
+    showToast($t('offers.limits.error'), 'error');
     isSubmitting.value = false;
     return;
   }
 
   if (!formData.location) {
-    errors.value.locationError = 'Please select a location';
+    errors.value.locationError = t('offers.errors.location.required');
     isSubmitting.value = false;
     return;
   }
@@ -216,11 +234,11 @@ const handleSubmit = async () => {
     const colRef = collection($firestore, 'offers');
     await addDoc(colRef, finalOfferData);
     router.push(localePath('/'));
-    showToast('Operation successful!', 'success');
+    showToast($t('offers.form.success'), 'success');
     isSubmitting.value = false;
   } catch (error) {
     console.error('Error adding offer:', error);
-    showToast('Failed to add offer', 'error');
+    showToast($t('offers.form.error'), 'error');
     isSubmitting.value = false;
   }
 };

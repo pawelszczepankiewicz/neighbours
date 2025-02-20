@@ -3,12 +3,17 @@
     <div class="location-wrapper">
       <input
         v-model="query"
-        placeholder="Search location..."
+        :placeholder="$t('location.search')"
         type="text"
         class="location-input"
         @input="fetchLocations"
       />
-      <span class="fa-solid fa-search location-input-icon"></span>
+      <span
+        class="location-input-icon"
+        :class="[
+          isLoading ? 'fa-solid fa-circle-notch fa-spin' : 'fa-solid fa-search',
+        ]"
+      ></span>
     </div>
 
     <ul v-if="suggestions.length" class="location-suggestions">
@@ -29,6 +34,13 @@
 import axios from 'axios';
 const apiKey = 'pk.4e9688547ebabb7adfa5d71d088e4c7f';
 
+const props = defineProps({
+  defaultLocation: {
+    type: Object,
+    default: null,
+  },
+});
+
 const emit = defineEmits({
   'update:selectedLocation': (location) => location,
 });
@@ -36,6 +48,16 @@ const emit = defineEmits({
 const query = ref('');
 const suggestions = ref([]);
 const error = ref('');
+const isLoading = ref(false);
+
+watch(
+  () => props.defaultLocation,
+  (newLocation, oldLocation) => {
+    if (newLocation && !oldLocation) {
+      query.value = newLocation.display_name;
+    }
+  }
+);
 
 const debounce = (func, delay) => {
   let timeoutId;
@@ -51,6 +73,7 @@ const fetchLocations = debounce(async () => {
     return;
   }
 
+  isLoading.value = true;
   try {
     const response = await axios.get(
       'https://eu1.locationiq.com/v1/autocomplete',
@@ -68,6 +91,8 @@ const fetchLocations = debounce(async () => {
   } catch (error) {
     error.value = error.message;
     suggestions.value = [];
+  } finally {
+    isLoading.value = false;
   }
 }, 300);
 
@@ -97,18 +122,25 @@ const selectLocation = (location) => {
   border: 1px solid var(--color-gray-light);
   border-radius: 10px;
   text-overflow: ellipsis;
+}
 
-  &-icon {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
+.location-input-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gray);
+  transition: color 0.2s ease;
+
+  &.fa-spin {
+    color: var(--color-blue);
+    top: 33%;
   }
 }
 
 .location-suggestions {
   position: absolute;
-  top: 38px;
+  top: 42px;
   left: 0;
   list-style: none;
   padding: 0;

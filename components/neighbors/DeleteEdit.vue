@@ -16,8 +16,8 @@
       @closed="handleModalClose"
     >
       <div class="delete-confirmation">
-        <p>Are you sure you want to delete this offer?</p>
-        <p>This action cannot be undone.</p>
+        <p>{{ $t('offers.card.sureDelete') }}</p>
+        <p>{{ $t('offers.card.sureDeleteUndone') }}</p>
 
         <div class="actions">
           <button
@@ -32,7 +32,11 @@
             :disabled="loading"
             @click="confirmDelete"
           >
-            {{ loading ? 'Deleting' : 'Delete' }}
+            {{
+              loading
+                ? $t('offers.card.deletingOffer')
+                : $t('offers.card.deleteOffer')
+            }}
           </button>
         </div>
       </div>
@@ -63,6 +67,7 @@ const { user } = useAuth();
 const { showToast } = useToast();
 const myOffers = useState('myOffers');
 const localePath = useLocalePath();
+const { t } = useI18n();
 
 const isDeleteModalOpen = ref(false);
 const offerToDelete = ref(null);
@@ -119,12 +124,12 @@ const confirmDelete = async () => {
       (offer) => offer.id !== offerToDelete.value
     );
 
-    showToast('Offer archived successfully', 'success');
+    showToast(t('offers.card.offerArchivedSuccess'), 'success');
     handleModalClose();
   } catch (error) {
     console.log(error);
 
-    showToast('Error archiving offer', 'error');
+    showToast(t('offers.card.offerArchivedError'), 'error');
   } finally {
     loading.value = false;
   }

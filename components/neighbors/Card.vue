@@ -24,16 +24,17 @@
 
     <NeighborsUserRating :card="card" :user-name="userProfile?.userName" />
 
-    <div>
-      <h2
-        @click="
-          !$route.fullPath.includes('/offer/')
-            ? $router.push(localePath(`/offer/${card.id}`))
-            : ''
-        "
-      >
+    <div
+      @click="
+        !$route.fullPath.includes('/offer/')
+          ? $router.push(localePath(`/offer/${card.id}`))
+          : ''
+      "
+    >
+      <h2>
         {{ card.title }}
       </h2>
+      <p class="see-more">{{ $t('offers.card.seeMore') }}</p>
     </div>
     <div>
       <p class="category">
@@ -47,13 +48,12 @@
     <div class="location">
       <p>{{ card.location.address.name }}</p>
       &#x2022;
-      <p>{{ distance ?? 'select a location' }}</p>
-      &#x2022;
-      <p>
-        <span class="fa-solid fa-person"></span>
-        {{ card.participants ?? 1 }}
-      </p>
+      <p>{{ distance ?? $t('offers.selectLocation') }}</p>
     </div>
+    <p>
+      <span class="fa-solid fa-person"></span>
+      {{ card.participants ?? 1 }}
+    </p>
 
     <div class="time-left">
       {{ getTimeLeft() }}
@@ -261,6 +261,17 @@ watchEffect(() => {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+.see-more {
+  display: inline-block;
+  color: var(--color-gray);
+  font-style: italic;
+  font-size: 14px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  padding: 1px 10px;
+  margin-top: 5px;
 }
 
 .category {

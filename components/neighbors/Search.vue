@@ -5,7 +5,7 @@
         v-model="searchQuery"
         type="text"
         class="search-input"
-        placeholder="Search in offers..."
+        :placeholder="$t('offers.search')"
         @input="handleSearch"
       />
       <span v-if="searchQuery" class="clear-search" @click="clearSearch">

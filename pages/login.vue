@@ -1,5 +1,5 @@
 <template>
-  <section>
+  <section class="login-section">
     <ClassicLogin />
   </section>
 </template>
@@ -12,11 +12,11 @@ definePageMeta({
 </script>
 
 <style lang="scss" scoped>
-section {
-  box-sizing: border-box;
+.login-section {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
+  box-sizing: border-box;
+  min-height: 100dvh; /* dynamic viewport height */
 }
 </style>

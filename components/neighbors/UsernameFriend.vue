@@ -1,6 +1,6 @@
 <template>
   <p class="username-container">
-    <span class="username">{{ userName }}</span>
+    <span class="username">{{ userName || $t('friends.defaultName') }}</span>
     <span
       v-if="card.userId !== user?.uid"
       :class="[
@@ -13,23 +13,38 @@
     ></span>
   </p>
 
-  <BaseModal v-model="isFriendModalOpen" title="Friend Request" set-yinset-auto>
+  <BaseModal
+    v-model="isFriendModalOpen"
+    :title="$t('friends.modals.request.title')"
+    set-yinset-auto
+  >
     <div class="friend-confirmation">
-      <p>
-        Are you sure you want to {{ isFriend ? 'remove' : 'add' }}
-        <strong>{{ userName }}</strong>
-        {{ isFriend ? 'from' : 'to' }} your friends list?
-      </p>
+      <p
+        v-html="
+          $t(
+            isFriend
+              ? 'friends.modals.request.confirmRemove'
+              : 'friends.modals.request.confirmAdd',
+            { name: userName || $t('friends.defaultName') }
+          )
+        "
+      ></p>
       <div class="modal-actions">
         <button class="cancel-btn" @click="isFriendModalOpen = false">
-          Cancel
+          {{ $t('friends.modals.request.buttons.cancel') }}
         </button>
         <button
           class="confirm-btn"
           :class="{ 'remove-btn': isFriend }"
           @click="confirmToggleFriend"
         >
-          {{ isFriend ? 'Remove Friend' : 'Add Friend' }}
+          {{
+            $t(
+              isFriend
+                ? 'friends.modals.request.buttons.remove'
+                : 'friends.modals.request.buttons.add'
+            )
+          }}
         </button>
       </div>
     </div>
@@ -60,6 +75,8 @@ const props = defineProps({
 
 const { user } = useAuth();
 const { $firestore } = useNuxtApp();
+const { t } = useI18n();
+const { showToast } = useToast();
 
 const friendToToggle = ref(null);
 const isFriendModalOpen = ref(false);
@@ -121,6 +138,7 @@ const confirmToggleFriend = async () => {
     isFriendModalOpen.value = false;
     friendToToggle.value = null;
   } catch (error) {
+    showToast(t('friends.error'), 'error');
     console.error('Error toggling friend:', error);
   } finally {
     isFriendRequestLoading.value = false;
@@ -137,6 +155,7 @@ const confirmToggleFriend = async () => {
   padding: 4px;
   border-radius: 10px;
   transition: background-color 0.2s ease;
+  max-width: 50%;
 
   &:hover {
     background-color: var(--color-gray-light);
