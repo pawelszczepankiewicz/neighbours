@@ -243,6 +243,9 @@ export default defineI18nConfig(() => ({
           deletingOffer: 'Deleting',
           offerArchivedSuccess: 'Offer archived successfully',
           offerArchivedError: 'Error archiving offer',
+          expired: 'Expired',
+          timeLeft: 'Time left',
+          timeNotSet: 'Time not set',
         },
         edit: {
           title: 'Edit Offer',
@@ -601,6 +604,9 @@ export default defineI18nConfig(() => ({
           deletingOffer: 'Usuwanie',
           offerArchivedSuccess: 'Oferta została zarchiwizowana',
           offerArchivedError: 'Błąd podczas archiwizacji oferty',
+          expired: 'Wygasła',
+          timeLeft: 'Pozostało',
+          timeNotSet: 'Nie ustawiono czasu',
         },
         edit: {
           title: 'Edytuj ofertę',

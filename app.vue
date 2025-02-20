@@ -38,8 +38,9 @@ watchEffect(async () => {
         selectedLocation.value = userData.defaultLocation;
       }
     }
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
-    console.error('Error fetching default location:', error);
+    showToast('Failed to fetch default location', 'error');
   }
 });
 </script>

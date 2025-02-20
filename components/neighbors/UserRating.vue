@@ -16,7 +16,7 @@
     <BaseModal
       v-model="isRatingModalOpen"
       set-yinset-auto
-      title="Submit rating"
+      :title="userName"
       @click.stop
     >
       <NeighborsRating

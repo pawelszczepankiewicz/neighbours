@@ -96,21 +96,21 @@
           <i class="fas fa-chevron-right" />
         </button>
 
-        <button class="settings-item danger" @click="isDeleteModalOpen = true">
-          <div class="item-content">
-            <i class="fas fa-trash" />
-            <div class="item-text">
-              <h3>{{ $t('settings.menu.deleteAccount') }}</h3>
-            </div>
-          </div>
-          <i class="fas fa-chevron-right" />
-        </button>
-
         <button class="settings-item" @click="isLangModalOpen = true">
           <div class="item-content">
             <i class="fa-solid fa-language"></i>
             <div class="item-text">
               <h3>{{ $t('settings.menu.language') }}</h3>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
+
+        <button class="settings-item danger" @click="isDeleteModalOpen = true">
+          <div class="item-content">
+            <i class="fas fa-trash" />
+            <div class="item-text">
+              <h3>{{ $t('settings.menu.deleteAccount') }}</h3>
             </div>
           </div>
           <i class="fas fa-chevron-right" />
@@ -591,6 +591,7 @@ watchEffect(async () => {
 }
 
 .edit-btn {
+  color: var(--color-black);
   background: transparent;
   padding: 0.5rem;
   width: auto;
@@ -609,6 +610,7 @@ watchEffect(async () => {
 }
 
 .settings-item {
+  color: var(--color-black);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -624,10 +626,6 @@ watchEffect(async () => {
 
   &:hover {
     background-color: rgba(0, 0, 0, 0.05);
-  }
-
-  &.danger {
-    color: var(--color-red);
   }
 
   .item-content {

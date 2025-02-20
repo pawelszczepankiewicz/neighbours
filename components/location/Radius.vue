@@ -101,6 +101,7 @@ const handleRadiusSelect = (value: number) => {
   }
 
   button {
+    color: var(--color-black);
     cursor: pointer;
     background-color: transparent;
     border: 1px solid var(--color-gray-light);

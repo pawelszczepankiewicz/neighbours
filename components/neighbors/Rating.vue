@@ -1,26 +1,7 @@
 <template>
   <div class="rating-modal">
-    <p class="rating-title">Rate {{ userName }}</p>
-    <div class="stars-container">
-      <span
-        v-for="star in 5"
-        :key="star"
-        class="star"
-        :class="{
-          'fa-solid': star <= currentRating,
-          'fa-regular': star > currentRating,
-          active: star <= hoverRating || star <= currentRating,
-        }"
-        @mouseenter="hoverRating = star"
-        @mouseleave="hoverRating = 0"
-        @click="handleStarClick(star)"
-        >★</span
-      >
-    </div>
-
     <!-- Previous ratings section with usernames -->
     <div v-if="ratingComments.length > 0" class="ratings-list">
-      <h3 class="ratings-title">Previous Ratings</h3>
       <div class="ratings-grid">
         <div
           v-for="comment in sortedComments"
@@ -58,6 +39,23 @@
           <span class="rating-date">{{ formatDate(comment.timestamp) }}</span>
         </div>
       </div>
+    </div>
+
+    <div class="stars-container">
+      <span
+        v-for="star in 5"
+        :key="star"
+        class="star"
+        :class="{
+          'fa-solid': star <= currentRating,
+          'fa-regular': star > currentRating,
+          active: star <= hoverRating || star <= currentRating,
+        }"
+        @mouseenter="hoverRating = star"
+        @mouseleave="hoverRating = 0"
+        @click="handleStarClick(star)"
+        >★</span
+      >
     </div>
 
     <div class="comment-input">
@@ -213,7 +211,7 @@ const handleStarClick = (rating: number) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 10px;
   max-width: 600px;
 }
 
@@ -296,7 +294,7 @@ const handleStarClick = (rating: number) => {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    margin-bottom: 5px;
   }
 
   &__user {
@@ -308,7 +306,6 @@ const handleStarClick = (rating: number) => {
 
   &__comment {
     margin: 0;
-    color: var(--color-gray);
     font-size: 0.9rem;
     line-height: 1.4;
   }
@@ -364,62 +361,12 @@ const handleStarClick = (rating: number) => {
   width: 100%;
   position: relative;
 
-  .material-textarea {
-    width: 100%;
-    min-height: 80px;
-    padding: 12px;
-    border: 1px solid var(--color-gray-light);
-    border-radius: 10px;
-    font-size: 1rem;
-    line-height: 1.5;
-    resize: vertical;
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-
-    &:focus {
-      outline: none;
-      border-color: var(--color-blue);
-      box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.1);
-    }
-  }
-
   .char-count {
     position: absolute;
     bottom: 8px;
     right: 8px;
     font-size: 0.8rem;
     color: var(--color-gray);
-  }
-}
-
-.submit-rating {
-  min-width: 120px;
-  background-color: var(--color-blue);
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-  &:hover:not(:disabled) {
-    background-color: #2196f3;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-
-  &:disabled {
-    background-color: var(--color-gray-light);
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
   }
 }
 </style>

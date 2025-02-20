@@ -108,6 +108,7 @@ $modal-padding: 1rem;
   }
 
   &-close {
+    color: var(--color-black);
     font-size: 2rem;
     transition: color $animation-duration ease;
     background-color: transparent;

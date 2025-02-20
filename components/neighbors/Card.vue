@@ -101,6 +101,7 @@ const localePath = useLocalePath();
 const receiverId = useState('receiverId');
 const myFavourites = useState('myFavourites');
 const selectedLocation = useState('selectedLocation');
+const { t } = useI18n();
 
 const currentCardId = ref(null);
 const isCommentsModalOpen = ref(false);
@@ -157,18 +158,18 @@ const getTimeLeft = () => {
   const hours = Math.floor(totalHoursLeft % 24);
 
   if (isNaN(days) || isNaN(hours)) {
-    return 'Time not set';
+    return t('offers.card.timeNotSet');
   }
 
   // Format the output
   if (days == 0 && hours == 0) {
-    return 'Expired';
+    return t('offers.card.expired');
   }
 
   if (days > 0) {
-    return `Time left: ${days} day${days > 1 ? 's' : ''} ${hours} h`;
+    return `${t('offers.card.timeLeft')}: ${days} day${days > 1 ? 's' : ''} ${hours} h`;
   } else {
-    return `Time left: ${hours} h`;
+    return `${t('offers.card.timeLeft')}: ${hours} h`;
   }
 };
 

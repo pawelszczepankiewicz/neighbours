@@ -214,6 +214,7 @@ const handleSubmit = () => {
   }
 
   .submit-button {
+    color: var(--color-black);
     display: flex;
     justify-content: center;
     align-items: center;
