@@ -6,7 +6,7 @@
       :title="$t('auth.form.policies.terms.link')"
       set-yinset-auto
     >
-      <NuxtPage :page-key="'/terms'" />
+      <TermsPage />
     </BaseModal>
 
     <BaseModal
@@ -14,7 +14,7 @@
       :title="$t('auth.form.policies.privacy.link')"
       set-yinset-auto
     >
-      <NuxtPage :page-key="'/privacy'" />
+      <PrivacyPage />
     </BaseModal>
 
     <BaseModal
@@ -22,7 +22,7 @@
       :title="$t('auth.form.policies.cookies.link')"
       set-yinset-auto
     >
-      <NuxtPage :page-key="'/cookies'" />
+      <CookiesPage />
     </BaseModal>
 
     <h2 class="auth-card__title">
@@ -196,6 +196,9 @@ import {
   updateProfile,
 } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
+import TermsPage from '~/pages/terms.vue';
+import PrivacyPage from '~/pages/privacy.vue';
+import CookiesPage from '~/pages/cookies.vue';
 
 const { t } = useI18n();
 const { $firestore } = useNuxtApp();
@@ -469,13 +472,13 @@ const toggleMode = () => {
 .policy-checkbox {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 5px;
   margin-bottom: 0.5rem;
 
   input[type='checkbox'] {
-    margin-top: 0.25rem;
+    margin-top: 3px;
     cursor: pointer;
-    width: 10px;
+    width: 20px;
 
     &.checkbox-error {
       outline: 2px solid var(--color-red);

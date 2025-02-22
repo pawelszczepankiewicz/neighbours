@@ -34,10 +34,9 @@
       >
         <div class="friend-info">
           <div class="friend-avatar">
-            <img
+            <NeighborsImage
               v-if="friend.photoURL"
-              :src="friend.photoURL"
-              :alt="friend.userName"
+              :user-photo="friend.photoURL"
             />
             <span v-else class="fa-regular fa-user"></span>
           </div>
@@ -201,7 +200,7 @@ watchEffect(() => {
 <style lang="scss" scoped>
 .friends-container {
   max-width: 800px;
-  margin: 70px 10px 10px 10px;
+  margin: calc(70px + env(safe-area-inset-top)) 10px 10px 10px;
 }
 
 .friends-header {
@@ -265,11 +264,6 @@ watchEffect(() => {
   border: 1px solid var(--color-gray-light);
   border-radius: 10px;
   transition: transform 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  }
 }
 
 .friend-info {
@@ -286,8 +280,8 @@ watchEffect(() => {
 }
 
 .friend-avatar {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--color-gray-light);
   display: flex;

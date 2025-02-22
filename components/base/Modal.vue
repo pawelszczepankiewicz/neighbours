@@ -52,7 +52,7 @@ defineProps({
   },
   maxHeight: {
     type: String,
-    default: 'auto',
+    default: '90vh',
   },
 });
 

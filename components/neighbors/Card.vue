@@ -2,83 +2,93 @@
 <template>
   <div
     class="neightbours-card"
+    :class="{ 'is-loading': isLoading }"
     :style="{
       background: categoryDetails.style,
       'background-size': '100% 300px',
       'background-repeat': 'no-repeat',
     }"
   >
-    <div v-if="!$route.path.includes('/my-offers')" class="category-corner">
-      <span :class="categoryDetails.icon"></span>
-    </div>
+    <NeighborsCardSkeleton v-if="isLoading" />
+    <template v-else>
+      <div v-if="!$route.path.includes('/my-offers')" class="category-corner">
+        <span :class="categoryDetails.icon"></span>
+      </div>
 
-    <NeighborsDeleteEdit :card="card" />
+      <NeighborsDeleteEdit :card="card" />
 
-    <div class="user">
-      <NeighborsImage :card="card" :user-photo="userProfile?.photoURL" />
-      <NeighborsUsernameFriend
-        :card="card"
-        :user-name="userProfile?.userName"
-      />
-    </div>
+      <div class="user">
+        <NeighborsImage :card="card" :user-photo="userProfile?.photoURL" />
+        <NeighborsUsernameFriend
+          :card="card"
+          :user-name="userProfile?.userName"
+        />
+      </div>
 
-    <NeighborsUserRating :card="card" :user-name="userProfile?.userName" />
+      <NeighborsUserRating :card="card" :user-name="userProfile?.userName" />
 
-    <div
-      @click="
-        !$route.fullPath.includes('/offer/')
-          ? $router.push(localePath(`/offer/${card.id}`))
-          : ''
-      "
-    >
-      <h2>
-        {{ card.title }}
-      </h2>
-      <p class="see-more">{{ $t('offers.card.seeMore') }}</p>
-    </div>
-    <div>
-      <p class="category">
-        {{
-          categories.find((cat) => cat.key === card.category).value ??
-          'no category'
-        }}
+      <div
+        @click="
+          !$route.fullPath.includes('/offer/')
+            ? $router.push(localePath(`/offer/${card.id}`))
+            : ''
+        "
+      >
+        <h2>
+          {{ card.title }}
+        </h2>
+        <p class="see-more">{{ $t('offers.card.seeMore') }}</p>
+      </div>
+      <div>
+        <p class="category">
+          {{
+            categories.find((cat) => cat.key === card.category).value ??
+            'no category'
+          }}
+        </p>
+      </div>
+      <h4>{{ card.description }}</h4>
+      <div class="location">
+        <p>{{ card.location.address.name }}</p>
+        &#x2022;
+        <p>{{ distance ?? $t('offers.selectLocation') }}</p>
+      </div>
+      <p
+        @click="
+          !$route.fullPath.includes('/offer/')
+            ? $router.push(localePath(`/offer/${card.id}`))
+            : ''
+        "
+      >
+        <span class="fa-solid fa-person"></span>
+        {{ getAcceptedRequestsCount() }}/{{ card.participants ?? 1 }}
       </p>
-    </div>
-    <h4>{{ card.description }}</h4>
-    <div class="location">
-      <p>{{ card.location.address.name }}</p>
-      &#x2022;
-      <p>{{ distance ?? $t('offers.selectLocation') }}</p>
-    </div>
-    <p>
-      <span class="fa-solid fa-person"></span>
-      {{ card.participants ?? 1 }}
-    </p>
 
-    <div class="time-left">
-      {{ getTimeLeft() }}
-    </div>
+      <div class="time-left">
+        {{ getTimeLeft() }}
+      </div>
 
-    <NeighborsInteractions
-      :user-id="card.userId"
-      :current-user-id="user?.uid"
-      :is-liked="card.likes.includes(user?.uid)"
-      :likes-count="card.likes.length"
-      :is-favorite="isInFavorites"
-      @like-click="handleLikeClick(card)"
-      @show-comments="showComments(card)"
-      @toggle-favorite="addToFavorites(card)"
-      @set-chat="setCurrentChat(card)"
-    />
+      <NeighborsInteractions
+        :user-id="card.userId"
+        :current-user-id="user?.uid"
+        :is-liked="card.likes.includes(user?.uid)"
+        :likes-count="card.likes.length"
+        :is-favorite="isInFavorites"
+        @like-click="handleLikeClick(card)"
+        @show-comments="showComments(card)"
+        @toggle-favorite="addToFavorites(card)"
+        @set-chat="setCurrentChat(card)"
+      />
 
-    <BaseModal
-      v-model="isCommentsModalOpen"
-      title="Comments"
-      max-height="80vh"
-      @closed="currentCardId = null"
-    >
-      <NeighborsComments :current-card-id="card.id" />
-    </BaseModal>
+      <BaseModal
+        v-model="isCommentsModalOpen"
+        title="Comments"
+        max-height="80vh"
+        @closed="currentCardId = null"
+      >
+        <NeighborsComments :current-card-id="card.id" />
+      </BaseModal>
+    </template>
   </div>
 </template>
 
@@ -106,6 +116,7 @@ const { t } = useI18n();
 const currentCardId = ref(null);
 const isCommentsModalOpen = ref(false);
 const userProfile = ref(null);
+const isLoading = ref(true);
 
 const distance = computed(() => {
   if (
@@ -130,7 +141,6 @@ const isInFavorites = computed(() => {
   return myFavourites.value.some((f) => f.id === props.card.id);
 });
 
-// Category styling
 const categoryDetails = computed(() => {
   return (
     categories.find((cat) => cat.key === props.card.category) || {
@@ -141,9 +151,13 @@ const categoryDetails = computed(() => {
   );
 });
 
-// Ofer duration
+const getAcceptedRequestsCount = () => {
+  return (
+    props.card.requests?.filter((request) => request.accepted)?.length || 0
+  );
+};
+
 const getTimeLeft = () => {
-  // Calculate total hours left
   const totalHoursLeft =
     Math.max(
       0,
@@ -153,7 +167,6 @@ const getTimeLeft = () => {
     ) /
     (60 * 60 * 1000);
 
-  // Calculate days and remaining hours
   const days = Math.floor(totalHoursLeft / 24);
   const hours = Math.floor(totalHoursLeft % 24);
 
@@ -161,7 +174,6 @@ const getTimeLeft = () => {
     return t('offers.card.timeNotSet');
   }
 
-  // Format the output
   if (days == 0 && hours == 0) {
     return t('offers.card.expired');
   }
@@ -173,7 +185,6 @@ const getTimeLeft = () => {
   }
 };
 
-// Likes
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
   const newLikes = neightbour.likes.includes(user.value?.uid)
@@ -184,13 +195,11 @@ const handleLikeClick = async (neightbour) => {
   await updateDoc(offerRef, { likes: newLikes });
 };
 
-// Comments
 const showComments = (neightbour) => {
   currentCardId.value = neightbour.id;
   isCommentsModalOpen.value = true;
 };
 
-// Favorites
 const addToFavorites = async (neightbour) => {
   const docRef = doc($firestore, 'users', user.value.uid);
   const docSnap = await getDoc(docRef);
@@ -212,17 +221,19 @@ const addToFavorites = async (neightbour) => {
   }
 };
 
-// Chat
 const setCurrentChat = (neightbour) => {
   receiverId.value = neightbour.userId;
   showChatModal();
 };
 
-// Public user profile
 const fetchUserProfile = async () => {
-  if (!props.card.userId) return;
+  if (!props.card.userId) {
+    isLoading.value = false;
+    return;
+  }
 
   try {
+    isLoading.value = true;
     const profileDoc = await getDoc(
       doc($firestore, 'userProfiles', props.card.userId)
     );
@@ -235,10 +246,11 @@ const fetchUserProfile = async () => {
     }
   } catch (error) {
     console.error('Error fetching user profile:', error);
+  } finally {
+    isLoading.value = false;
   }
 };
 
-// Add this watch effect to fetch profile when card changes
 watchEffect(() => {
   if (props.card.userId) {
     fetchUserProfile();
@@ -256,6 +268,10 @@ watchEffect(() => {
   border-radius: 10px;
   padding: 20px;
   overflow: hidden;
+
+  &.is-loading {
+    pointer-events: none;
+  }
 }
 
 .user {

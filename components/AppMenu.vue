@@ -60,7 +60,7 @@ nav {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 50px;
+  height: 60px;
   z-index: 10;
   width: 100%;
   max-width: 300px;

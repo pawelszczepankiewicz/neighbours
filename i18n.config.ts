@@ -3,6 +3,10 @@ export default defineI18nConfig(() => ({
   locale: 'en',
   messages: {
     en: {
+      common: {
+        anonymous: 'Anonymous',
+        cancel: 'Cancel',
+      },
       auth: {
         logout: 'Logout',
         titles: {
@@ -139,6 +143,26 @@ export default defineI18nConfig(() => ({
         professionalNetworking: 'Professional Networking',
         culturalExchange: 'Cultural Exchange',
         volunteerOpportunities: 'Volunteer Opportunities',
+        beerAndChill: 'Beer and Chill',
+        foodieGatherings: 'Foodie Meetups',
+        coffeeChat: 'Coffee and Conversation',
+        boardGameNight: 'Board Game Night',
+        sportWatching: 'Watch Sports Together',
+        nightOutDancing: 'Night Out Dancing',
+        cookingTogether: 'Cooking Together',
+        wineAndCheese: 'Wine and Cheese',
+        hikingAdventures: 'Hiking Adventures',
+        outdoorSports: 'Outdoor Sports',
+        runningClub: 'Running Club',
+        volleyballMatch: 'Volleyball Matches',
+        picnicInThePark: 'Park Picnics',
+        networkingDrinks: 'Networking Drinks',
+        movieNight: 'Movie Nights',
+        streetFoodTour: 'Street Food Tour',
+        guitarJam: 'Guitar Jam Session',
+        photographyWalk: 'Photography Walks',
+        comedyNight: 'Comedy Night',
+        techMeetup: 'Tech Meetup',
       },
       time: {
         hours: '0 hours | 1 hour | {n} hours',
@@ -178,8 +202,72 @@ export default defineI18nConfig(() => ({
           infinity: '🌍',
         },
       },
+      offer: {
+        buttons: {
+          requestToJoin: 'Request to join',
+          cancelRequest: 'Cancel request',
+        },
+        modal: {
+          sendRequest: 'Send Request',
+          requestConfirmation:
+            'Are you sure you want to send a request to join this offer?',
+          cancelRequest: 'Cancel Request',
+          cancelConfirmation: 'Are you sure you want to cancel your request?',
+          buttons: {
+            cancel: 'Cancel',
+            send: 'Send Request',
+            sending: 'Sending...',
+            back: 'Back',
+            confirmCancel: 'Cancel Request',
+            canceling: 'Canceling...',
+          },
+          notifications: {
+            requestCanceled: 'Request canceled successfully',
+            cancelError: 'Failed to cancel request',
+          },
+        },
+        notifications: {
+          requestSent: 'Request sent successfully',
+          requestError: 'Failed to send request',
+        },
+      },
       offers: {
-        myOffers: 'Moje oferty',
+        joinRequests: {
+          title: 'Join Requests',
+          accept: 'Accept',
+          accepting: 'Accepting...',
+          acceptSuccess: 'Request accepted successfully',
+          acceptError: 'Failed to accept request',
+          pending: 'Pending Requests',
+          accepted: 'Accepted Requests',
+          statusAccepted: 'Accepted',
+          cancelAcceptance: {
+            title: 'Cancel Acceptance',
+            message:
+              'Are you sure you want to cancel this acceptance? The user will need to be accepted again to join.',
+            confirm: 'Cancel Acceptance',
+            cancelling: 'Cancelling...',
+            success: 'Acceptance cancelled successfully',
+            error: 'Failed to cancel acceptance',
+          },
+          remove: {
+            title: 'Remove Request',
+            message: 'Are you sure you want to remove this request?',
+            confirm: 'Remove',
+            removing: 'Removing...',
+            success: 'Request removed successfully',
+            error: 'Failed to remove request',
+          },
+          unacceptSuccess: 'Request unaccepted successfully',
+          unacceptError: 'Failed to unaccept request',
+          unaccept: {
+            title: 'Unaccept Request',
+            message: 'Are you sure you want to unaccept this request?',
+            confirm: 'Unaccept',
+            unaccepting: 'Unaccepting...',
+          },
+        },
+        myOffers: 'My activities',
         limits: {
           remaining: 'You have {count} offer | You have {count} offers',
           checking: 'Checking availability',
@@ -363,6 +451,10 @@ export default defineI18nConfig(() => ({
     },
 
     pl: {
+      common: {
+        anonymous: 'Anonim',
+        cancel: 'Cancel',
+      },
       auth: {
         logout: 'Wyloguj',
         titles: {
@@ -417,16 +509,16 @@ export default defineI18nConfig(() => ({
           },
           policies: {
             terms: {
-              label: 'I accept the ',
-              link: 'Terms and Conditions',
+              label: 'Akceptują ',
+              link: 'Regulamin',
             },
             privacy: {
-              label: 'I agree to the ',
-              link: 'Privacy Policy',
+              label: 'Akceptują ',
+              link: 'Politykę Prywatności',
             },
             cookies: {
-              label: 'I accept the ',
-              link: 'Cookies Policy',
+              label: 'Akceptuję ',
+              link: 'Politykę Cookies',
             },
             errors: {
               required: 'You must accept all policies to continue',
@@ -499,6 +591,26 @@ export default defineI18nConfig(() => ({
         professionalNetworking: 'Networking Zawodowy',
         culturalExchange: 'Wymiana Kulturowa',
         volunteerOpportunities: 'Możliwości Wolontariatu',
+        beerAndChill: 'Piwko ze Znajomymi',
+        foodieGatherings: 'Wspólne Podjadanie',
+        coffeeChat: 'Rozmowy przy Kawie',
+        boardGameNight: 'Wieczór Gier Planszowych',
+        sportWatching: 'Oglądanie Sportu Razem',
+        nightOutDancing: 'Nocne Szaleństwo',
+        cookingTogether: 'Wspólne Gotowanie',
+        wineAndCheese: 'Wino i Sery',
+        hikingAdventures: 'Wycieczki Piesze',
+        outdoorSports: 'Sportowe Aktywności',
+        runningClub: 'Klub Biegacza',
+        volleyballMatch: 'Mecze Siatkówki',
+        picnicInThePark: 'Pikniki na Trawie',
+        networkingDrinks: 'Networking przy Drinku',
+        movieNight: 'Wieczory Filmowe',
+        streetFoodTour: 'Kulinarna Wędrówka',
+        guitarJam: 'Wspólne Granie',
+        photographyWalk: 'Spacery Fotograficzne',
+        comedyNight: 'Wieczory Stand-up',
+        techMeetup: 'Spotkania Technologiczne',
       },
       time: {
         hours: '0 godzin | 1 godzina | {n} godziny | {n} godzin',
@@ -538,7 +650,69 @@ export default defineI18nConfig(() => ({
           infinity: '🌍',
         },
       },
+      offer: {
+        buttons: {
+          requestToJoin: 'Dołącz do oferty',
+          cancelRequest: 'Anuluj prośbę',
+        },
+        modal: {
+          sendRequest: 'Wyślij prośbę',
+          requestConfirmation:
+            'Czy na pewno chcesz wysłać prośbę o dołączenie do tej oferty?',
+          cancelRequest: 'Anuluj prośbę',
+          cancelConfirmation: 'Czy na pewno chcesz anulować swoją prośbę?',
+          buttons: {
+            cancel: 'Anuluj',
+            send: 'Wyślij prośbę',
+            sending: 'Wysyłanie...',
+            back: 'Wróć',
+            confirmCancel: 'Anuluj prośbę',
+            canceling: 'Anulowanie...',
+          },
+        },
+        notifications: {
+          requestSent: 'Prośba została wysłana',
+          requestError: 'Nie udało się wysłać prośby',
+          requestCanceled: 'Prośba została anulowana',
+          cancelError: 'Nie udało się anulować prośby',
+        },
+      },
       offers: {
+        joinRequests: {
+          title: 'Prośby o dołączenie',
+          accept: 'Akceptuj',
+          accepting: 'Akceptowanie...',
+          acceptSuccess: 'Prośba została zaakceptowana',
+          acceptError: 'Nie udało się zaakceptować prośby',
+          pending: 'Oczekujące prośby',
+          accepted: 'Zaakceptowane prośby',
+          statusAccepted: 'Zaakceptowano',
+          cancelAcceptance: {
+            title: 'Anuluj akceptację',
+            message:
+              'Czy na pewno chcesz anulować tę akceptację? Użytkownik będzie musiał zostać ponownie zaakceptowany, aby dołączyć.',
+            confirm: 'Anuluj akceptację',
+            cancelling: 'Anulowanie...',
+            success: 'Akceptacja została anulowana',
+            error: 'Nie udało się anulować akceptacji',
+          },
+          remove: {
+            title: 'Usuń prośbę',
+            message: 'Czy na pewno chcesz usunąć tę prośbę?',
+            confirm: 'Usuń',
+            removing: 'Usuwanie...',
+            success: 'Prośba została usunięta',
+            error: 'Nie udało się usunąć prośby',
+          },
+          unacceptSuccess: 'Cofnięto akceptację prośby',
+          unacceptError: 'Nie udało się cofnąć akceptacji',
+          unaccept: {
+            title: 'Cofnij akceptację',
+            message: 'Czy na pewno chcesz cofnąć akceptację tej prośby?',
+            confirm: 'Cofnij akceptację',
+            unaccepting: 'Cofanie akceptacji...',
+          },
+        },
         myOffers: 'Moje oferty',
         limits: {
           remaining:

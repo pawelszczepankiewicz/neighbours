@@ -75,6 +75,148 @@ export const useOfferConstants = () => {
       style:
         'linear-gradient(225deg, rgba(161, 140, 209,  0.5) 0%, rgba(251, 194, 235, 0) 30%, rgba(251, 194, 235, 0) 100%)',
     },
+
+    // New categories
+    {
+      key: 'beerAndChill',
+      value: t('categories.beerAndChill'),
+      icon: 'fa-solid fa-beer-mug-empty',
+      style:
+        'linear-gradient(225deg, rgba(255, 153, 102, 0.5) 0%, rgba(255, 153, 102, 0) 30%, rgba(255, 153, 102, 0) 100%)',
+    },
+    {
+      key: 'foodieGatherings',
+      value: t('categories.foodieGatherings'),
+      icon: 'fa-solid fa-utensils',
+      style:
+        'linear-gradient(225deg, rgba(250, 112, 154, 0.5) 0%, rgba(254, 225, 64, 0) 30%, rgba(254, 225, 64, 0) 100%)',
+    },
+    {
+      key: 'coffeeChat',
+      value: t('categories.coffeeChat'),
+      icon: 'fa-solid fa-mug-hot',
+      style:
+        'linear-gradient(225deg, rgba(79, 172, 254, 0.5) 0%, rgba(0, 242, 254, 0) 30%, rgba(0, 242, 254, 0) 100%)',
+    },
+    {
+      key: 'boardGameNight',
+      value: t('categories.boardGameNight'),
+      icon: 'fa-solid fa-dice',
+      style:
+        'linear-gradient(225deg, rgba(196, 113, 245, 0.5) 0%, rgba(250, 113, 205, 0) 30%, rgba(250, 113, 205, 0) 100%)',
+    },
+    {
+      key: 'sportWatching',
+      value: t('categories.sportWatching'),
+      icon: 'fa-solid fa-football',
+      style:
+        'linear-gradient(225deg, rgba(67, 233, 123, 0.5) 0%, rgba(56, 249, 215, 0) 30%, rgba(56, 249, 215, 0) 100%)',
+    },
+    {
+      key: 'nightOutDancing',
+      value: t('categories.nightOutDancing'),
+      icon: 'fa-solid fa-music',
+      style:
+        'linear-gradient(225deg, rgba(255, 0, 153, 0.5) 0%, rgba(255, 107, 107, 0) 30%, rgba(255, 107, 107, 0) 100%)',
+    },
+    {
+      key: 'cookingTogether',
+      value: t('categories.cookingTogether'),
+      icon: 'fa-solid fa-kitchen-set',
+      style:
+        'linear-gradient(225deg, rgba(118, 75, 162, 0.5) 0%, rgba(102, 126, 234, 0) 30%, rgba(102, 126, 234, 0) 100%)',
+    },
+    {
+      key: 'wineAndCheese',
+      value: t('categories.wineAndCheese'),
+      icon: 'fa-solid fa-wine-glass',
+      style:
+        'linear-gradient(225deg, rgba(255, 154, 158, 0.5) 0%, rgba(250, 208, 196, 0) 30%, rgba(250, 208, 196, 0) 100%)',
+    },
+    {
+      key: 'hikingAdventures',
+      value: t('categories.hikingAdventures'),
+      icon: 'fa-solid fa-mountain',
+      style:
+        'linear-gradient(225deg, rgba(47, 128, 237, 0.5) 0%, rgba(86, 204, 242, 0) 30%, rgba(86, 204, 242, 0) 100%)',
+    },
+    {
+      key: 'outdoorSports',
+      value: t('categories.outdoorSports'),
+      icon: 'fa-solid fa-person-running',
+      style:
+        'linear-gradient(225deg, rgba(161, 140, 209, 0.5) 0%, rgba(251, 194, 235, 0) 30%, rgba(251, 194, 235, 0) 100%)',
+    },
+    {
+      key: 'runningClub',
+      value: t('categories.runningClub'),
+      icon: 'fa-solid fa-person-running',
+      style:
+        'linear-gradient(225deg, rgba(255, 94, 98, 0.5) 0%, rgba(255, 153, 102, 0) 30%, rgba(255, 153, 102, 0) 100%)',
+    },
+    {
+      key: 'volleyballMatch',
+      value: t('categories.volleyballMatch'),
+      icon: 'fa-solid fa-volleyball',
+      style:
+        'linear-gradient(225deg, rgba(255, 154, 158, 0.5) 0%, rgba(250, 208, 196, 0) 30%, rgba(250, 208, 196, 0) 100%)',
+    },
+    {
+      key: 'picnicInThePark',
+      value: t('categories.picnicInThePark'),
+      icon: 'fa-solid fa-tree',
+      style:
+        'linear-gradient(225deg, rgba(67, 233, 123, 0.5) 0%, rgba(56, 249, 215, 0) 30%, rgba(56, 249, 215, 0) 100%)',
+    },
+    {
+      key: 'networkingDrinks',
+      value: t('categories.networkingDrinks'),
+      icon: 'fa-solid fa-martini-glass',
+      style:
+        'linear-gradient(225deg, rgba(118, 75, 162, 0.5) 0%, rgba(102, 126, 234, 0) 30%, rgba(102, 126, 234, 0) 100%)',
+    },
+    {
+      key: 'movieNight',
+      value: t('categories.movieNight'),
+      icon: 'fa-solid fa-film',
+      style:
+        'linear-gradient(225deg, rgba(79, 172, 254, 0.5) 0%, rgba(0, 242, 254, 0) 30%, rgba(0, 242, 254, 0) 100%)',
+    },
+    {
+      key: 'streetFoodTour',
+      value: t('categories.streetFoodTour'),
+      icon: 'fa-solid fa-burger',
+      style:
+        'linear-gradient(225deg, rgba(250, 112, 154, 0.5) 0%, rgba(254, 225, 64, 0) 30%, rgba(254, 225, 64, 0) 100%)',
+    },
+    {
+      key: 'guitarJam',
+      value: t('categories.guitarJam'),
+      icon: 'fa-solid fa-guitar',
+      style:
+        'linear-gradient(225deg, rgba(255, 0, 153, 0.5) 0%, rgba(255, 107, 107, 0) 30%, rgba(255, 107, 107, 0) 100%)',
+    },
+    {
+      key: 'photographyWalk',
+      value: t('categories.photographyWalk'),
+      icon: 'fa-solid fa-camera',
+      style:
+        'linear-gradient(225deg, rgba(196, 113, 245, 0.5) 0%, rgba(250, 113, 205, 0) 30%, rgba(250, 113, 205, 0) 100%)',
+    },
+    {
+      key: 'comedyNight',
+      value: t('categories.comedyNight'),
+      icon: 'fa-solid fa-face-laugh-squint',
+      style:
+        'linear-gradient(225deg, rgba(47, 128, 237, 0.5) 0%, rgba(86, 204, 242, 0) 30%, rgba(86, 204, 242, 0) 100%)',
+    },
+    {
+      key: 'techMeetup',
+      value: t('categories.techMeetup'),
+      icon: 'fa-solid fa-laptop-code',
+      style:
+        'linear-gradient(225deg, rgba(161, 140, 209, 0.5) 0%, rgba(251, 194, 235, 0) 30%, rgba(251, 194, 235, 0) 100%)',
+    },
   ];
 
   const formatDuration = (value: number) => {

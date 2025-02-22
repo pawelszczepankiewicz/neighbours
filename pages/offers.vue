@@ -13,7 +13,7 @@ definePageMeta({
 
 <style lang="scss" scoped>
 section {
-  margin: 70px 10px 10px 10px;
+  margin: calc(70px + env(safe-area-inset-top)) 10px 10px 10px;
 }
 
 h2 {

@@ -1,6 +1,7 @@
 <template>
   <section class="my-offers">
     <h2>{{ $t('offers.myOffers') }}</h2>
+    <NeighborsRequests :offers="myOffers" @update:offers="handleOffersUpdate" />
     <NeighborsCards :cards-list="myOffers" />
   </section>
 </template>
@@ -39,6 +40,10 @@ const fetchMyOffers = async () => {
   }
 };
 
+const handleOffersUpdate = (updatedOffers) => {
+  myOffers.value = updatedOffers;
+};
+
 watchEffect(() => {
   if (user.value?.uid) {
     fetchMyOffers();
@@ -48,7 +53,7 @@ watchEffect(() => {
 
 <style lang="scss" scoped>
 .my-offers {
-  margin: 70px 10px 10px 10px;
+  margin: calc(70px + env(safe-area-inset-top)) 10px 10px 10px;
 }
 
 h2 {

@@ -21,7 +21,7 @@
   <section v-else class="start-search">
     <div v-if="!$route.path.includes('/my-offers')">
       <h2 class="start-search-title">Where to look?</h2>
-      <LocationAutocomplete @update:selected-location="setGlobalLocation" />
+      <h3>Select location in top menu</h3>
     </div>
     <div v-else>
       <h2>{{ $t('offers.card.noActivities') }}</h2>
@@ -40,12 +40,6 @@ const props = defineProps({
 
 const searchQuery = ref('');
 const selectedCategory = ref(null);
-
-const selectedLocation = useState('selectedLocation');
-
-const setGlobalLocation = (location: IqLocation) => {
-  selectedLocation.value = location;
-};
 
 const uniqueCategories = computed(() => {
   return [...new Set(props.cardsList.map((card) => card.category))].filter(
