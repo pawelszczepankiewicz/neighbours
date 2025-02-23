@@ -155,7 +155,7 @@ const confirmToggleFriend = async () => {
   padding: 4px;
   border-radius: 10px;
   transition: background-color 0.2s ease;
-  max-width: 50%;
+  max-width: calc(100% - 40px);
 
   &:hover {
     background-color: var(--color-gray-light);
@@ -163,6 +163,8 @@ const confirmToggleFriend = async () => {
 
   .username {
     font-weight: 500;
+    text-overflow: ellipsis;
+    word-break: break-all;
   }
 
   .friend-icon {

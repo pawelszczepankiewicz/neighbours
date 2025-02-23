@@ -68,8 +68,9 @@ const generateSrcSet = (imageUrl: string) => {
 .user-image {
   position: relative;
   display: inline-block;
-  width: auto;
-  height: auto;
+
+  width: 40px;
+  height: 40px;
 }
 
 .mini-image {

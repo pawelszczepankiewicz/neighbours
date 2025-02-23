@@ -13,18 +13,12 @@
       <span class="rating-count">({{ getCardRatingCount() }})</span>
     </span>
 
-    <BaseModal
-      v-model="isRatingModalOpen"
-      set-yinset-auto
-      :title="userName"
-      @click.stop
-    >
+    <BaseModal v-model="isRatingModalOpen" :title="userName" @click.stop>
       <NeighborsRating
         :user-id="card.userId"
         :user-name="userName"
         :rating-comments="userRatingComments"
         @close="isRatingModalOpen = false"
-        @rating-updated="fetchUserRatings"
       />
     </BaseModal>
   </div>

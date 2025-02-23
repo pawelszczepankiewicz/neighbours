@@ -19,7 +19,7 @@
       >
         <div class="chat-info">
           <div class="chat-name">
-            {{ chat.recipientName || 'Anonymous' }}
+            {{ chat.recipientName || $t('chat.waitingForResponse') }}
             <span v-if="friendsList.includes(uid)" class="friend-badge">
               <span class="fa-solid fa-user-check"></span>
               Friend

@@ -226,6 +226,7 @@ const handleSubmit = async () => {
     likes: [],
     createdAt: Date.now(),
     archived: false,
+    status: 'open',
     ...formData,
   };
 
@@ -234,11 +235,11 @@ const handleSubmit = async () => {
     const colRef = collection($firestore, 'offers');
     await addDoc(colRef, finalOfferData);
     router.push(localePath('/'));
-    showToast($t('offers.form.success'), 'success');
+    showToast(t('offers.form.success'), 'success');
     isSubmitting.value = false;
   } catch (error) {
     console.error('Error adding offer:', error);
-    showToast($t('offers.form.error'), 'error');
+    showToast(t('offers.form.error'), 'error');
     isSubmitting.value = false;
   }
 };

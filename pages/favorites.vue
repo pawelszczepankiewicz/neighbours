@@ -2,7 +2,7 @@
   <section class="favs-section">
     <h2>Favorites</h2>
     <NeighborsCards v-if="myFavourites.length > 0" :cards-list="myFavourites" />
-    <div v-else class="no-favs">No favs now</div>
+    <div v-else class="no-favs">{{ $t('offers.noFavsFound') }}</div>
   </section>
 </template>
 

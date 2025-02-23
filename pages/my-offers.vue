@@ -1,7 +1,6 @@
 <template>
   <section class="my-offers">
     <h2>{{ $t('offers.myOffers') }}</h2>
-    <NeighborsRequests :offers="myOffers" @update:offers="handleOffersUpdate" />
     <NeighborsCards :cards-list="myOffers" />
   </section>
 </template>
@@ -38,10 +37,6 @@ const fetchMyOffers = async () => {
   } catch (error) {
     showToast('Error fetching offers', 'error');
   }
-};
-
-const handleOffersUpdate = (updatedOffers) => {
-  myOffers.value = updatedOffers;
 };
 
 watchEffect(() => {

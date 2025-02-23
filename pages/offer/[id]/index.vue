@@ -1,6 +1,6 @@
 <template>
   <section class="main-offers">
-    <PageTitleBack title="Offer details" />
+    <PageTitleBack :title="$t('offer.pageTitle')" />
     <div v-if="offerRef">
       <NeighborsCard :card="offerRef" />
       <button
@@ -109,8 +109,7 @@ const fullUrl = computed(() => window?.location?.href || '');
 const hasActiveRequest = computed(() => {
   if (!user.value?.uid || !offerRef.value?.requests) return false;
   return offerRef.value.requests.some(
-    (request: Request) =>
-      request.userId === user.value?.uid && !request.accepted
+    (request: Request) => request.userId === user.value?.uid
   );
 });
 
@@ -255,25 +254,6 @@ onMounted(async () => {
 
       &:hover {
         background: var(--color-gray-light);
-      }
-    }
-
-    &.confirm-btn {
-      background: var(--color-blue);
-      color: white;
-      border: none;
-
-      &:hover:not(:disabled) {
-        opacity: 0.9;
-      }
-
-      &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-
-      &.danger {
-        background: var(--color-red);
       }
     }
   }

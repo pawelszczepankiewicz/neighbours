@@ -49,7 +49,7 @@ export const useChats = () => {
         const otherUserMessages = messagesArray.filter(
           (msg) => msg.userId === chatId
         );
-        const recipientName = otherUserMessages[0]?.userName || 'Anonymous';
+        const recipientName = otherUserMessages[0]?.userName;
 
         const isUnread =
           lastMessage?.userId !== user.value?.uid &&

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "module": "commonjs", // Changed from NodeNext
+    "esModuleInterop": true,
+    "moduleResolution": "node", // Changed from nodenext
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "outDir": "lib",
+    "sourceMap": true,
+    "strict": true,
+    "target": "es2017",
+    "skipLibCheck": true, // Added to skip checking node_modules
+    "allowJs": true, // Added to allow JavaScript files
+    "checkJs": false // Added to prevent checking JavaScript files
+  },
+  "compileOnSave": true,
+  "include": ["src"],
+  "exclude": ["node_modules", "lib"]
+}

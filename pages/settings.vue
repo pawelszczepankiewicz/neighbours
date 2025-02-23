@@ -60,6 +60,18 @@
         </button>
         <button
           class="settings-item"
+          @click="$router.push(localePath('/my-requests'))"
+        >
+          <div class="item-content">
+            <i class="fa-regular fa-hand"></i>
+            <div class="item-text">
+              <h3>{{ $t('myRequests.title') }}</h3>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
+        <button
+          class="settings-item"
           @click="$router.push(localePath('/friends'))"
         >
           <div class="item-content">

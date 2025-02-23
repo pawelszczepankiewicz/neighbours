@@ -18,15 +18,15 @@
     </p>
   </section>
 
-  <section v-else class="start-search">
-    <div v-if="!$route.path.includes('/my-offers')">
+  <section v-else>
+    <div v-if="!$route.path.includes('/my-offers')" class="start-search">
       <h2 class="start-search-title">Where to look?</h2>
       <h3>Select location in top menu</h3>
+      <RadarIcon />
     </div>
-    <div v-else>
+    <div v-else class="no-activities-added">
       <h2>{{ $t('offers.card.noActivities') }}</h2>
     </div>
-    <RadarIcon />
   </section>
 </template>
 
@@ -101,5 +101,14 @@ const handleSearch = (query: string) => {
   color: var(--color-gray);
   margin-top: 20px;
   font-style: italic;
+}
+
+.no-activities-added {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
 }
 </style>

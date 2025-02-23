@@ -1,7 +1,7 @@
 # ShareButton.vue
 <template>
   <button class="share-button" @click="handleShare">
-    <i class="fa-solid fa-share-nodes fa-lg"></i>
+    <i class="fa-regular fa-share-from-square fa-md"></i>
     <span class="share-text">{{ text }}</span>
   </button>
 </template>

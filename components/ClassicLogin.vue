@@ -99,6 +99,7 @@
           required
           autocomplete="username"
           minlength="3"
+          maxlength="20"
         />
         <p v-if="errors.username" class="auth-input__error">
           {{ errors.username }}

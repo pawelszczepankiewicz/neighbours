@@ -7,6 +7,29 @@ export default defineI18nConfig(() => ({
         anonymous: 'Anonymous',
         cancel: 'Cancel',
       },
+      myRequests: {
+        title: 'My Requests',
+        requestStatus: 'Status prośby',
+        noRequests: "You haven't sent any requests yet",
+        fetchError: 'Failed to fetch requests',
+        status: {
+          pending: 'Pending',
+          accepted: 'Accepted',
+          cancelled: 'Cancelled',
+        },
+        actions: {
+          view: 'View Offer',
+          cancel: 'Cancel Request',
+        },
+        cancel: {
+          title: 'Cancel Request',
+          message: 'Are you sure you want to cancel this request?',
+          confirm: 'Cancel Request',
+          canceling: 'Canceling...',
+          success: 'Request canceled successfully',
+          error: 'Failed to cancel request',
+        },
+      },
       auth: {
         logout: 'Logout',
         titles: {
@@ -172,6 +195,7 @@ export default defineI18nConfig(() => ({
         count: '0 people | 1 person | {n} people',
       },
       chat: {
+        waitingForResponse: 'Waiting for response...',
         loading: {
           chats: 'Loading chats...',
           messages: 'Loading...',
@@ -203,6 +227,7 @@ export default defineI18nConfig(() => ({
         },
       },
       offer: {
+        pageTitle: 'Offer details',
         buttons: {
           requestToJoin: 'Request to join',
           cancelRequest: 'Cancel request',
@@ -232,6 +257,7 @@ export default defineI18nConfig(() => ({
         },
       },
       offers: {
+        noFavsFound: 'No favorite found',
         joinRequests: {
           title: 'Join Requests',
           accept: 'Accept',
@@ -323,7 +349,7 @@ export default defineI18nConfig(() => ({
         card: {
           seeMore: 'See more',
           selectLocation: 'select a location',
-          noResult: 'No results',
+          noResults: 'No results',
           noActivities: 'No activities added',
           sureDelete: 'Are you sure you want to delete this offer?',
           sureDeleteUndone: 'This action cannot be undone.',
@@ -454,6 +480,29 @@ export default defineI18nConfig(() => ({
       common: {
         anonymous: 'Anonim',
         cancel: 'Cancel',
+      },
+      myRequests: {
+        title: 'Moje prośby',
+        noRequests: 'Nie wysłałeś jeszcze żadnych próśb',
+        fetchError: 'Nie udało się pobrać próśb',
+        requestStatus: 'Status prośby',
+        status: {
+          pending: 'Oczekująca',
+          accepted: 'Zaakceptowana',
+          cancelled: 'Anulowana',
+        },
+        actions: {
+          view: 'Zobacz ofertę',
+          cancel: 'Anuluj prośbę',
+        },
+        cancel: {
+          title: 'Anuluj prośbę',
+          message: 'Czy na pewno chcesz anulować tę prośbę?',
+          confirm: 'Anuluj prośbę',
+          canceling: 'Anulowanie...',
+          success: 'Prośba została anulowana',
+          error: 'Nie udało się anulować prośby',
+        },
       },
       auth: {
         logout: 'Wyloguj',
@@ -620,6 +669,7 @@ export default defineI18nConfig(() => ({
         count: '0 osób | 1 osoba | {n} osoby | {n} osób',
       },
       chat: {
+        waitingForResponse: 'Oczekiwanie na odpowiedz...',
         loading: {
           chats: 'Ładowanie czatów...',
           messages: 'Ładowanie...',
@@ -651,6 +701,7 @@ export default defineI18nConfig(() => ({
         },
       },
       offer: {
+        pageTitle: 'Szczegóły oferty',
         buttons: {
           requestToJoin: 'Dołącz do oferty',
           cancelRequest: 'Anuluj prośbę',
@@ -678,6 +729,7 @@ export default defineI18nConfig(() => ({
         },
       },
       offers: {
+        noFavsFound: 'Brak ulubionych ofert',
         joinRequests: {
           title: 'Prośby o dołączenie',
           accept: 'Akceptuj',
@@ -770,7 +822,7 @@ export default defineI18nConfig(() => ({
         card: {
           seeMore: 'Zobacz więcej',
           selectLocation: 'wybierz lokalizację',
-          noResult: 'Brak wyników',
+          noResults: 'Brak wyników',
           noActivities: 'Brak dodanych aktywności',
           sureDelete: 'Czy na pewno chcesz usunąć tę ofertę?',
           sureDeleteUndone: 'Tej akcji nie można cofnąć.',

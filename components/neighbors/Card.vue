@@ -18,14 +18,18 @@
       <NeighborsDeleteEdit :card="card" />
 
       <div class="user">
-        <NeighborsImage :card="card" :user-photo="userProfile?.photoURL" />
-        <NeighborsUsernameFriend
-          :card="card"
-          :user-name="userProfile?.userName"
-        />
+        <NeighborsImage :user-photo="userProfile?.photoURL" />
+        <div class="user-info">
+          <NeighborsUsernameFriend
+            :card="card"
+            :user-name="userProfile?.userName"
+          />
+          <NeighborsUserRating
+            :card="card"
+            :user-name="userProfile?.userName"
+          />
+        </div>
       </div>
-
-      <NeighborsUserRating :card="card" :user-name="userProfile?.userName" />
 
       <div
         @click="
@@ -80,6 +84,20 @@
         @set-chat="setCurrentChat(card)"
       />
 
+      <NeighborsOthersRequests
+        v-if="$route.path.includes('/my-offers')"
+        :card="localCard"
+        :user-profile="userProfile"
+        @update:offer="handleUpdateOffer"
+      />
+
+      <NeighborsMyRequests
+        v-if="$route.path.includes('/my-requests')"
+        :card="localCard"
+        :user-profile="userProfile"
+        @update:offer="handleUpdateOffer"
+      />
+
       <BaseModal
         v-model="isCommentsModalOpen"
         title="Comments"
@@ -117,6 +135,7 @@ const currentCardId = ref(null);
 const isCommentsModalOpen = ref(false);
 const userProfile = ref(null);
 const isLoading = ref(true);
+const localCard = ref({ ...props.card });
 
 const distance = computed(() => {
   if (
@@ -151,6 +170,21 @@ const categoryDetails = computed(() => {
   );
 });
 
+const handleUpdateOffer = (offer) => {
+  localCard.value = {
+    ...localCard.value,
+    ...offer,
+  };
+};
+
+watch(
+  () => props.card,
+  (newCard) => {
+    localCard.value = { ...newCard };
+  },
+  { deep: true }
+);
+
 const getAcceptedRequestsCount = () => {
   return (
     props.card.requests?.filter((request) => request.accepted)?.length || 0
@@ -175,6 +209,7 @@ const getTimeLeft = () => {
   }
 
   if (days == 0 && hours == 0) {
+    localCard.value.status = 'finished';
     return t('offers.card.expired');
   }
 
@@ -234,15 +269,13 @@ const fetchUserProfile = async () => {
 
   try {
     isLoading.value = true;
+
     const profileDoc = await getDoc(
       doc($firestore, 'userProfiles', props.card.userId)
     );
 
     if (profileDoc.exists()) {
-      userProfile.value = {
-        userName: profileDoc.data().userName,
-        photoURL: profileDoc.data().photoURL,
-      };
+      userProfile.value = profileDoc.data();
     }
   } catch (error) {
     console.error('Error fetching user profile:', error);
@@ -278,6 +311,10 @@ watchEffect(() => {
   display: flex;
   gap: 10px;
   align-items: center;
+
+  &-info {
+    width: 100%;
+  }
 }
 
 .see-more {

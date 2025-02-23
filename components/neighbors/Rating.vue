@@ -10,11 +10,9 @@
         >
           <div class="rating-card__header">
             <div class="rating-card__user">
-              <img
+              <NeighborsImage
                 v-if="userProfiles[comment.userId]?.photoURL"
                 :src="userProfiles[comment.userId].photoURL"
-                alt="User avatar"
-                class="user-avatar"
               />
               <span v-else class="user-avatar-placeholder">
                 <i class="fa-regular fa-user"></i>
@@ -40,51 +38,11 @@
         </div>
       </div>
     </div>
-
-    <div class="stars-container">
-      <span
-        v-for="star in 5"
-        :key="star"
-        class="star"
-        :class="{
-          'fa-solid': star <= currentRating,
-          'fa-regular': star > currentRating,
-          active: star <= hoverRating || star <= currentRating,
-        }"
-        @mouseenter="hoverRating = star"
-        @mouseleave="hoverRating = 0"
-        @click="handleStarClick(star)"
-        >★</span
-      >
-    </div>
-
-    <div class="comment-input">
-      <textarea
-        v-model="ratingComment"
-        type="text"
-        placeholder="Comment (optional)"
-        maxlength="250"
-        class="material-textarea"
-      />
-      <span class="char-count">{{ ratingComment.length }}/250</span>
-    </div>
-
-    <button
-      class="submit-rating"
-      :disabled="!currentRating || isSubmitting"
-      @click="submitRating"
-    >
-      {{
-        isSubmitting
-          ? $t('offers.rating.submittingRating')
-          : $t('offers.rating.submitRating')
-      }}
-    </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { doc, getDoc, updateDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 
 const props = defineProps({
   userId: {
@@ -101,16 +59,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['close', 'rating-updated']);
-const { user } = useAuth();
 const { $firestore } = useNuxtApp();
-const { showToast } = useToast();
-const { t } = useI18n();
-
-const currentRating = ref(0);
-const ratingComment = ref('');
-const hoverRating = ref(0);
-const isSubmitting = ref(false);
 
 // Add this for storing user profiles
 const userProfiles = ref({});
@@ -152,58 +101,6 @@ const formatDate = (timestamp: number) => {
     day: 'numeric',
   });
 };
-
-const submitRating = async () => {
-  if (!currentRating.value || !user.value?.uid) return;
-
-  isSubmitting.value = true;
-
-  try {
-    const userDocRef = doc($firestore, 'userProfiles', props.userId);
-    const userDoc = await getDoc(userDocRef);
-
-    const newRating = {
-      rating: currentRating.value,
-      ratingComment: ratingComment.value,
-      userId: user.value.uid,
-      timestamp: Date.now(),
-    };
-
-    if (userDoc.exists()) {
-      const userData = userDoc.data();
-      const ratings = userData.ratings || [];
-
-      // Remove previous rating by this user if exists
-      const filteredRatings = ratings.filter(
-        (r) => r.userId !== user.value?.uid
-      );
-
-      // Add new rating
-      await updateDoc(userDocRef, {
-        ratings: [...filteredRatings, newRating],
-      });
-    } else {
-      // Create new document with ratings array
-      await setDoc(userDocRef, {
-        ratings: [newRating],
-      });
-    }
-
-    showToast(t('offers.rating.ratingSubmitedSucces'), 'success');
-    emit('rating-updated');
-    emit('close');
-  } catch (error) {
-    console.error('Error submitting rating:', error);
-    showToast(t('offers.rating.ratingSubmitedError'), 'error');
-  } finally {
-    isSubmitting.value = false;
-  }
-};
-
-const handleStarClick = (rating: number) => {
-  // Toggle rating if clicking the same star
-  currentRating.value = currentRating.value === rating ? 0 : rating;
-};
 </script>
 
 <style lang="scss" scoped>
@@ -213,6 +110,7 @@ const handleStarClick = (rating: number) => {
   align-items: center;
   gap: 10px;
   max-width: 600px;
+  height: 100%;
 }
 
 .rating-title {
@@ -222,28 +120,9 @@ const handleStarClick = (rating: number) => {
   margin: 0;
 }
 
-.stars-container {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.star {
-  font-size: 2.5rem;
-  cursor: pointer;
-  color: var(--color-gray-light);
-  transition: all 0.2s ease;
-
-  &.active {
-    color: #ffd700;
-  }
-
-  &:hover {
-    transform: scale(1.1);
-  }
-}
-
 .ratings-list {
   width: 100%;
+  height: 100%;
 
   .ratings-title {
     font-size: 1.1rem;
@@ -257,9 +136,7 @@ const handleStarClick = (rating: number) => {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  max-height: 300px;
   overflow-y: auto;
-  padding-right: 0.5rem;
 
   scrollbar-width: thin;
   scrollbar-color: var(--color-gray-light) transparent;
@@ -283,7 +160,6 @@ const handleStarClick = (rating: number) => {
   border: 1px solid var(--color-gray-light);
   border-radius: 10px;
   padding: 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease;
 
   &:hover {
@@ -355,18 +231,5 @@ const handleStarClick = (rating: number) => {
   margin-top: 8px;
   font-size: 0.8rem;
   color: var(--color-gray);
-}
-
-.comment-input {
-  width: 100%;
-  position: relative;
-
-  .char-count {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    font-size: 0.8rem;
-    color: var(--color-gray);
-  }
 }
 </style>
