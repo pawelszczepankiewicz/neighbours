@@ -45,7 +45,7 @@ const menuItems = ref([
   { item: 'settings', icon: 'fa-regular fa-user fa-lg', link: '/settings' },
 ]);
 
-const isActive = (path: string) => route.path === path;
+const isActive = (path: string) => route.path === localePath(path);
 </script>
 
 <style lang="scss" scoped>
@@ -61,21 +61,18 @@ nav {
 }
 
 .navigation-menu {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 60px;
   z-index: 10;
   width: 100%;
   max-width: 300px;
   display: flex;
   justify-content: space-evenly;
-  align-items: center;
   list-style: none;
   padding: 0;
   margin: 0 auto;
 
   li {
+    margin-top: 15px;
     cursor: pointer;
   }
 

@@ -315,6 +315,10 @@ export default defineI18nConfig(() => ({
               label: 'Location',
               error: 'Please select a location',
             },
+            date: {
+              label: 'Date',
+              error: 'Please select a date',
+            },
             category: {
               label: 'Category',
               placeholder: 'Select a category',
@@ -360,6 +364,7 @@ export default defineI18nConfig(() => ({
           expired: 'Expired',
           timeLeft: 'Time left',
           timeNotSet: 'Time not set',
+          duration: 'Duration',
         },
         edit: {
           title: 'Edit Offer',
@@ -788,6 +793,11 @@ export default defineI18nConfig(() => ({
               label: 'Lokalizacja',
               error: 'Proszę wybrać lokalizację',
             },
+
+            date: {
+              label: 'Data',
+              error: 'Wybierz date',
+            },
             category: {
               label: 'Kategoria',
               placeholder: 'Wybierz kategorię',
@@ -833,6 +843,7 @@ export default defineI18nConfig(() => ({
           expired: 'Wygasła',
           timeLeft: 'Pozostało',
           timeNotSet: 'Nie ustawiono czasu',
+          duration: 'Czas trwania',
         },
         edit: {
           title: 'Edytuj ofertę',

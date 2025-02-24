@@ -8,6 +8,10 @@ const config: CapacitorConfig = {
     Keyboard: {
       resizeOnFullScreen: true,
     },
+    LocalNotifications: {
+      smallIcon: 'ic_stat_chat',
+      iconColor: '#2563eb',
+    },
   },
 };
 

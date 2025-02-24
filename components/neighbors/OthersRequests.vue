@@ -185,6 +185,7 @@
 
 <script setup lang="ts">
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
+import { useLocalNotifications } from '~/composables/useLocalNotifications';
 
 const props = defineProps({
   card: {
@@ -202,8 +203,10 @@ const emit = defineEmits(['update:offer']);
 const { $firestore } = useNuxtApp();
 const { t } = useI18n();
 const { showToast } = useToast();
+const { showJoinRequestNotification } = useLocalNotifications();
 
 // Refs
+const previousRequestsCount = ref(0);
 const userProfiles = ref({});
 const isAccepting = ref<string | null>(null);
 const isRemoving = ref<string | null>(null);
@@ -238,7 +241,6 @@ const fetchUserProfile = async (userId: string) => {
         ...profileDoc.data(),
         id: profileDoc.id,
       };
-      console.log(userProfiles.value[userId]);
     }
   } catch (error) {
     console.error('Error fetching user profile:', error);
@@ -358,7 +360,40 @@ const confirmRemoveRequest = async () => {
   }
 };
 
-// Initialize
+watch(
+  () => getPendingRequests(props.card).length,
+  (newCount, oldCount) => {
+    // Only notify if there are new requests and it's not the initial load
+    if (newCount > oldCount && previousRequestsCount.value > 0) {
+      // Find the new request(s)
+      const pendingRequests = getPendingRequests(props.card);
+      pendingRequests.slice(-(newCount - oldCount)).forEach(async (request) => {
+        // Fetch user profile if not already loaded
+        if (!userProfiles.value[request.userId]) {
+          await fetchUserProfile(request.userId);
+        }
+
+        // Send notification
+        const userName =
+          userProfiles.value[request.userId]?.userName || 'Someone';
+        showJoinRequestNotification(
+          userName,
+          props.card.id,
+          props.card.title || 'your offer'
+        );
+      });
+    }
+    previousRequestsCount.value = newCount;
+  }
+);
+
+// Initialize previousRequestsCount after initial data load
+onMounted(() => {
+  nextTick(() => {
+    previousRequestsCount.value = getPendingRequests(props.card).length;
+  });
+});
+
 watchEffect(async () => {
   await fetchRequestUserProfiles();
 });

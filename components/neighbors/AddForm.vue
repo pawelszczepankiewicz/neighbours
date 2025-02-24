@@ -55,6 +55,21 @@
     </div>
 
     <div class="form-group">
+      <label>{{ $t('offers.form.fields.date.label') }}</label>
+      <input
+        id="date"
+        v-model="formData.date"
+        type="date"
+        required
+        class="date-input"
+        :min="minDate"
+      />
+      <p v-if="errors.locationError" class="error">
+        {{ $t('offers.form.fields.date.error') }}
+      </p>
+    </div>
+
+    <div class="form-group">
       <label for="category">{{
         $t('offers.form.fields.category.label')
       }}</label>
@@ -155,6 +170,7 @@ const formData = reactive({
   category: '',
   userImg: '',
   duration: '',
+  date: '',
   participants: '',
 });
 
@@ -162,6 +178,11 @@ const errors = ref({
   titleError: '',
   descriptionError: '',
   locationError: '',
+});
+
+const minDate = computed(() => {
+  const today = new Date();
+  return today.toISOString().split('T')[0];
 });
 
 const checkUserOffersCount = async () => {
@@ -194,6 +215,17 @@ const handleSubmit = async () => {
 
   const trimmedTitle = formData.title.trim();
   const trimmedDescription = formData.description.trim();
+
+  // Add date validation
+  const selectedDate = new Date(formData.date);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (selectedDate < today) {
+    showToast(t('offers.errors.date.past'), 'error');
+    isSubmitting.value = false;
+    return;
+  }
 
   if (trimmedTitle.length < 3) {
     errors.value.titleError = t('offers.errors.title.minLength');
@@ -228,6 +260,7 @@ const handleSubmit = async () => {
     archived: false,
     status: 'open',
     ...formData,
+    date: new Date(formData.date).getTime(),
   };
 
   try {
@@ -308,6 +341,38 @@ onMounted(() => {
   &:focus {
     outline: none;
     border-color: var(--color-blue);
+  }
+}
+
+.date-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  background-color: white;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-blue);
+  }
+
+  // Improve date picker appearance in different browsers
+  &::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 5px;
+    position: relative;
+    background-color: transparent;
+  }
+
+  &::-webkit-datetime-edit {
+    padding: 0;
+  }
+
+  &::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
   }
 }
 

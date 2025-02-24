@@ -6,11 +6,13 @@ import {
   child,
   push,
 } from 'firebase/database';
+import { useLocalNotifications } from './useLocalNotifications';
 
 export const useChats = () => {
   const { $realtimedb } = useNuxtApp();
   const { user } = useAuth();
   const selectedChatId = useState('selectedChatId', () => null);
+  const { showChatMessageNotification } = useLocalNotifications();
 
   const chats = ref({});
   const messages = ref({});
@@ -55,6 +57,22 @@ export const useChats = () => {
           lastMessage?.userId !== user.value?.uid &&
           lastMessage?.timestamp > (lastMessage?.readAt || 0) &&
           chatId !== selectedChatId.value;
+
+        if (isUnread && lastMessage) {
+          // Check if this is a new message (within the last 5 seconds)
+          const isNewMessage = Date.now() - lastMessage.timestamp < 5000;
+
+          if (isNewMessage && document.visibilityState !== 'visible') {
+            showChatMessageNotification(
+              recipientName || 'New message',
+              lastMessage.text,
+              chatId,
+              Object.keys(messages).find(
+                (key) => messages[key] === lastMessage
+              ) || ''
+            );
+          }
+        }
 
         updatedChats[chatId] = {
           lastMessage,

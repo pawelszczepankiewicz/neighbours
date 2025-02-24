@@ -192,7 +192,17 @@
 <script setup lang="ts">
 import { ref, computed, watchEffect } from 'vue';
 import { updateProfile, deleteUser, signOut } from 'firebase/auth';
-import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore';
+import {
+  doc,
+  setDoc,
+  getDoc,
+  deleteDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  writeBatch,
+} from 'firebase/firestore';
 import {
   getStorage,
   ref as storageRef,
@@ -223,6 +233,7 @@ const isDeleteModalOpen = ref(false);
 const newDisplayName = ref('');
 const deleteConfirmation = ref('');
 const isUploading = ref(false);
+const { t } = useI18n();
 
 // State
 const nameChanges = ref<NameChangeLimit>({
@@ -441,6 +452,7 @@ const handleDeleteAccount = async () => {
 
   try {
     const uid = user.value.uid;
+    const { $firestore } = useNuxtApp();
 
     // Delete user's profile picture from storage
     try {
@@ -452,8 +464,26 @@ const handleDeleteAccount = async () => {
       // Continue with account deletion even if image deletion fails
     }
 
-    // Delete user documents
+    // Get all user's offers
+    const offersRef = collection($firestore, 'offers');
+    const q = query(offersRef, where('userId', '==', uid));
+    const offersSnapshot = await getDocs(q);
+
+    // Create a batch operation
+    const batch = writeBatch($firestore);
+
+    // Add all offer updates to batch
+    offersSnapshot.forEach((doc) => {
+      batch.update(doc.ref, {
+        archived: true,
+        status: 'finished',
+        updatedAt: Date.now(),
+      });
+    });
+
+    // Delete user documents and commit offer updates in parallel
     await Promise.all([
+      batch.commit(),
       deleteDoc(doc($firestore, 'users', uid)),
       deleteDoc(doc($firestore, 'userProfiles', uid)),
     ]);
@@ -462,10 +492,10 @@ const handleDeleteAccount = async () => {
     await deleteUser($auth.currentUser);
 
     navigateTo('/');
-    showToast('Account deleted successfully', 'success');
+    showToast(t('settings.deleteAccount.success'), 'success');
   } catch (error) {
     console.error('Error deleting account:', error);
-    showToast('Failed to delete account', 'error');
+    showToast(t('settings.deleteAccount.error'), 'error');
   }
 };
 
@@ -656,7 +686,6 @@ watchEffect(async () => {
     h3 {
       font-size: 1rem;
       font-weight: 500;
-      margin-bottom: 0.2rem;
     }
 
     p {

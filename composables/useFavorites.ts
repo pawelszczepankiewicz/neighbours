@@ -3,7 +3,7 @@ import { collection, doc, query, where, onSnapshot } from 'firebase/firestore';
 
 export const useFavorites = () => {
   const myFavourites = useState('myFavourites', () => []);
-  const loading = ref(true);
+  const loading = ref(false);
   const { user } = useAuth();
   const { $firestore } = useNuxtApp();
 

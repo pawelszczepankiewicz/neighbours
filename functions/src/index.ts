@@ -23,7 +23,7 @@ export const checkExpiredOffers = onSchedule(
 
       snapshot.forEach((doc) => {
         const data = doc.data();
-        const expiryTime = data.createdAt + data.duration * 3600000; // hours to ms
+        const expiryTime = data.date;
 
         if (now > expiryTime) {
           batch.update(doc.ref, {

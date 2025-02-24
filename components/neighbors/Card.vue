@@ -11,6 +11,9 @@
   >
     <NeighborsCardSkeleton v-if="isLoading" />
     <template v-else>
+      <div v-if="card.archived" :class="{ archived: card.archived }">
+        Archived
+      </div>
       <div v-if="!$route.path.includes('/my-offers')" class="category-corner">
         <span :class="categoryDetails.icon"></span>
       </div>
@@ -71,6 +74,7 @@
       <div class="time-left">
         {{ getTimeLeft() }}
       </div>
+      <div class="time-left">{{ getDuration() }}</div>
 
       <NeighborsInteractions
         :user-id="card.userId"
@@ -192,24 +196,21 @@ const getAcceptedRequestsCount = () => {
 };
 
 const getTimeLeft = () => {
-  const totalHoursLeft =
-    Math.max(
-      0,
-      new Date(props.card.createdAt).getTime() +
-        props.card.duration * 60 * 60 * 1000 -
-        new Date().getTime()
-    ) /
-    (60 * 60 * 1000);
+  const timeLeft = Math.max(
+    0,
+    new Date(props.card.date).getTime() - new Date().getTime()
+  );
 
-  const days = Math.floor(totalHoursLeft / 24);
-  const hours = Math.floor(totalHoursLeft % 24);
+  // Convert milliseconds to days and hours
+  const totalHours = timeLeft / (60 * 60 * 1000);
+  const days = Math.floor(totalHours / 24);
+  const hours = Math.floor(totalHours % 24);
 
   if (isNaN(days) || isNaN(hours)) {
     return t('offers.card.timeNotSet');
   }
 
-  if (days == 0 && hours == 0) {
-    localCard.value.status = 'finished';
+  if (days === 0 && hours === 0) {
     return t('offers.card.expired');
   }
 
@@ -220,6 +221,26 @@ const getTimeLeft = () => {
   }
 };
 
+const getDuration = () => {
+  const hours = props.card.duration;
+
+  if (!hours || isNaN(hours)) {
+    return t('offers.card.durationNotSet');
+  }
+
+  if (hours < 24) {
+    return `${t('offers.card.duration')}: ${hours}h`;
+  } else {
+    const days = Math.floor(hours / 24);
+    const remainingHours = hours % 24;
+
+    if (remainingHours === 0) {
+      return `${t('offers.card.duration')}: ${days} day${days > 1 ? 's' : ''}`;
+    } else {
+      return `${t('offers.card.duration')}: ${days} day${days > 1 ? 's' : ''} ${remainingHours}h`;
+    }
+  }
+};
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
   const newLikes = neightbour.likes.includes(user.value?.uid)
@@ -366,5 +387,24 @@ watchEffect(() => {
   span {
     color: rgba(0, 0, 0, 0.5);
   }
+}
+
+.archived {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--color-gray-light);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 24px;
+  backdrop-filter: blur(3px);
 }
 </style>

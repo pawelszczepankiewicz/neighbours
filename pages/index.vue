@@ -1,6 +1,6 @@
 <template>
   <div class="offers-cards">
-    <NeighborsCards :cards-list="offers" />
+    <NeighborsCards :cards-list="offers" :loading="loading" />
 
     <div class="flex justify-center mt-4">
       <button
@@ -29,19 +29,9 @@ const radius = useState('radius');
 const userLat = computed(() => selectedLocation.value?.lat);
 const userLon = computed(() => selectedLocation.value?.lon);
 
-const { showAppLoader, hideAppLoader } = useUi();
-
 watch(radius, async (newRadius, oldRadius) => {
   if (newRadius !== oldRadius) {
     await handleRadiusChange();
-  }
-});
-
-watch(loading, (newVal) => {
-  if (newVal) {
-    showAppLoader();
-  } else {
-    hideAppLoader();
   }
 });
 

@@ -26,15 +26,15 @@
 
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
+
+  --font-primary: 'DM Sans', Lato, Arial, Helvetica, sans-serif;
+}
+
+html {
+  font-family: var(--font-primary);
 }
 
 body {
-  font-family:
-    DM Sans,
-    Lato,
-    Arial,
-    Helvetica,
-    sans-serif;
   box-sizing: border-box;
   padding: 0;
   margin: 0;
@@ -49,6 +49,7 @@ h4,
 h5,
 h6,
 p {
+  font-family: var(--font-primary);
   margin: 0;
   padding: 0;
 }
@@ -56,7 +57,7 @@ p {
 input,
 textarea,
 select {
-  font-family: inherit;
+  font-family: var(--font-primary);
   box-sizing: border-box;
   width: 100%;
   padding: var(--spacing-md);
@@ -90,6 +91,7 @@ select {
 }
 
 button {
+  font-family: var(--font-primary);
   cursor: pointer;
   border: none;
   padding: 10px 15px;
