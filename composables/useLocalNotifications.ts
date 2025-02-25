@@ -1,11 +1,39 @@
 import { ref, onMounted } from 'vue';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { useRouter } from 'vue-router';
+import { Capacitor } from '@capacitor/core';
 
 export function useLocalNotifications() {
   const router = useRouter();
   const notificationsReady = ref(false);
+  const { t } = useI18n();
+  const localePath = useLocalePath();
 
+  const setupChannels = async () => {
+    if (Capacitor.getPlatform() === 'android') {
+      // Optionally check if channels exist first
+      const channels = await LocalNotifications.listChannels();
+
+      // Only create if it doesn't exist
+      if (!channels.channels.find((c) => c.id === 'chat_messages')) {
+        await LocalNotifications.createChannel({
+          id: 'chat_messages',
+          name: 'Chat Messages',
+          importance: 4,
+          vibration: true,
+        });
+      }
+
+      if (!channels.channels.find((c) => c.id === 'join_requests')) {
+        await LocalNotifications.createChannel({
+          id: 'join_requests',
+          name: 'Join Requests',
+          importance: 4,
+          vibration: true,
+        });
+      }
+    }
+  };
   const initializeLocalNotifications = async () => {
     try {
       // Request permissions
@@ -14,6 +42,8 @@ export function useLocalNotifications() {
       if (permissionStatus.display === 'granted') {
         notificationsReady.value = true;
       }
+
+      await setupChannels();
 
       // Set up listener for notification clicks
       LocalNotifications.addListener(
@@ -27,9 +57,9 @@ export function useLocalNotifications() {
           // Navigate based on notification type
           if (extraData) {
             if (extraData.type === 'chat_message' && extraData.chatId) {
-              router.push(`/chat/${extraData.chatId}`);
+              router.push(localePath(`/chat`));
             } else if (extraData.type === 'join_request' && extraData.offerId) {
-              router.push(`/offers/${extraData.offerId}`);
+              router.push(localePath(`/offers`));
             }
           }
         }
@@ -73,8 +103,8 @@ export function useLocalNotifications() {
 
   // Specific function for join request notifications
   const showJoinRequestNotification = async (userName, offerId, offerTitle) => {
-    const title = 'New Join Request';
-    const body = `${userName} wants to join your offer: ${offerTitle}`;
+    const title = t('notifications.joinRequest.title');
+    const body = t('notifications.joinRequest.body', { userName, offerTitle });
 
     await showNotification(title, body, 'join_request', { offerId });
   };
@@ -91,6 +121,14 @@ export function useLocalNotifications() {
 
   onMounted(() => {
     initializeLocalNotifications();
+  });
+
+  const cleanup = () => {
+    LocalNotifications.removeAllListeners();
+  };
+
+  onUnmounted(() => {
+    cleanup();
   });
 
   return {

@@ -15,7 +15,9 @@ import { doc, getDoc } from 'firebase/firestore';
 
 const { $firestore } = useNuxtApp();
 const { user } = useAuth();
+const { showToast } = useToast();
 const selectedLocation = useState('selectedLocation');
+const radius = useState('radius', () => 200);
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { myFavourites } = useFavorites(); // Initialized favorites globally (should me moved to plugin)
@@ -36,6 +38,9 @@ watchEffect(async () => {
 
       if (userData.defaultLocation) {
         selectedLocation.value = userData.defaultLocation;
+      }
+      if (userData.defaultRadius) {
+        radius.value = userData.defaultRadius;
       }
     }
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

@@ -1,12 +1,12 @@
 <template>
   <section class="favs-section">
-    <h2>Favorites</h2>
+    <h2>{{ $t('favorites.title') }}</h2>
     <NeighborsCards
       v-if="myFavourites.length > 0"
       :cards-list="myFavourites"
       :loading="loading"
     />
-    <div v-else-if="loading" class="no-favs">Loading...</div>
+    <div v-else-if="loading" class="no-favs">{{ $t('common.loading') }}</div>
     <div v-else class="no-favs">{{ $t('offers.noFavsFound') }}</div>
   </section>
 </template>

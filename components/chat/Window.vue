@@ -25,6 +25,7 @@
       :disabled="isInputDisabled"
       :placeholder="$t('chat.input.placeholder')"
       @submit="handleSendMessage"
+      @input-focus="handleInputFocus"
     />
   </div>
 </template>
@@ -50,6 +51,13 @@ const scrollToBottom = () => {
       messageList.value.scrollTop = messageList.value.scrollHeight;
     }
   });
+};
+
+const handleInputFocus = () => {
+  // Set a timeout to scroll down after 300ms
+  setTimeout(() => {
+    scrollToBottom();
+  }, 300);
 };
 
 const handleSendMessage = async (text) => {

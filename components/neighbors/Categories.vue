@@ -5,7 +5,7 @@
       :class="{ active: !modelValue }"
       @click="$emit('update:modelValue', null)"
     >
-      All
+      {{ $t('categories.all') }}
     </button>
     <button
       v-for="category in categories"

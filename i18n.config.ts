@@ -6,10 +6,16 @@ export default defineI18nConfig(() => ({
       common: {
         anonymous: 'Anonymous',
         cancel: 'Cancel',
+        loading: 'Loading...',
+        loadMore: 'Load More',
+        searching: 'Searching',
+        forActivitiesAround: 'for activities around',
+        noResults: 'No results',
+        noRequests: 'No requests',
       },
       myRequests: {
         title: 'My Requests',
-        requestStatus: 'Status prośby',
+        requestStatus: 'Request status',
         noRequests: "You haven't sent any requests yet",
         fetchError: 'Failed to fetch requests',
         status: {
@@ -116,6 +122,7 @@ export default defineI18nConfig(() => ({
           logout: 'Logout',
           deleteAccount: 'Delete Account',
           language: 'Language',
+          defaultRadius: 'Domyślny promień',
         },
         modals: {
           changeName: {
@@ -130,6 +137,10 @@ export default defineI18nConfig(() => ({
             confirmText: 'Type your email to confirm account deletion:',
             emailPlaceholder: 'Your email',
             deleteButton: 'Delete Account',
+          },
+          radius: {
+            title: 'Set default radius',
+            save: 'Save',
           },
         },
         notifications: {
@@ -153,9 +164,14 @@ export default defineI18nConfig(() => ({
             success: 'Account deleted successfully',
             error: 'Failed to delete account',
           },
+          radius: {
+            success: 'Default radius updated',
+            error: 'Failed to update default radius',
+          },
         },
       },
       categories: {
+        all: 'All',
         skillExchange: 'Skill Exchange',
         communitySupport: 'Community Support',
         socialActivities: 'Social Activities',
@@ -195,6 +211,7 @@ export default defineI18nConfig(() => ({
         count: '0 people | 1 person | {n} people',
       },
       chat: {
+        title: 'Chats',
         waitingForResponse: 'Waiting for response...',
         loading: {
           chats: 'Loading chats...',
@@ -208,6 +225,7 @@ export default defineI18nConfig(() => ({
           placeholder: 'Type message...',
         },
         noMessages: 'No messages yet',
+        noComments: 'No comments',
       },
       radius: {
         display: {
@@ -254,9 +272,17 @@ export default defineI18nConfig(() => ({
         notifications: {
           requestSent: 'Request sent successfully',
           requestError: 'Failed to send request',
+          alreadyRequested: 'You have already requested to join this offer',
         },
       },
       offers: {
+        addActivity: 'Add activity',
+        noActivitiesFound: 'No activities found',
+        changeRadiusOrLocation: 'change radius or location',
+        whereToLook: 'Where to look?',
+        selectLocationInTopMenu: 'Select location in top menu',
+        searching: 'Searching',
+        forActivitiesAround: 'for activities around',
         noFavsFound: 'No favorite found',
         joinRequests: {
           title: 'Join Requests',
@@ -343,12 +369,13 @@ export default defineI18nConfig(() => ({
             location: {
               required: 'Please select a location',
             },
+            date: {
+              past: 'Date cannot be in the past',
+            },
             limit: 'You can only have up to 3 active offers at a time',
             submission: 'Failed to add offer',
           },
-          success: {
-            created: 'Operation successful!',
-          },
+          success: 'Offer added successfully!',
         },
         card: {
           seeMore: 'See more',
@@ -365,6 +392,7 @@ export default defineI18nConfig(() => ({
           timeLeft: 'Time left',
           timeNotSet: 'Time not set',
           duration: 'Duration',
+          durationNotSet: 'Duration not set',
         },
         edit: {
           title: 'Edit Offer',
@@ -413,8 +441,14 @@ export default defineI18nConfig(() => ({
           submittingRating: 'Submitting Rating...',
           ratingSubmitedSucces: 'Rating submitted successfully',
           ratingSubmitedError: 'Failed to submit rating',
+          addUserOpinion: 'Add user opinion',
+          userDidNotRespond: 'User did not respond',
+          comment: 'Comment (optional)',
         },
         search: 'Search...',
+      },
+      favorites: {
+        title: 'Favorites',
       },
       friends: {
         title: 'My Friends',
@@ -479,12 +513,35 @@ export default defineI18nConfig(() => ({
           },
         },
       },
+      user: {
+        profile: {
+          title: 'User Profile',
+          notFound: 'User not found',
+          error: 'Error loading user profile',
+        },
+        offers: {
+          title: 'User Activities',
+          noOffers: 'This user has not created any activities yet',
+          error: 'Error loading user offers',
+        },
+        actions: {
+          friendAdded: 'User added to friends',
+          friendRemoved: 'User removed from friends',
+          friendError: 'Error updating friend status',
+        },
+      },
     },
 
     pl: {
       common: {
         anonymous: 'Anonim',
-        cancel: 'Cancel',
+        cancel: 'Anuluj',
+        loading: 'Ładowanie...',
+        loadMore: 'Załaduj więcej',
+        searching: 'Wyszukiwanie',
+        forActivitiesAround: 'aktywności w okolicy',
+        noResults: 'Brak wyników',
+        noRequests: 'Brak próśb',
       },
       myRequests: {
         title: 'Moje prośby',
@@ -575,7 +632,8 @@ export default defineI18nConfig(() => ({
               link: 'Politykę Cookies',
             },
             errors: {
-              required: 'You must accept all policies to continue',
+              required:
+                'Musisz zaakceptować wszystkie regulaminy, aby kontynuować',
             },
           },
         },
@@ -595,6 +653,7 @@ export default defineI18nConfig(() => ({
           logout: 'Wyloguj',
           deleteAccount: 'Usuń konto',
           language: 'Język',
+          defaultRadius: 'Default Radius',
         },
         modals: {
           changeName: {
@@ -609,6 +668,10 @@ export default defineI18nConfig(() => ({
             confirmText: 'Wpisz swój email, aby potwierdzić usunięcie konta:',
             emailPlaceholder: 'Twój email',
             deleteButton: 'Usuń konto',
+          },
+          radius: {
+            title: 'Ustaw domyślny promień',
+            save: 'Zapisz',
           },
         },
         notifications: {
@@ -632,9 +695,14 @@ export default defineI18nConfig(() => ({
             success: 'Konto zostało usunięte',
             error: 'Nie udało się usunąć konta',
           },
+          radius: {
+            success: 'Domyślny promień zaktualizowany',
+            error: 'Nie udało się zaktualizować domyślnego promienia',
+          },
         },
       },
       categories: {
+        all: 'Wszystkie',
         skillExchange: 'Wymiana Umiejętności',
         communitySupport: 'Wsparcie Społeczności',
         socialActivities: 'Aktywności Społeczne',
@@ -674,7 +742,8 @@ export default defineI18nConfig(() => ({
         count: '0 osób | 1 osoba | {n} osoby | {n} osób',
       },
       chat: {
-        waitingForResponse: 'Oczekiwanie na odpowiedz...',
+        title: 'Czaty',
+        waitingForResponse: 'Oczekiwanie na odpowiedź...',
         loading: {
           chats: 'Ładowanie czatów...',
           messages: 'Ładowanie...',
@@ -687,6 +756,7 @@ export default defineI18nConfig(() => ({
           placeholder: 'Wpisz wiadomość...',
         },
         noMessages: 'Brak wiadomości',
+        noComments: 'Brak komentarzy',
       },
       radius: {
         display: {
@@ -731,9 +801,17 @@ export default defineI18nConfig(() => ({
           requestError: 'Nie udało się wysłać prośby',
           requestCanceled: 'Prośba została anulowana',
           cancelError: 'Nie udało się anulować prośby',
+          alreadyRequested: 'Już wysłałeś prośbę o dołączenie do tej oferty',
         },
       },
       offers: {
+        addActivity: 'Dodaj aktywność',
+        noActivitiesFound: 'Nie znaleziono aktywności',
+        changeRadiusOrLocation: 'zmień promień lub lokalizację',
+        whereToLook: 'Gdzie szukać?',
+        selectLocationInTopMenu: 'Wybierz lokalizację w górnym menu',
+        searching: 'Wyszukiwanie',
+        forActivitiesAround: 'aktywności w okolicy',
         noFavsFound: 'Brak ulubionych ofert',
         joinRequests: {
           title: 'Prośby o dołączenie',
@@ -793,10 +871,9 @@ export default defineI18nConfig(() => ({
               label: 'Lokalizacja',
               error: 'Proszę wybrać lokalizację',
             },
-
             date: {
               label: 'Data',
-              error: 'Wybierz date',
+              error: 'Wybierz datę',
             },
             category: {
               label: 'Kategoria',
@@ -822,12 +899,13 @@ export default defineI18nConfig(() => ({
             location: {
               required: 'Proszę wybrać lokalizację',
             },
+            date: {
+              past: 'Data nie może być w przeszłości',
+            },
             limit: 'Możesz mieć maksymalnie 3 aktywne oferty',
             submission: 'Nie udało się dodać oferty',
           },
-          success: {
-            created: 'Operacja zakończona sukcesem!',
-          },
+          success: 'Oferta została dodana pomyślnie!',
         },
         card: {
           seeMore: 'Zobacz więcej',
@@ -844,6 +922,7 @@ export default defineI18nConfig(() => ({
           timeLeft: 'Pozostało',
           timeNotSet: 'Nie ustawiono czasu',
           duration: 'Czas trwania',
+          durationNotSet: 'Nie ustawiono czasu trwania',
         },
         edit: {
           title: 'Edytuj ofertę',
@@ -889,11 +968,17 @@ export default defineI18nConfig(() => ({
         rating: {
           previousRatings: 'Poprzednie oceny',
           submitRating: 'Dodaj ocenę',
-          submittingRating: 'Dodwanie oceny...',
-          ratingSubmitedSucces: 'Pomyślnie dodano ocenę',
-          ratingSubmitedError: 'Błąd przy dodawaniu oferty',
+          submittingRating: 'Dodawanie oceny...',
+          ratingSubmitedSucces: 'Ocena została dodana pomyślnie',
+          ratingSubmitedError: 'Nie udało się dodać oceny',
+          addUserOpinion: 'Dodaj opinię o użytkowniku',
+          userDidNotRespond: 'Użytkownik nie odpowiedział',
+          comment: 'Komentarz (opcjonalnie)',
         },
         search: 'Szukaj...',
+      },
+      favorites: {
+        title: 'Ulubione',
       },
       friends: {
         title: 'Moi znajomi',
@@ -908,6 +993,7 @@ export default defineI18nConfig(() => ({
         actions: {
           message: 'Wiadomość',
           remove: 'Usuń',
+          add: 'Dodaj do znajomych',
         },
         modal: {
           remove: {
@@ -956,6 +1042,23 @@ export default defineI18nConfig(() => ({
             error: 'Błąd logowania przez Google',
             loading: 'Logowanie...',
           },
+        },
+      },
+      user: {
+        profile: {
+          title: 'Profil użytkownika',
+          notFound: 'Nie znaleziono użytkownika',
+          error: 'Błąd podczas ładowania profilu użytkownika',
+        },
+        offers: {
+          title: 'Aktywności użytkownika',
+          noOffers: 'Ten użytkownik nie utworzył jeszcze żadnych aktywności',
+          error: 'Błąd podczas ładowania ofert użytkownika',
+        },
+        actions: {
+          friendAdded: 'Użytkownik dodany do znajomych',
+          friendRemoved: 'Użytkownik usunięty ze znajomych',
+          friendError: 'Błąd podczas aktualizacji statusu znajomego',
         },
       },
     },

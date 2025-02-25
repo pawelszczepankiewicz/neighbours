@@ -1,6 +1,10 @@
 <template>
   <p class="username-container">
-    <span class="username">{{ userName || $t('friends.defaultName') }}</span>
+    <span
+      class="username"
+      @click="$router.push(localePath(`/user/${card.userId}`))"
+      >{{ userName || $t('friends.defaultName') }}</span
+    >
     <span
       v-if="card.userId !== user?.uid"
       :class="[
@@ -77,6 +81,7 @@ const { user } = useAuth();
 const { $firestore } = useNuxtApp();
 const { t } = useI18n();
 const { showToast } = useToast();
+const localePath = useLocalePath();
 
 const friendToToggle = ref(null);
 const isFriendModalOpen = ref(false);

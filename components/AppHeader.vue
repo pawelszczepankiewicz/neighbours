@@ -44,6 +44,6 @@ header {
 .mobile-safe-area {
   height: env(safe-area-inset-top);
   min-height: env(safe-area-inset-top);
-  background-color: #767676;
+  background-color: white;
 }
 </style>

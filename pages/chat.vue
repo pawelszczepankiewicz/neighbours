@@ -1,6 +1,6 @@
 <template>
   <section>
-    <h2>Chats</h2>
+    <h2>{{ $t('chat.title') }}</h2>
     <ChatList @select-chat="handleChatSelect" />
   </section>
 </template>

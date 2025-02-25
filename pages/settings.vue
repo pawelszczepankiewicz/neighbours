@@ -58,6 +58,7 @@
           </div>
           <i class="fas fa-chevron-right" />
         </button>
+
         <button
           class="settings-item"
           @click="$router.push(localePath('/my-requests'))"
@@ -70,6 +71,7 @@
           </div>
           <i class="fas fa-chevron-right" />
         </button>
+
         <button
           class="settings-item"
           @click="$router.push(localePath('/friends'))"
@@ -82,6 +84,7 @@
           </div>
           <i class="fas fa-chevron-right" />
         </button>
+
         <button class="settings-item" @click="isLocationModalOpen = true">
           <div class="item-content">
             <i class="fas fa-map-marker-alt" />
@@ -91,6 +94,23 @@
                 {{
                   defaultLocation?.address?.name ||
                   $t('settings.menu.locationNotSet')
+                }}
+              </p>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
+
+        <button class="settings-item" @click="isRadiusModalOpen = true">
+          <div class="item-content">
+            <i class="fas fa-circle-notch" />
+            <div class="item-text">
+              <h3>{{ $t('settings.menu.defaultRadius') }}</h3>
+              <p>
+                {{
+                  defaultRadius === Infinity
+                    ? $t('radius.display.infinity')
+                    : $t('radius.display.km', { value: defaultRadius })
                 }}
               </p>
             </div>
@@ -186,6 +206,33 @@
     >
       <LocaleSwitcher />
     </BaseModal>
+
+    <BaseModal
+      v-model="isRadiusModalOpen"
+      :title="$t('settings.modals.radius.title')"
+      set-yinset-auto
+    >
+      <div class="radius-container">
+        <div class="radius-options">
+          <button
+            v-for="option in radiusOptions"
+            :key="option.value"
+            :class="{ active: tempRadius === option.value }"
+            @click="selectRadius(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button class="cancel-btn" @click="isRadiusModalOpen = false">
+            {{ $t('common.cancel') }}
+          </button>
+          <button class="confirm-btn" @click="saveDefaultRadius">
+            {{ $t('settings.modals.radius.save') }}
+          </button>
+        </div>
+      </div>
+    </BaseModal>
   </div>
 </template>
 
@@ -233,7 +280,35 @@ const isDeleteModalOpen = ref(false);
 const newDisplayName = ref('');
 const deleteConfirmation = ref('');
 const isUploading = ref(false);
+const { radiusOptions } = useOfferConstants();
+const defaultRadius = useState('radius');
 const { t } = useI18n();
+
+const tempRadius = ref(defaultRadius.value || 200);
+const isRadiusModalOpen = ref(false);
+
+const selectRadius = (value) => {
+  tempRadius.value = value;
+};
+
+const saveDefaultRadius = async () => {
+  if (!user.value?.uid) return;
+
+  try {
+    const userDocRef = doc($firestore, 'users', user.value.uid);
+    await setDoc(
+      userDocRef,
+      { defaultRadius: tempRadius.value },
+      { merge: true }
+    );
+    defaultRadius.value = tempRadius.value;
+    isRadiusModalOpen.value = false;
+    showToast(t('settings.notifications.radius.success'), 'success');
+  } catch (error) {
+    console.error('Error updating default radius:', error);
+    showToast(t('settings.notifications.radius.error'), 'error');
+  }
+};
 
 // State
 const nameChanges = ref<NameChangeLimit>({
@@ -510,6 +585,7 @@ watchEffect(async () => {
     if (userDoc.exists()) {
       const userData = userDoc.data();
       defaultLocation.value = userData.defaultLocation ?? null;
+      defaultRadius.value = userData.defaultRadius ?? 200;
 
       if (userData.nameChangeLimits) {
         if (!userData.nameChangeLimits.nextReset) {
@@ -743,6 +819,94 @@ watchEffect(async () => {
 
     &:not(:disabled):hover {
       opacity: 0.9;
+    }
+  }
+}
+
+.radius-container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.radius-options {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+
+  /* Customize scrollbar */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--color-gray) transparent; /* Firefox */
+
+  /* Webkit scrollbar styling */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray);
+    border-radius: 3px;
+  }
+
+  button {
+    color: var(--color-black);
+    cursor: pointer;
+    background-color: transparent;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+
+    &:hover {
+      background-color: var(--color-gray-light);
+    }
+
+    &.active {
+      background-color: var(--color-blue);
+      color: var(--color-white);
+      border-color: var(--color-blue);
+    }
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+
+  button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .cancel-btn {
+    background-color: var(--color-gray-light);
+    color: var(--color-black);
+
+    &:hover {
+      background-color: var(--color-gray);
+    }
+  }
+
+  .confirm-btn {
+    background-color: var(--color-green);
+    color: var(--color-white);
+
+    &:hover {
+      background-color: var(--color-green-light);
     }
   }
 }

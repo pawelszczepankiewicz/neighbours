@@ -40,7 +40,10 @@
             />
             <span v-else class="fa-regular fa-user"></span>
           </div>
-          <div class="friend-details">
+          <div
+            class="friend-details"
+            @click="$router.push(localePath(`/user/${friend.uid}`))"
+          >
             <h4 class="friend-name">
               {{ friend.userName || $t('friends.notifications.defaultName') }}
             </h4>

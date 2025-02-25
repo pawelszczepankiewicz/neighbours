@@ -12,6 +12,7 @@
           @input="autoGrow"
           @keydown.enter.exact.prevent="handleKeyDownEnter"
           @keydown.enter.shift.exact="handleNewLine"
+          @focus="handleFocus"
         ></textarea>
         <button
           type="button"
@@ -54,6 +55,7 @@ const props = defineProps({
 
 const emit = defineEmits<{
   (e: 'submit', text: string): void;
+  (e: 'input-focus'): void; // Add this to emit types
 }>();
 
 const isKeyboardVisible = ref(false);
@@ -63,6 +65,10 @@ const textareaRef = ref<HTMLTextAreaElement | null>(null);
 
 // Check if running on native platform
 const isNativePlatform = Capacitor.isNativePlatform();
+
+const handleFocus = () => {
+  emit('input-focus');
+};
 
 onMounted(async () => {
   if (isNativePlatform) {

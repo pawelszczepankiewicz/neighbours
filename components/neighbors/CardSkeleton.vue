@@ -1,5 +1,5 @@
 <template>
-  <div class="skeleton-loader">
+  <div class="skeleton-loader" aria-label="$t('common.loading')">
     <div class="skeleton user pulse">
       <div class="skeleton-circle"></div>
       <div class="skeleton-text"></div>

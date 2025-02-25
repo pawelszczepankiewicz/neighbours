@@ -21,22 +21,12 @@
 </template>
 
 <script setup lang="ts">
-const radius = useState('radius', () => 200);
+const radius = useState('radius');
 const isModalOpen = ref(false);
 
 const { t } = useI18n();
 
-const radiusOptions = [
-  { value: 1, label: t('radius.options.1') },
-  { value: 5, label: t('radius.options.5') },
-  { value: 10, label: t('radius.options.10') },
-  { value: 20, label: t('radius.options.20') },
-  { value: 50, label: t('radius.options.50') },
-  { value: 100, label: t('radius.options.100') },
-  { value: 200, label: t('radius.options.200') },
-  { value: 400, label: t('radius.options.400') },
-  { value: Infinity, label: t('radius.options.infinity') },
-];
+const { radiusOptions } = useOfferConstants();
 
 const displayRadius = computed(() =>
   radius.value === Infinity

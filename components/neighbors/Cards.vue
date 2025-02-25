@@ -16,8 +16,8 @@
 
   <div v-else-if="cardsList.length == 0 && !loading" class="no-results">
     <div v-if="!$route.path.includes('/my-offers')" class="start-search">
-      <h2 class="start-search-title">No activities found</h2>
-      <h3>change radius or location</h3>
+      <h2 class="start-search-title">{{ $t('offers.noActivitiesFound') }}</h2>
+      <h3>{{ $t('offers.changeRadiusOrLocation') }}</h3>
       <RadarIcon />
     </div>
     <div v-else class="no-activities-added">

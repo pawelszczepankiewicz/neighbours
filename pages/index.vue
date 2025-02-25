@@ -9,7 +9,7 @@
         :disabled="loading"
         @click="handleLoadMore"
       >
-        {{ loading ? 'Loading...' : 'Load More' }}
+        {{ loading ? $t('common.loading') : $t('common.loadMore') }}
       </button>
     </div>
   </div>

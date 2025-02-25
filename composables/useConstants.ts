@@ -267,6 +267,18 @@ export const useOfferConstants = () => {
     { label: formatParticipants(100), value: 100 },
   ];
 
+  const radiusOptions = [
+    { value: 1, label: t('radius.options.1') },
+    { value: 5, label: t('radius.options.5') },
+    { value: 10, label: t('radius.options.10') },
+    { value: 20, label: t('radius.options.20') },
+    { value: 50, label: t('radius.options.50') },
+    { value: 100, label: t('radius.options.100') },
+    { value: 200, label: t('radius.options.200') },
+    { value: 400, label: t('radius.options.400') },
+    { value: Infinity, label: t('radius.options.infinity') },
+  ];
+
   // Helper function to get duration label from value
   const getDurationLabel = (value: number) => {
     return formatDuration(value);
@@ -289,5 +301,6 @@ export const useOfferConstants = () => {
     getDurationLabel,
     getParticipantsLabel,
     getCategoryLabel,
+    radiusOptions,
   };
 };

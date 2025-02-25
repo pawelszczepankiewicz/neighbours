@@ -201,23 +201,26 @@ const getTimeLeft = () => {
     new Date(props.card.date).getTime() - new Date().getTime()
   );
 
-  // Convert milliseconds to days and hours
-  const totalHours = timeLeft / (60 * 60 * 1000);
-  const days = Math.floor(totalHours / 24);
-  const hours = Math.floor(totalHours % 24);
+  // Convert milliseconds to days, hours, and minutes
+  const totalMinutes = timeLeft / (60 * 1000);
+  const days = Math.floor(totalMinutes / (24 * 60));
+  const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+  const minutes = Math.floor(totalMinutes % 60);
 
-  if (isNaN(days) || isNaN(hours)) {
+  if (isNaN(days) || isNaN(hours) || isNaN(minutes)) {
     return t('offers.card.timeNotSet');
   }
 
-  if (days === 0 && hours === 0) {
+  if (days === 0 && hours === 0 && minutes === 0) {
     return t('offers.card.expired');
   }
 
   if (days > 0) {
-    return `${t('offers.card.timeLeft')}: ${days} day${days > 1 ? 's' : ''} ${hours} h`;
+    return `${t('offers.card.timeLeft')}: ${t('time.days', days)} ${hours} h`;
+  } else if (hours > 0) {
+    return `${t('offers.card.timeLeft')}: ${t('time.hours', hours)} ${minutes} min`;
   } else {
-    return `${t('offers.card.timeLeft')}: ${hours} h`;
+    return `${t('offers.card.timeLeft')}: ${minutes} min`;
   }
 };
 
@@ -229,18 +232,19 @@ const getDuration = () => {
   }
 
   if (hours < 24) {
-    return `${t('offers.card.duration')}: ${hours}h`;
+    return `${t('offers.card.duration')}: ${t('time.hours', hours)}`;
   } else {
     const days = Math.floor(hours / 24);
     const remainingHours = hours % 24;
 
     if (remainingHours === 0) {
-      return `${t('offers.card.duration')}: ${days} day${days > 1 ? 's' : ''}`;
+      return `${t('offers.card.duration')}: ${t('time.days', days)}`;
     } else {
-      return `${t('offers.card.duration')}: ${days} day${days > 1 ? 's' : ''} ${remainingHours}h`;
+      return `${t('offers.card.duration')}: ${t('time.days', days)} ${t('time.hours', remainingHours)}`;
     }
   }
 };
+
 const handleLikeClick = async (neightbour) => {
   const offerRef = doc($firestore, 'offers', neightbour.id);
   const newLikes = neightbour.likes.includes(user.value?.uid)

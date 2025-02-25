@@ -9,7 +9,7 @@
       ]"
     ></span>
     <span class="user-rating-value">
-      {{ getCardRatingCount() }}
+      {{ getCardRating() }}
       <span class="rating-count">({{ getCardRatingCount() }})</span>
     </span>
 
