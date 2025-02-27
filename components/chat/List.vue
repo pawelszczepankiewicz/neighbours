@@ -59,7 +59,7 @@ async function fetchFriendsList() {
       friendsList.value = userDoc.data().friends || [];
     }
   } catch (error) {
-    console.error('Error fetching friends list:', error);
+    messageLogger('Error fetching friends list:', error);
   }
 }
 

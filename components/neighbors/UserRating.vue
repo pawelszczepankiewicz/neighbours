@@ -73,7 +73,7 @@ const fetchUserRatings = async () => {
       userRatings.value = calculateRatingStats(ratings);
     }
   } catch (error) {
-    console.error('Error fetching user ratings:', error);
+    messageLogger('Error fetching user ratings:', error);
   }
 };
 

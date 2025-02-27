@@ -44,6 +44,6 @@ header {
 .mobile-safe-area {
   height: env(safe-area-inset-top);
   min-height: env(safe-area-inset-top);
-  background-color: white;
+  background-color: var(--color-black); /* Match status bar background color */
 }
 </style>

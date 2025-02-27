@@ -63,13 +63,13 @@ const handleShare = async () => {
     }
   } catch (error) {
     if (error.name !== 'AbortError') {
-      console.error('Error sharing:', error);
+      messageLogger('Error sharing:', error);
       // Fallback to clipboard copy if sharing fails
       try {
         await navigator.clipboard.writeText(props.url);
         alert('Link copied to clipboard!');
       } catch (clipboardError) {
-        console.error('Error copying to clipboard:', clipboardError);
+        messageLogger('Error copying to clipboard:', clipboardError);
         alert(t('share.linkCopied'));
       }
     }

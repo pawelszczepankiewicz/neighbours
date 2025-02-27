@@ -5,12 +5,20 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 export default defineNuxtPlugin(() => {
   // Only run this code on native platforms (Android/iOS)
   if (Capacitor.isNativePlatform()) {
-    // Set status bar to dark (black text) for light backgrounds
-    StatusBar.setStyle({ style: Style.Dark });
+    try {
+      // Set status bar text to black (dark mode) for light backgrounds
+      StatusBar.setStyle({ style: Style.Dark });
 
-    // For Android, you can also set the background color
-    if (Capacitor.getPlatform() === 'android') {
-      StatusBar.setBackgroundColor({ color: '#ffffff' });
+      // For Android, ensure status bar is visible and has a contrasting background
+      if (Capacitor.getPlatform() === 'android') {
+        // Set a background color for the status bar (slightly different from white)
+        StatusBar.setBackgroundColor({ color: '#f8f8f8' });
+
+        // Make sure it's visible (not translucent)
+        StatusBar.setOverlaysWebView({ overlay: false });
+      }
+    } catch (error) {
+      messageLogger('Error configuring status bar:', error);
     }
   }
 });

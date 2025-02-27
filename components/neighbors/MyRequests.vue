@@ -141,7 +141,7 @@ const confirmCancelRequest = async () => {
       isCancelModalOpen.value = false;
     }
   } catch (error) {
-    console.error('Error canceling request:', error);
+    messageLogger('Error canceling request:', error);
     showToast(t('myRequests.cancel.error'), 'error');
   } finally {
     isCancelling.value = null;

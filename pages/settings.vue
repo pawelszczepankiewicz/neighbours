@@ -309,7 +309,7 @@ const saveDefaultRadius = async () => {
     isRadiusModalOpen.value = false;
     showToast(t('settings.notifications.radius.success'), 'success');
   } catch (error) {
-    console.error('Error updating default radius:', error);
+    messageLogger('Error updating default radius:', error);
     showToast(t('settings.notifications.radius.error'), 'error');
   }
 };
@@ -369,7 +369,7 @@ const updateUserProfiles = async (updates: {
     const publicProfileRef = doc($firestore, 'userProfiles', user.value.uid);
     await setDoc(publicProfileRef, publicProfileUpdates, { merge: true });
   } catch (error) {
-    console.error('Error updating user profiles:', error);
+    messageLogger('Error updating user profiles:', error);
     throw error;
   }
 };
@@ -404,7 +404,7 @@ const updateNameChangeLimits = async (
     // Update local state
     nameChanges.value = updatedLimits;
   } catch (error) {
-    console.error('Error updating name change limits:', error);
+    messageLogger('Error updating name change limits:', error);
     showToast('Failed to update name change limits', 'error');
   }
 };
@@ -455,7 +455,7 @@ const handleImageChange = async (event: Event) => {
     user.value = { ...user.value, photoURL: downloadURL };
     showToast('Profile picture updated successfully', 'success');
   } catch (error) {
-    console.error('Error updating profile image:', error);
+    messageLogger('Error updating profile image:', error);
     showToast('Failed to update profile picture', 'error');
   } finally {
     isUploading.value = false;
@@ -495,7 +495,7 @@ const handleNameChange = async () => {
 
     showToast('Display name updated successfully', 'success');
   } catch (error) {
-    console.error('Error updating display name:', error);
+    messageLogger('Error updating display name:', error);
     showToast('Failed to update display name', 'error');
   }
 };
@@ -511,7 +511,7 @@ const handleLocationChange = async (location: { lat: number; lon: number }) => {
     selectedLocation.value = location;
     showToast('Default location updated', 'success');
   } catch (error) {
-    console.error('Error updating default location:', error);
+    messageLogger('Error updating default location:', error);
     showToast('Failed to update default location', 'error');
   }
 };
@@ -521,7 +521,7 @@ const handleLogout = async () => {
     await signOut($auth);
     navigateTo('/login');
   } catch (error) {
-    console.error('Error signing out:', error);
+    messageLogger('Error signing out:', error);
     showToast('Failed to sign out', 'error');
   }
 };
@@ -539,7 +539,7 @@ const handleDeleteAccount = async () => {
       const imageRef = storageRef(storage, `users/${uid}/profile`);
       await deleteObject(imageRef);
     } catch (error) {
-      console.error('Error deleting profile picture:', error);
+      messageLogger('Error deleting profile picture:', error);
       // Continue with account deletion even if image deletion fails
     }
 
@@ -573,7 +573,7 @@ const handleDeleteAccount = async () => {
     navigateTo('/');
     showToast(t('settings.deleteAccount.success'), 'success');
   } catch (error) {
-    console.error('Error deleting account:', error);
+    messageLogger('Error deleting account:', error);
     showToast(t('settings.deleteAccount.error'), 'error');
   }
 };
@@ -615,7 +615,7 @@ watchEffect(async () => {
       }
     }
   } catch (error) {
-    console.error('Error fetching user data:', error);
+    messageLogger('Error fetching user data:', error);
   }
 });
 </script>

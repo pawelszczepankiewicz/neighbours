@@ -359,7 +359,7 @@ const createUserProfiles = async (user) => {
       createdAt: Date.now(),
     });
   } catch (err) {
-    console.error('Error creating user profiles:', err);
+    messageLogger('Error creating user profiles:', err);
     throw new Error('Failed to create user profiles');
   }
 };
@@ -384,7 +384,7 @@ const handleSubmit = async () => {
     }
     navigateTo('/');
   } catch (err) {
-    console.log(err);
+    messageLogger(err);
 
     error.value = err.message;
   } finally {

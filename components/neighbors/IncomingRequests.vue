@@ -251,7 +251,7 @@ const fetchUserProfile = async (userId: string) => {
       };
     }
   } catch (error) {
-    console.error('Error fetching user profile:', error);
+    messageLogger('Error fetching user profile:', error);
   }
 };
 
@@ -288,7 +288,7 @@ const acceptRequest = async (offerId: string, request: Request) => {
       showToast(t('offers.joinRequests.acceptSuccess'), 'success');
     }
   } catch (error) {
-    console.error('Error accepting request:', error);
+    messageLogger('Error accepting request:', error);
     showToast(t('offers.joinRequests.acceptError'), 'error');
   } finally {
     isAccepting.value = null;
@@ -317,7 +317,7 @@ const unacceptRequest = async (offerId: string, request: Request) => {
       isUnacceptModalOpen.value = false;
     }
   } catch (error) {
-    console.error('Error unaccepting request:', error);
+    messageLogger('Error unaccepting request:', error);
     showToast(t('offers.joinRequests.unacceptError'), 'error');
   } finally {
     isUnaccepting.value = null;
@@ -360,7 +360,7 @@ const confirmRemoveRequest = async () => {
       isRemoveModalOpen.value = false;
     }
   } catch (error) {
-    console.error('Error removing request:', error);
+    messageLogger('Error removing request:', error);
     showToast(t('offers.joinRequests.remove.error'), 'error');
   } finally {
     isRemoving.value = null;

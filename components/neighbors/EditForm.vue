@@ -219,7 +219,7 @@ const fetchOfferData = async () => {
       router.push(localePath('/my-offers'));
     }
   } catch (error) {
-    console.error('Error fetching offer:', error);
+    messageLogger('Error fetching offer:', error);
     showToast(t('offers.edit.notifications.loadError'), 'error');
   }
 };
@@ -281,7 +281,7 @@ const handleSubmit = async () => {
     router.push(localePath(`/offer/${props.offerId}`));
     showToast(t('offers.edit.notifications.updateSuccess'), 'success');
   } catch (error) {
-    console.error('Error updating offer:', error);
+    messageLogger('Error updating offer:', error);
     showToast(t('offers.edit.notifications.updateError'), 'error');
   }
 };

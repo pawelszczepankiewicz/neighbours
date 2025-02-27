@@ -51,7 +51,7 @@ export const usePendingRequests = () => {
         isLoading.value = false;
       },
       (error) => {
-        console.error('Error fetching pending requests:', error);
+        messageLogger('Error fetching pending requests:', error);
         isLoading.value = false;
       }
     );

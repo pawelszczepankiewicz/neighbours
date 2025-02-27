@@ -84,7 +84,7 @@ const fetchUserProfile = async (userId: string) => {
       return profileData;
     }
   } catch (error) {
-    console.error('Error fetching user profile:', error);
+    messageLogger('Error fetching user profile:', error);
   }
   return null;
 };

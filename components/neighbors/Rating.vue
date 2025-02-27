@@ -74,7 +74,7 @@ const fetchUserProfile = async (userId: string) => {
       userProfiles.value[userId] = profileDoc.data();
     }
   } catch (error) {
-    console.error('Error fetching user profile:', error);
+    messageLogger('Error fetching user profile:', error);
   }
 };
 

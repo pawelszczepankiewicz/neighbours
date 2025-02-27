@@ -8,6 +8,9 @@
         class="location-input"
         @input="fetchLocations"
       />
+      <span v-if="query" class="clear-input-icon" @click="clearInput">
+        <i class="fa-solid fa-times"></i>
+      </span>
       <span
         class="location-input-icon"
         :class="[
@@ -67,6 +70,10 @@ const debounce = (func, delay) => {
   };
 };
 
+const clearInput = () => {
+  query.value = '';
+};
+
 const fetchLocations = debounce(async () => {
   if (query.value.length < 3) {
     suggestions.value = [];
@@ -113,6 +120,16 @@ const selectLocation = (location) => {
 
 .location-wrapper {
   position: relative;
+}
+
+.clear-input-icon {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gray);
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .location-input {

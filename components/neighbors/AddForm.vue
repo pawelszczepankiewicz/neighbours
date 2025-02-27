@@ -278,7 +278,7 @@ const handleSubmit = async () => {
     showToast(t('offers.form.success'), 'success');
     isSubmitting.value = false;
   } catch (error) {
-    console.error('Error adding offer:', error);
+    messageLogger('Error adding offer:', error);
     showToast(t('offers.form.error'), 'error');
     isSubmitting.value = false;
   }

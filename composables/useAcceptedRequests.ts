@@ -46,7 +46,7 @@ export const useAcceptedRequests = () => {
 
       acceptedRequestsCount.value = count;
     } catch (error) {
-      console.error('Error fetching accepted requests:', error);
+      messageLogger('Error fetching accepted requests:', error);
     } finally {
       isLoading.value = false;
     }

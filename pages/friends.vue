@@ -151,8 +151,7 @@ const fetchFriends = async () => {
 
     friendsList.value = friendsData.filter(Boolean);
   } catch (error) {
-    console.error('Error fetching friends:', error);
-    logger('Error fetching friends', error);
+    messageLogger('Error fetching friends:', error);
     showToast(t('friends.notifications.fetchError'), 'error');
   } finally {
     isLoading.value = false;

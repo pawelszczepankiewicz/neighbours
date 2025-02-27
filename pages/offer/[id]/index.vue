@@ -154,7 +154,7 @@ const confirmRequest = async () => {
     showToast(t('offer.notifications.requestSent'), 'success');
     isSendRequestModalOpen.value = false;
   } catch (error) {
-    console.error('Error sending request:', error);
+    messageLogger('Error sending request:', error);
     showToast(t('offer.notifications.requestError'), 'error');
   } finally {
     isSubmitting.value = false;
@@ -180,7 +180,7 @@ const confirmCancelRequest = async () => {
     showToast(t('offer.notifications.requestCanceled'), 'success');
     isCancelModalOpen.value = false;
   } catch (error) {
-    console.error('Error canceling request:', error);
+    messageLogger('Error canceling request:', error);
     showToast(t('offer.notifications.cancelError'), 'error');
   } finally {
     isSubmitting.value = false;

@@ -59,7 +59,7 @@ const fetchMyRequests = async () => {
 
     myRequests.value = requests;
   } catch (error) {
-    console.error('Error fetching requests:', error);
+    messageLogger('Error fetching requests:', error);
     showToast(t('myRequests.fetchError'), 'error');
   } finally {
     isLoading.value = false;

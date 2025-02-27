@@ -5,6 +5,7 @@ import type {
   ActionPerformed,
 } from '@capacitor/push-notifications';
 import { PushNotifications } from '@capacitor/push-notifications';
+import messageLogger from '~/utils/messageLogger';
 
 export function usePushNotifications() {
   const pushToken = ref<string | null>(null);
@@ -20,20 +21,20 @@ export function usePushNotifications() {
 
     // On success, we should be able to receive notifications
     PushNotifications.addListener('registration', (token: Token) => {
-      console.log('Push registration success, token: ' + token.value);
+      messageLogger('Push registration success, token: ' + token.value);
       pushToken.value = token.value;
     });
 
     // Some issue with setup and push will not work
     PushNotifications.addListener('registrationError', (error) => {
-      console.error('Error on registration: ' + JSON.stringify(error));
+      messageLogger('Error on registration: ' + JSON.stringify(error));
     });
 
     // Show notification payload if the app is open
     PushNotifications.addListener(
       'pushNotificationReceived',
       (notification: PushNotificationSchema) => {
-        console.log('Push received: ' + JSON.stringify(notification));
+        messageLogger('Push received: ' + JSON.stringify(notification));
       }
     );
 
@@ -41,7 +42,7 @@ export function usePushNotifications() {
     PushNotifications.addListener(
       'pushNotificationActionPerformed',
       (notification: ActionPerformed) => {
-        console.log('Push action performed: ' + JSON.stringify(notification));
+        messageLogger('Push action performed: ' + JSON.stringify(notification));
       }
     );
   };

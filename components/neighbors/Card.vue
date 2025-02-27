@@ -320,7 +320,7 @@ const fetchUserProfile = async () => {
       userProfile.value = profileDoc.data();
     }
   } catch (error) {
-    console.error('Error fetching user profile:', error);
+    messageLogger('Error fetching user profile:', error);
   } finally {
     isLoading.value = false;
   }

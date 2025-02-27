@@ -2,6 +2,7 @@ import { ref, onMounted } from 'vue';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { useRouter } from 'vue-router';
 import { Capacitor } from '@capacitor/core';
+import messageLogger from '~/utils/messageLogger';
 
 export function useLocalNotifications() {
   const router = useRouter();
@@ -49,7 +50,7 @@ export function useLocalNotifications() {
       LocalNotifications.addListener(
         'localNotificationActionPerformed',
         (notification) => {
-          console.log('Notification action performed:', notification);
+          messageLogger('Notification action performed:', notification);
 
           // Extract data from the notification
           const extraData = notification.notification.extra;
@@ -65,14 +66,14 @@ export function useLocalNotifications() {
         }
       );
     } catch (error) {
-      console.error('Error initializing local notifications:', error);
+      messageLogger('Error initializing local notifications:', error);
     }
   };
 
   // Function to show a notification
   const showNotification = async (title, body, type, extraData = {}) => {
     if (!notificationsReady.value) {
-      console.warn('Local notifications not ready');
+      messageLogger('Local notifications not ready');
       return;
     }
 
@@ -97,7 +98,7 @@ export function useLocalNotifications() {
         ],
       });
     } catch (error) {
-      console.error('Error scheduling notification:', error);
+      messageLogger('Error scheduling notification:', error);
     }
   };
 

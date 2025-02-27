@@ -113,7 +113,7 @@ nav {
 }
 
 .mobile-safe-area {
-  background-color: #767676;
+  background-color: var(--color-black);
   width: 100%;
   height: env(safe-area-inset-bottom);
   min-height: env(safe-area-inset-bottom);

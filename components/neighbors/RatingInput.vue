@@ -1,45 +1,60 @@
 <template>
   <div class="rating-input">
-    <p v-if="userCurrentOpinion" class="current-rating-comment">
-      {{ userCurrentOpinion.ratingComment }}
-    </p>
-    <div class="stars-container">
+    <p v-if="currentRating" class="current-rating-comment">
       <span
         v-for="star in 5"
-        :key="star"
-        class="star"
-        :class="{
-          'fa-solid': star <= currentRating,
-          'fa-regular': star > currentRating,
-          active: star <= hoverRating || star <= currentRating,
-        }"
-        @mouseenter="hoverRating = star"
-        @mouseleave="hoverRating = 0"
-        @click="handleStarClick(star)"
-        >★</span
-      >
-    </div>
-    <div class="comment-section">
-      <div class="comment-input">
-        <textarea
-          v-model="ratingComment"
-          type="text"
-          placeholder="Comment (optional)"
-          maxlength="250"
-          class="material-textarea"
-        />
-        <span class="char-count">{{ ratingComment.length }}/250</span>
+        :key="`current-${star}`"
+        :class="[
+          star <= currentRating ? 'fa-solid fa-star' : 'fa-regular fa-star',
+          'current-star',
+        ]"
+      ></span
+      ><br /><span>{{ ratingComment }}</span>
+    </p>
+    <div v-if="showRatingForm" class="rating-input-container">
+      <div class="stars-container">
+        <span
+          v-for="star in 5"
+          :key="star"
+          class="star"
+          :class="{
+            'fa-solid': star <= currentRating,
+            'fa-regular': star > currentRating,
+            active: star <= hoverRating || star <= currentRating,
+          }"
+          @mouseenter="hoverRating = star"
+          @mouseleave="hoverRating = 0"
+          @click="handleStarClick(star)"
+          >★</span
+        >
       </div>
-      <button
-        class="submit-rating"
-        :disabled="!currentRating || isSubmitting"
-        @click="submitRating"
-      >
-        {{
-          isSubmitting
-            ? $t('offers.rating.submittingRating')
-            : $t('offers.rating.submitRating')
-        }}
+      <div class="comment-section">
+        <div class="comment-input">
+          <textarea
+            v-model="ratingComment"
+            type="text"
+            placeholder="Comment (optional)"
+            maxlength="250"
+            class="material-textarea"
+          />
+          <span class="char-count">{{ ratingComment.length }}/250</span>
+        </div>
+        <button
+          class="submit-rating"
+          :disabled="!currentRating || isSubmitting"
+          @click="submitRating"
+        >
+          {{
+            isSubmitting
+              ? $t('offers.rating.submittingRating')
+              : $t('offers.rating.submitRating')
+          }}
+        </button>
+      </div>
+    </div>
+    <div v-else>
+      <button @click="toggleUpdateRating">
+        {{ $t('offers.rating.updateRating') }}
       </button>
     </div>
   </div>
@@ -68,6 +83,7 @@ const hoverRating = ref(0);
 const currentRating = ref(0);
 const ratingComment = ref('');
 const isSubmitting = ref(false);
+const showRatingForm = ref(false);
 
 const userCurrentOpinion = computed(() => {
   return props.userProfile.ratings?.find(
@@ -81,6 +97,10 @@ watchEffect(() => {
     ratingComment.value = userCurrentOpinion.value?.ratingComment || '';
   }
 });
+
+const toggleUpdateRating = () => {
+  showRatingForm.value = !showRatingForm.value;
+};
 
 const submitRating = async () => {
   if (!currentRating.value || !user.value?.uid) return;
@@ -111,6 +131,8 @@ const submitRating = async () => {
       await updateDoc(userDocRef, {
         ratings: [...filteredRatings, newRating],
       });
+
+      showRatingForm.value = false;
     } else {
       // Create new document with ratings array
       await setDoc(userDocRef, {
@@ -120,7 +142,7 @@ const submitRating = async () => {
 
     showToast(t('offers.rating.ratingSubmitedSucces'), 'success');
   } catch (error) {
-    console.error('Error submitting rating:', error);
+    messageLogger('Error submitting rating:', error);
     showToast(t('offers.rating.ratingSubmitedError'), 'error');
   } finally {
     isSubmitting.value = false;
@@ -141,8 +163,18 @@ const handleStarClick = (rating: number) => {
   align-items: center;
   gap: 10px;
 }
+
+.rating-input-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
 .current-rating-comment {
   font-style: italic;
+  text-align: center;
 }
 
 .stars-container {

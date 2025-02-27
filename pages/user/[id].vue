@@ -163,7 +163,7 @@ const fetchUserProfile = async () => {
       }
     }
   } catch (err) {
-    console.error('Error fetching user profile:', err);
+    messageLogger('Error fetching user profile:', err);
     error.value = t('user.profile.error');
   } finally {
     isLoading.value = false;
@@ -186,7 +186,7 @@ const fetchUserOffers = async () => {
       .map((doc) => ({ id: doc.id, ...doc.data() }))
       .filter((offer) => !offer.archived);
   } catch (err) {
-    console.error('Error fetching user offers:', err);
+    messageLogger('Error fetching user offers:', err);
     error.value = t('user.offers.error');
   } finally {
     isLoadingOffers.value = false;
@@ -216,7 +216,7 @@ const toggleFriendship = async () => {
     // Toggle local state
     isFriend.value = !isFriend.value;
   } catch (err) {
-    console.error('Error updating friendship status:', err);
+    messageLogger('Error updating friendship status:', err);
     showToast(t('user.actions.friendError'), 'error');
   }
 };

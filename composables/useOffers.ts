@@ -133,7 +133,7 @@ export const useOffers = () => {
       lastVisibleDoc.value = result.lastVisible;
       hasMore.value = result.hasMore;
     } catch (error) {
-      console.error('Error fetching offers:', error);
+      messageLogger('Error fetching offers:', error);
     }
     loading.value = false;
   };
@@ -160,7 +160,7 @@ export const useOffers = () => {
         hasMore.value = false;
       }
     } catch (error) {
-      console.error('Error loading more offers:', error);
+      messageLogger('Error loading more offers:', error);
     }
     loading.value = false;
   };

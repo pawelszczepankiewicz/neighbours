@@ -144,7 +144,7 @@ const confirmToggleFriend = async () => {
     friendToToggle.value = null;
   } catch (error) {
     showToast(t('friends.error'), 'error');
-    console.error('Error toggling friend:', error);
+    messageLogger('Error toggling friend:', error);
   } finally {
     isFriendRequestLoading.value = false;
   }

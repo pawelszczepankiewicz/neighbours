@@ -127,8 +127,7 @@ const confirmDelete = async () => {
     showToast(t('offers.card.offerArchivedSuccess'), 'success');
     handleModalClose();
   } catch (error) {
-    console.log(error);
-
+    messageLogger(error);
     showToast(t('offers.card.offerArchivedError'), 'error');
   } finally {
     loading.value = false;
