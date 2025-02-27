@@ -12,6 +12,42 @@ export default defineI18nConfig(() => ({
         forActivitiesAround: 'for activities around',
         noResults: 'No results',
         noRequests: 'No requests',
+        nearby: 'Nearby',
+        friend: 'Friend',
+        archived: 'Archived',
+      },
+      pullToRefresh: {
+        refreshing: 'Refreshing...',
+        hold: 'Hold to refresh...',
+        pull: 'Pull to refresh',
+      },
+      home: {
+        searching: 'Searching',
+        forActivities: 'for activities around',
+        whereToLook: 'Where to look?',
+        selectLocation: 'Select location in top menu',
+      },
+      share: {
+        linkCopied: 'Link copied to clipboard!',
+      },
+      sort: {
+        default: 'Sort',
+        distance: 'By Distance',
+        timeLeft: 'By Time Left',
+        userScore: 'By User Rating',
+        duration: 'By Duration',
+      },
+      filters: {
+        title: 'Filters',
+        categories: {
+          title: 'Categories',
+        },
+        myOffers: {
+          title: 'My Offers',
+          label: 'Hide my offers',
+        },
+        reset: 'Reset',
+        apply: 'Apply',
       },
       myRequests: {
         title: 'My Requests',
@@ -35,6 +71,9 @@ export default defineI18nConfig(() => ({
           success: 'Request canceled successfully',
           error: 'Failed to cancel request',
         },
+        addUserOpinion: 'Add user opinion',
+        userNotResponded: 'User did not responded',
+        didNotAcceptedAnyRequests: 'You have not accepted any requests',
       },
       auth: {
         logout: 'Logout',
@@ -283,7 +322,7 @@ export default defineI18nConfig(() => ({
         selectLocationInTopMenu: 'Select location in top menu',
         searching: 'Searching',
         forActivitiesAround: 'for activities around',
-        noFavsFound: 'No favorite found',
+        noFavsFound: 'No favorites found',
         joinRequests: {
           title: 'Join Requests',
           accept: 'Accept',
@@ -321,7 +360,7 @@ export default defineI18nConfig(() => ({
         },
         myOffers: 'My activities',
         limits: {
-          remaining: 'You have {count} offer | You have {count} offers',
+          remaining: 'Left to add: {count}',
           checking: 'Checking availability',
           error: 'You can only have up to 3 active offers at a time',
         },
@@ -389,6 +428,7 @@ export default defineI18nConfig(() => ({
           offerArchivedSuccess: 'Offer archived successfully',
           offerArchivedError: 'Error archiving offer',
           expired: 'Expired',
+          ongoing: 'Ongoing',
           timeLeft: 'Time left',
           timeNotSet: 'Time not set',
           duration: 'Duration',
@@ -421,6 +461,10 @@ export default defineI18nConfig(() => ({
               participants: {
                 label: 'Number of participants',
                 placeholder: 'Choose how many participants',
+              },
+              date: {
+                label: 'Date',
+                placeholder: 'Choose date',
               },
             },
             buttons: {
@@ -463,6 +507,7 @@ export default defineI18nConfig(() => ({
         actions: {
           message: 'Message',
           remove: 'Remove',
+          add: 'Dodaj',
         },
         modal: {
           remove: {
@@ -542,6 +587,42 @@ export default defineI18nConfig(() => ({
         forActivitiesAround: 'aktywności w okolicy',
         noResults: 'Brak wyników',
         noRequests: 'Brak próśb',
+        nearby: 'Niedaleko',
+        friend: 'Znajomy',
+        archived: 'Zarchiwizowane',
+      },
+      pullToRefresh: {
+        refreshing: 'Odswieżanie...',
+        hold: 'Przytrzymaj by odswieżyć...',
+        pull: 'Pociągnij by odświeżyć',
+      },
+      home: {
+        searching: 'Szukanie',
+        forActivities: 'aktywności w pobliżu',
+        whereToLook: 'Gdzie szukamy?',
+        selectLocation: 'Wybierz lokalizację w górnym menu',
+      },
+      share: {
+        linkCopied: 'Skopiowano link do schowka!',
+      },
+      sort: {
+        default: 'Sortuj',
+        distance: 'Odległość',
+        timeLeft: 'Pozostały czas',
+        userScore: 'Ocena użytkownika',
+        duration: 'Czas trwania',
+      },
+      filters: {
+        title: 'Filtry',
+        categories: {
+          title: 'Kategorie',
+        },
+        myOffers: {
+          title: 'Moje oferty',
+          label: 'Ukryj moje oferty',
+        },
+        reset: 'Resetuj',
+        apply: 'Zastosuj',
       },
       myRequests: {
         title: 'Moje prośby',
@@ -565,6 +646,9 @@ export default defineI18nConfig(() => ({
           success: 'Prośba została anulowana',
           error: 'Nie udało się anulować prośby',
         },
+        addUserOpinion: 'Dodaj opinie',
+        userNotResponded: 'Użytkownik nie odpowiedział',
+        didNotAcceptedAnyRequests: 'Nie przyjęto żadnych próźb',
       },
       auth: {
         logout: 'Wyloguj',
@@ -653,7 +737,7 @@ export default defineI18nConfig(() => ({
           logout: 'Wyloguj',
           deleteAccount: 'Usuń konto',
           language: 'Język',
-          defaultRadius: 'Default Radius',
+          defaultRadius: 'Domyślny promień',
         },
         modals: {
           changeName: {
@@ -850,8 +934,7 @@ export default defineI18nConfig(() => ({
         },
         myOffers: 'Moje oferty',
         limits: {
-          remaining:
-            'Masz {count} ofertę | Masz {count} oferty | Masz {count} ofert',
+          remaining: 'Pozostało do dodania: {count}',
           checking: 'Sprawdzanie dostępności',
           error: 'Możesz mieć maksymalnie 3 aktywne oferty',
         },
@@ -919,6 +1002,7 @@ export default defineI18nConfig(() => ({
           offerArchivedSuccess: 'Oferta została zarchiwizowana',
           offerArchivedError: 'Błąd podczas archiwizacji oferty',
           expired: 'Wygasła',
+          ongoing: 'Trwa',
           timeLeft: 'Pozostało',
           timeNotSet: 'Nie ustawiono czasu',
           duration: 'Czas trwania',
@@ -951,6 +1035,10 @@ export default defineI18nConfig(() => ({
               participants: {
                 label: 'Liczba uczestników',
                 placeholder: 'Wybierz liczbę uczestników',
+              },
+              date: {
+                label: 'Data',
+                placeholder: 'Wybierz datę',
               },
             },
             buttons: {

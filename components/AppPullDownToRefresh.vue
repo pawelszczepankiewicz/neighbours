@@ -25,10 +25,12 @@ const isHolding = ref(false);
 let startY = 0;
 let holdTimer: NodeJS.Timeout | null = null;
 
+const { t } = useI18n();
+
 const statusText = computed(() => {
-  if (isRefreshing.value) return 'Refreshing...';
-  if (isHolding.value) return 'Hold to refresh...';
-  return 'Pull to refresh';
+  if (isRefreshing.value) return t('pullToRefresh.refreshing');
+  if (isHolding.value) return t('pullToRefresh.hold');
+  return t('pullToRefresh.pull');
 });
 
 const startHoldTimer = () => {

@@ -5,6 +5,7 @@
       v-model="modals.terms"
       :title="$t('auth.form.policies.terms.link')"
       set-yinset-auto
+      max-height="80vh"
     >
       <TermsPage />
     </BaseModal>
@@ -13,6 +14,7 @@
       v-model="modals.privacy"
       :title="$t('auth.form.policies.privacy.link')"
       set-yinset-auto
+      max-height="80vh"
     >
       <PrivacyPage />
     </BaseModal>
@@ -21,6 +23,7 @@
       v-model="modals.cookies"
       :title="$t('auth.form.policies.cookies.link')"
       set-yinset-auto
+      max-height="80vh"
     >
       <CookiesPage />
     </BaseModal>
@@ -55,15 +58,31 @@
         <label for="password" class="auth-input__label">{{
           $t('auth.form.password.label')
         }}</label>
-        <input
-          id="password"
-          v-model="password"
-          type="password"
-          class="auth-input__field"
-          :class="{ 'auth-input__field--error': errors.password }"
-          :autocomplete="isLogin ? 'current-password' : 'new-password'"
-          required
-        />
+
+        <div class="password-input-wrapper">
+          <input
+            id="password"
+            v-model="password"
+            :type="showPassword ? 'text' : 'password'"
+            class="auth-input__field"
+            :class="{ 'auth-input__field--error': errors.password }"
+            :autocomplete="isLogin ? 'current-password' : 'new-password'"
+            required
+          />
+          <div
+            type="button"
+            class="password-toggle"
+            aria-label="Toggle password visibility"
+            @click="togglePasswordVisibility"
+          >
+            <i
+              :class="
+                showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'
+              "
+            ></i>
+          </div>
+        </div>
+
         <p v-if="errors.password" class="auth-input__error">
           {{ errors.password }}
         </p>
@@ -73,15 +92,33 @@
         <label for="confirmPassword" class="auth-input__label">
           {{ $t('auth.form.confirmPassword.label') }}
         </label>
-        <input
-          id="confirmPassword"
-          v-model="confirmPassword"
-          type="password"
-          class="auth-input__field"
-          :class="{ 'auth-input__field--error': errors.confirmPassword }"
-          autocomplete="new-password"
-          required
-        />
+
+        <div class="password-input-wrapper">
+          <input
+            id="confirmPassword"
+            v-model="confirmPassword"
+            :type="showConfirmPassword ? 'text' : 'password'"
+            class="auth-input__field"
+            :class="{ 'auth-input__field--error': errors.confirmPassword }"
+            autocomplete="new-password"
+            required
+          />
+          <div
+            type="button"
+            class="password-toggle"
+            aria-label="Toggle confirm password visibility"
+            @click="toggleConfirmPasswordVisibility"
+          >
+            <i
+              :class="
+                showConfirmPassword
+                  ? 'fa-solid fa-eye-slash'
+                  : 'fa-solid fa-eye'
+              "
+            ></i>
+          </div>
+        </div>
+
         <p v-if="errors.confirmPassword" class="auth-input__error">
           {{ errors.confirmPassword }}
         </p>
@@ -211,6 +248,8 @@ const confirmPassword = ref('');
 const username = ref('');
 const loading = ref(false);
 const error = ref('');
+const showPassword = ref(false);
+const showConfirmPassword = ref(false);
 const errors = ref({
   email: '',
   password: '',
@@ -227,6 +266,14 @@ const modals = ref({
   privacy: false,
   cookies: false,
 });
+
+const togglePasswordVisibility = () => {
+  showPassword.value = !showPassword.value;
+};
+
+const toggleConfirmPasswordVisibility = () => {
+  showConfirmPassword.value = !showConfirmPassword.value;
+};
 
 const buttonText = computed(() => {
   if (loading.value) {
@@ -509,5 +556,26 @@ const toggleMode = () => {
   font-size: 0.8rem;
   margin: 0.25rem 0 0 0;
   font-style: italic;
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 14px;
+  background: transparent;
+  border: none;
+  color: var(--color-gray);
+  cursor: pointer;
+  padding: 5px;
+  z-index: 10;
+
+  &:hover {
+    color: var(--color-black);
+  }
 }
 </style>

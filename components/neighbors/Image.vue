@@ -1,18 +1,27 @@
 <template>
-  <p class="user-image">
+  <p class="user-image" :style="{ width: `${width}px`, height: `${height}px` }">
     <img
       v-if="userPhoto"
       :src="userPhoto"
       :srcset="generateSrcSet(userPhoto)"
-      sizes="(max-width: 600px) 100px, 150px"
+      :sizes="`(max-width: 600px) ${width}px, ${width * 1.5}px`"
       alt="User Image"
       class="mini-image object-cover"
       loading="lazy"
-      width="150"
-      height="150"
+      :width="width"
+      :height="height"
+      :style="{ width: `${width}px`, height: `${height}px` }"
       @click="handleImageClick(userPhoto)"
     />
-    <span v-else class="fa-regular fa-user"></span>
+    <span
+      v-else
+      class="fa-regular fa-user"
+      :style="{
+        width: `${width}px`,
+        height: `${height}px`,
+        fontSize: `${width * 0.4}px`,
+      }"
+    ></span>
 
     <BaseModal
       v-model="isImageModalOpen"
@@ -34,11 +43,18 @@
 </template>
 
 <script setup lang="ts">
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const props = defineProps({
   userPhoto: {
     type: String,
     default: null,
+  },
+  width: {
+    type: Number,
+    default: 40,
+  },
+  height: {
+    type: Number,
+    default: 40,
   },
 });
 
@@ -58,8 +74,8 @@ const generateSrcSet = (imageUrl: string) => {
   // Assuming the image URL supports size modifications
   return [
     `${imageUrl} 1x`,
-    `${imageUrl}&width=300 2x`,
-    `${imageUrl}&width=450 3x`,
+    `${imageUrl}&width=${props.width * 2} 2x`,
+    `${imageUrl}&width=${props.width * 3} 3x`,
   ].join(', ');
 };
 </script>
@@ -68,14 +84,9 @@ const generateSrcSet = (imageUrl: string) => {
 .user-image {
   position: relative;
   display: inline-block;
-
-  width: 40px;
-  height: 40px;
 }
 
 .mini-image {
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
   object-fit: cover;
   cursor: pointer;
@@ -90,15 +101,11 @@ const generateSrcSet = (imageUrl: string) => {
 }
 
 .fa-regular.fa-user {
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #f0f0f0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  border-radius: 50%;
+  background-color: #f0f0f0;
   color: #888;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }

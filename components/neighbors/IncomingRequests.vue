@@ -63,6 +63,14 @@
           </div>
         </div>
 
+        <div
+          v-if="
+            getPendingRequests(offer).length > 0 && card?.status === 'finished'
+          "
+        >
+          {{ $t('myRequests.didNotAcceptedAnyRequests') }}
+        </div>
+
         <!-- Accepted Requests -->
         <div v-if="getAcceptedRequests(offer).length > 0">
           <p class="requests-subtitle">

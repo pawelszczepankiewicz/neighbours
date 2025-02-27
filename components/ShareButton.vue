@@ -10,6 +10,8 @@
 import { Share } from '@capacitor/share';
 import { Capacitor } from '@capacitor/core';
 
+const { t } = useI18n();
+
 const props = defineProps({
   title: {
     type: String,
@@ -68,7 +70,7 @@ const handleShare = async () => {
         alert('Link copied to clipboard!');
       } catch (clipboardError) {
         console.error('Error copying to clipboard:', clipboardError);
-        alert('Unable to share or copy link');
+        alert(t('share.linkCopied'));
       }
     }
   } finally {

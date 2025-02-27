@@ -1,9 +1,13 @@
 <template>
   <section v-if="cardsList.length > 0" class="neightbours">
-    <NeighborsCategories
-      v-model="selectedCategory"
-      :categories="uniqueCategories"
-    />
+    <div class="categories-and-sort">
+      <NeighborsCategories
+        v-model="selectedCategory"
+        :categories="categoriesWithIcons"
+        @filter="handleAdditionalFilters"
+      />
+      <NeighborsSort @sort="handleSort" />
+    </div>
 
     <NeighborsSearch @search="handleSearch" />
 
@@ -14,37 +18,40 @@
     />
   </section>
 
-  <div v-else-if="cardsList.length == 0 && !loading" class="no-results">
+  <div
+    v-else-if="cardsList.length == 0 && !loading && selectedLocation"
+    class="no-results"
+  >
     <div v-if="!$route.path.includes('/my-offers')" class="start-search">
       <h2 class="start-search-title">{{ $t('offers.noActivitiesFound') }}</h2>
       <h3>{{ $t('offers.changeRadiusOrLocation') }}</h3>
       <RadarIcon />
     </div>
     <div v-else class="no-activities-added">
-      <h2>{{ $t('offers.card.noActivities') }}</h2>
+      <NoResults :title="$t('offers.card.noActivities')" />
     </div>
   </div>
 
   <section v-else-if="loading">
     <div v-if="!$route.path.includes('/my-offers')" class="start-search">
-      <h2 class="start-search-title">Searching</h2>
-      <h3>for activities around</h3>
+      <h2 class="start-search-title">{{ $t('home.searching') }}</h2>
+      <h3>{{ $t('home.forActivities') }}</h3>
       <RadarIcon />
     </div>
     <div v-else class="no-activities-added">
-      <h2>{{ $t('offers.card.noActivities') }}</h2>
+      <NoResults :title="$t('offers.card.noActivities')" />
     </div>
   </section>
 
   <section v-else>
     <div v-if="!$route.path.includes('/my-offers')" class="start-search">
       <i class="fa-regular fa-circle-up fa-xl"></i>
-      <h2 class="start-search-title">Where to look?</h2>
-      <h3>Select location in top menu</h3>
+      <h2 class="start-search-title">{{ $t('home.whereToLook') }}</h2>
+      <h3>{{ $t('home.selectLocation') }}</h3>
       <RadarIcon />
     </div>
     <div v-else class="no-activities-added">
-      <h2>{{ $t('offers.card.noActivities') }}</h2>
+      <NoResults :title="$t('offers.card.noActivities')" />
     </div>
   </section>
 </template>
@@ -61,17 +68,26 @@ const props = defineProps({
   },
 });
 
+const selectedLocation = useState('selectedLocation');
+const { user } = useAuth();
+const { categories } = useOfferConstants();
+
 const searchQuery = ref('');
 const selectedCategory = ref(null);
+const sortFunction = ref(null);
+const hideMyOffers = ref(false);
 
-const uniqueCategories = computed(() => {
-  return [...new Set(props.cardsList.map((card) => card.category))].filter(
-    Boolean
-  );
-});
+// Convert categories to include icons for the new component
+const categoriesWithIcons = computed(() =>
+  categories.map((cat) => ({
+    key: cat.key,
+    value: cat.value,
+    icon: cat.icon,
+  }))
+);
 
 const filteredCards = computed(() => {
-  let filtered = props.cardsList;
+  let filtered = [...props.cardsList];
 
   // Filter by search query
   if (searchQuery.value) {
@@ -90,15 +106,42 @@ const filteredCards = computed(() => {
     );
   }
 
+  // Filter out user's own offers if hideMyOffers is true
+  if (hideMyOffers.value && user.value?.uid) {
+    filtered = filtered.filter((card) => card.userId !== user.value?.uid);
+  }
+
+  // Apply sorting if a sort function exists
+  if (sortFunction.value) {
+    filtered.sort(sortFunction.value);
+  }
+
   return filtered;
 });
 
 const handleSearch = (query: string) => {
   searchQuery.value = query;
 };
+
+const handleSort = (sortFunc: (a, b) => number) => {
+  sortFunction.value = sortFunc;
+};
+
+const handleAdditionalFilters = (filters: {
+  category: string | null;
+  hideMyOffers: boolean;
+}) => {
+  selectedCategory.value = filters.category;
+  hideMyOffers.value = filters.hideMyOffers;
+};
 </script>
 
 <style lang="scss" scoped>
+.categories-and-sort {
+  display: flex;
+  gap: 10px;
+}
+
 .start-search {
   display: flex;
   flex-direction: column;

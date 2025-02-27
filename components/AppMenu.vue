@@ -12,9 +12,14 @@
         >
           <div class="icon-container">
             <span :class="item.icon"></span>
-            <span v-if="item.item === 'chat' && unreadCount > 0" class="badge">
+            <span
+              v-if="item.item === 'settings' && unreadCount > 0"
+              class="badge"
+            >
               {{ unreadCount }}
             </span>
+            <!-- Use the combined badge for settings -->
+            <CombinedRequestsBadge v-if="item.item === 'settings'" />
           </div>
         </NuxtLink>
       </li>

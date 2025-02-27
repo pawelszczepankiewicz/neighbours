@@ -56,17 +56,23 @@
 
     <div class="form-group">
       <label>{{ $t('offers.form.fields.date.label') }}</label>
-      <input
-        id="date"
-        v-model="formData.date"
-        type="date"
-        required
-        class="date-input"
-        :min="minDate"
-      />
-      <p v-if="errors.locationError" class="error">
-        {{ $t('offers.form.fields.date.error') }}
-      </p>
+      <div class="datetime-input-container">
+        <input
+          id="date"
+          v-model="formData.date"
+          type="date"
+          required
+          class="date-input"
+          :min="minDate"
+        />
+        <input
+          id="time"
+          v-model="formData.time"
+          type="time"
+          required
+          class="time-input"
+        />
+      </div>
     </div>
 
     <div class="form-group">
@@ -171,6 +177,7 @@ const formData = reactive({
   userImg: '',
   duration: '',
   date: '',
+  time: '', // Add time field
   participants: '',
 });
 
@@ -216,12 +223,12 @@ const handleSubmit = async () => {
   const trimmedTitle = formData.title.trim();
   const trimmedDescription = formData.description.trim();
 
-  // Add date validation
-  const selectedDate = new Date(formData.date);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // Combine date and time
+  const combinedDateTime = new Date(`${formData.date}T${formData.time}`);
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
 
-  if (selectedDate < today) {
+  if (combinedDateTime < now) {
     showToast(t('offers.errors.date.past'), 'error');
     isSubmitting.value = false;
     return;
@@ -260,7 +267,7 @@ const handleSubmit = async () => {
     archived: false,
     status: 'open',
     ...formData,
-    date: new Date(formData.date).getTime(),
+    date: combinedDateTime.getTime(), // Store as timestamp
   };
 
   try {
@@ -381,5 +388,41 @@ onMounted(() => {
   font-style: italic;
   font-size: 14px;
   margin-top: 5px;
+}
+
+.datetime-input-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.date-input,
+.time-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  background-color: white;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-blue);
+  }
+
+  // Improve date/time picker appearance in different browsers
+  &::-webkit-calendar-picker-indicator,
+  &::-webkit-datetime-edit-fields-wrapper {
+    cursor: pointer;
+    padding: 5px;
+    position: relative;
+    background-color: transparent;
+  }
+}
+
+.time-input {
+  max-width: 150px;
 }
 </style>

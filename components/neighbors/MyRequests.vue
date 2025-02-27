@@ -37,7 +37,7 @@
       v-else-if="card?.status === 'finished' && localCard.myRequests.accepted"
       class="request-card"
     >
-      <h3>Add user opinion</h3>
+      <h3>{{ $t('myRequests.addUserOpinion') }}</h3>
       <NeighborsRatingInput
         :user-id-to-rate="card.userId"
         :user-profile="userProfile"
@@ -48,7 +48,7 @@
       v-else-if="card?.status === 'finished' && !localCard.myRequests.accepted"
       class="request-card"
     >
-      <h3>User did not responded</h3>
+      <h3>{{ $t('myRequests.userNotResponded') }}</h3>
     </div>
 
     <!-- Cancel Modal -->

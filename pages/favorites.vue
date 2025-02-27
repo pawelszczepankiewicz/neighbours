@@ -6,8 +6,10 @@
       :cards-list="myFavourites"
       :loading="loading"
     />
-    <div v-else-if="loading" class="no-favs">{{ $t('common.loading') }}</div>
-    <div v-else class="no-favs">{{ $t('offers.noFavsFound') }}</div>
+    <div v-else-if="loading" class="no-favs"><LoaderIcon /></div>
+    <div v-else class="no-favs">
+      <NoResults :title="$t('offers.noFavsFound')" />
+    </div>
   </section>
 </template>
 
@@ -22,11 +24,5 @@ const { myFavourites, loading } = useFavorites();
 
 h2 {
   margin: 0 0 10px 0;
-}
-
-.no-favs {
-  padding: 1rem;
-  text-align: center;
-  color: var(--color-gray);
 }
 </style>

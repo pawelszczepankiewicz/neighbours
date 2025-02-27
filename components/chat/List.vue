@@ -1,8 +1,8 @@
 <template>
   <div class="chats-container">
-    <div v-if="loading" class="loading">{{ $t('chat.loading.chats') }}</div>
+    <div v-if="loading" class="loading"><LoaderIcon /></div>
     <div v-else-if="!Object.keys(chats).length" class="no-chats">
-      {{ $t('chat.empty.chats') }}
+      <NoResults :title="$t('chat.empty.chats')" />
     </div>
     <div v-else class="chat-list">
       <div
@@ -22,7 +22,7 @@
             {{ chat.recipientName || $t('chat.waitingForResponse') }}
             <span v-if="friendsList.includes(uid)" class="friend-badge">
               <span class="fa-solid fa-user-check"></span>
-              Friend
+              {{ $t('common.friend') }}
             </span>
           </div>
           <div class="last-message">
@@ -148,12 +148,5 @@ onMounted(fetchFriendsList);
   color: #6c757d;
   white-space: nowrap;
   margin-left: 1rem;
-}
-
-.loading,
-.no-chats {
-  padding: 1rem;
-  text-align: center;
-  color: var(--color-gray);
 }
 </style>

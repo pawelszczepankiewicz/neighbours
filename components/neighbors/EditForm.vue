@@ -8,6 +8,7 @@
         type="text"
         required
         maxlength="100"
+        minlength="3"
       />
       <p v-if="errors.titleError" class="error">
         {{ $t('offers.edit.form.fields.title.error') }}
@@ -24,6 +25,7 @@
         rows="4"
         required
         maxlength="250"
+        minlength="3"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
         {{ $t('offers.edit.form.fields.description.error') }}
@@ -56,12 +58,36 @@
         </option>
         <option
           v-for="category in categories"
-          :key="category"
+          :key="category.key"
           :value="category.key"
         >
           {{ category.value }}
         </option>
       </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{ $t('offers.edit.form.fields.date.label') }}</label>
+      <div class="datetime-input-container">
+        <input
+          id="date"
+          v-model="formData.date"
+          type="date"
+          required
+          class="date-input"
+          :min="minDate"
+        />
+        <input
+          id="time"
+          v-model="formData.time"
+          type="time"
+          required
+          class="time-input"
+        />
+      </div>
+      <p v-if="errors.dateError" class="error">
+        {{ $t('offers.edit.form.fields.date.error') }}
+      </p>
     </div>
 
     <div class="form-group">
@@ -78,11 +104,11 @@
           {{ $t('offers.edit.form.fields.duration.placeholder') }}
         </option>
         <option
-          v-for="duration in durations"
-          :key="duration.label"
-          :value="duration.value"
+          v-for="durationOption in durations"
+          :key="durationOption.value"
+          :value="durationOption.value"
         >
-          {{ duration.label }}
+          {{ durationOption.label }}
         </option>
       </select>
     </div>
@@ -101,11 +127,11 @@
           {{ $t('offers.edit.form.fields.participants.placeholder') }}
         </option>
         <option
-          v-for="participant in participants"
-          :key="participant.label"
-          :value="participant.value"
+          v-for="participantOption in participants"
+          :key="participantOption.value"
+          :value="participantOption.value"
         >
-          {{ participant.label }}
+          {{ participantOption.label }}
         </option>
       </select>
     </div>
@@ -145,6 +171,8 @@ const formData = reactive({
   location: null,
   category: '',
   duration: '',
+  date: '',
+  time: '',
   participants: '',
 });
 
@@ -152,6 +180,12 @@ const errors = ref({
   titleError: '',
   descriptionError: '',
   locationError: '',
+  dateError: '',
+});
+
+const minDate = computed(() => {
+  const today = new Date();
+  return today.toISOString().split('T')[0];
 });
 
 const setOfferLocation = (location: IqLocation) => {
@@ -167,6 +201,10 @@ const fetchOfferData = async () => {
 
     if (docSnap.exists()) {
       const data = docSnap.data();
+
+      // Convert timestamp to date and time
+      const offerDate = new Date(data.date);
+
       // Update formData with existing values
       formData.title = data.title;
       formData.description = data.description;
@@ -174,9 +212,11 @@ const fetchOfferData = async () => {
       formData.category = data.category;
       formData.duration = data.duration;
       formData.participants = data.participants;
+      formData.date = offerDate.toISOString().split('T')[0];
+      formData.time = offerDate.toISOString().split('T')[1].slice(0, 5);
     } else {
       showToast(t('offers.edit.notifications.notFound'), 'error');
-      router.push(localePath('/'));
+      router.push(localePath('/my-offers'));
     }
   } catch (error) {
     console.error('Error fetching offer:', error);
@@ -186,8 +226,40 @@ const fetchOfferData = async () => {
 
 const handleSubmit = async () => {
   if (!user.value) return;
+
+  // Reset errors
+  errors.value = {
+    titleError: '',
+    descriptionError: '',
+    locationError: '',
+    dateError: '',
+  };
+
+  // Validate inputs
+  if (formData.title.trim().length < 3) {
+    errors.value.titleError = t('offers.form.errors.title.minLength');
+    return;
+  }
+
+  if (formData.description.trim().length < 3) {
+    errors.value.descriptionError = t(
+      'offers.form.errors.description.minLength'
+    );
+    return;
+  }
+
   if (!formData.location) {
-    errors.value.locationError = t('offers.edit.form.fields.location.error');
+    errors.value.locationError = t('offers.form.errors.location.required');
+    return;
+  }
+
+  // Combine date and time
+  const combinedDateTime = new Date(`${formData.date}T${formData.time}`);
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+
+  if (combinedDateTime < now) {
+    errors.value.dateError = t('offers.form.errors.date.past');
     return;
   }
 
@@ -202,6 +274,7 @@ const handleSubmit = async () => {
       category: formData.category,
       duration: formData.duration,
       participants: formData.participants,
+      date: combinedDateTime.getTime(),
       updatedAt: Date.now(),
     });
 
@@ -216,7 +289,6 @@ const handleSubmit = async () => {
 const handleCancel = () => {
   router.back();
 };
-
 // Load existing offer data when component mounts
 onMounted(fetchOfferData);
 </script>
@@ -248,6 +320,76 @@ onMounted(fetchOfferData);
     outline: none;
     border-color: var(--color-blue);
   }
+}
+
+.datetime-input-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.date-input,
+.time-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  background-color: white;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-blue);
+  }
+
+  &::-webkit-calendar-picker-indicator,
+  &::-webkit-datetime-edit-fields-wrapper {
+    cursor: pointer;
+    padding: 5px;
+    position: relative;
+    background-color: transparent;
+  }
+}
+
+.time-input {
+  max-width: 150px;
+}
+
+.datetime-input-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.date-input,
+.time-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  background-color: white;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-blue);
+  }
+
+  &::-webkit-calendar-picker-indicator,
+  &::-webkit-datetime-edit-fields-wrapper {
+    cursor: pointer;
+    padding: 5px;
+    position: relative;
+    background-color: transparent;
+  }
+}
+
+.time-input {
+  max-width: 150px;
 }
 
 .button-group {

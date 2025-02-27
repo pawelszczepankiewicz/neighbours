@@ -51,7 +51,9 @@
           @click="$router.push(localePath('/my-offers'))"
         >
           <div class="item-content">
-            <i class="fa-regular fa-folder"></i>
+            <i class="fa-regular fa-folder" style="position: relative">
+              <PendingRequestsBadge />
+            </i>
             <div class="item-text">
               <h3>{{ $t('settings.menu.myOffers') }}</h3>
             </div>
@@ -64,7 +66,9 @@
           @click="$router.push(localePath('/my-requests'))"
         >
           <div class="item-content">
-            <i class="fa-regular fa-hand"></i>
+            <i class="fa-regular fa-hand" style="position: relative">
+              <AcceptedRequestsBadge
+            /></i>
             <div class="item-text">
               <h3>{{ $t('myRequests.title') }}</h3>
             </div>

@@ -1,6 +1,6 @@
 <!-- pages/my-requests.vue -->
 <template>
-  <div v-if="isLoading" class="loading my-requests">
+  <div v-if="isLoading" class="loading">
     <LoaderIcon />
   </div>
   <div v-else-if="myRequests.length > 0" class="my-requests">
@@ -11,8 +11,8 @@
       :card="card"
     />
   </div>
-  <div v-else>
-    <p>No requests</p>
+  <div v-else class="no-results">
+    <NoResults :title="$t('common.noRequests')" />
   </div>
 </template>
 
@@ -75,7 +75,7 @@ watchEffect(() => {
 
 <style lang="scss" scoped>
 .my-requests {
-  margin: 70px 10px 10px 10px;
+  margin: calc(70px + env(safe-area-inset-top)) 10px 10px 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -83,5 +83,10 @@ watchEffect(() => {
   h2 {
     margin-bottom: 10px;
   }
+}
+
+.loading,
+.no-results {
+  margin: calc(70px + env(safe-area-inset-top)) 10px 10px 10px;
 }
 </style>

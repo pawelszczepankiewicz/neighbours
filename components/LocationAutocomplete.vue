@@ -150,6 +150,7 @@ const selectLocation = (location) => {
   max-height: 150px;
   overflow-y: auto;
   background-color: white;
+  z-index: 1;
 
   li {
     font-size: 14px;

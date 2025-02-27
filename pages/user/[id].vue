@@ -22,10 +22,6 @@
             <span v-else class="default-avatar fa-regular fa-user"></span>
           </div>
           <div class="profile-info">
-            <h2 class="profile-name">
-              {{ userProfile.userName || $t('common.anonymous') }}
-            </h2>
-
             <!-- Friend button (if not viewing own profile) -->
             <div v-if="userId !== user?.uid" class="friend-actions">
               <button
@@ -282,7 +278,6 @@ onMounted(() => {
   background-color: var(--color-gray-light);
 
   .default-avatar {
-    font-size: 30px;
     color: var(--color-gray);
   }
 }
@@ -291,15 +286,9 @@ onMounted(() => {
   flex: 1;
 }
 
-.profile-name {
-  margin: 0 0 10px 0;
-  font-size: 1.5rem;
-}
-
 .friend-actions {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
   flex-wrap: wrap;
 
   button {

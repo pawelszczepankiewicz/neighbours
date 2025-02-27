@@ -56,6 +56,7 @@ const fetchNearbyOffers = async (
     baseQuery = query(
       offersRef,
       where('archived', '!=', true),
+      where('status', '==', 'open'),
       orderBy('archived'),
       orderBy('createdAt', 'desc'),
       limit(limitCount)

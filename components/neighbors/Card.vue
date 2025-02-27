@@ -12,7 +12,7 @@
     <NeighborsCardSkeleton v-if="isLoading" />
     <template v-else>
       <div v-if="card.archived" :class="{ archived: card.archived }">
-        Archived
+        {{ $t('common.archived') }}
       </div>
       <div v-if="!$route.path.includes('/my-offers')" class="category-corner">
         <span :class="categoryDetails.icon"></span>
@@ -21,7 +21,11 @@
       <NeighborsDeleteEdit :card="card" />
 
       <div class="user">
-        <NeighborsImage :user-photo="userProfile?.photoURL" />
+        <NeighborsImage
+          :user-photo="userProfile?.photoURL"
+          :width="50"
+          :height="50"
+        />
         <div class="user-info">
           <NeighborsUsernameFriend
             :card="card"
@@ -42,9 +46,11 @@
         "
       >
         <h2>
-          {{ card.title }}
+          {{ card.title
+          }}<i
+            class="see-more fa-solid fa-arrow-up-right-from-square fa-xs"
+          ></i>
         </h2>
-        <p class="see-more">{{ $t('offers.card.seeMore') }}</p>
       </div>
       <div>
         <p class="category">
@@ -88,7 +94,7 @@
         @set-chat="setCurrentChat(card)"
       />
 
-      <NeighborsOthersRequests
+      <NeighborsIncomingRequests
         v-if="$route.path.includes('/my-offers')"
         :card="localCard"
         :user-profile="userProfile"
@@ -155,7 +161,7 @@ const distance = computed(() => {
       props.card.location.lon
     );
 
-    return dist === 0 ? 'Nearby' : dist + ' km';
+    return dist === 0 ? t('common.nearby') : dist + ' km';
   }
   return null;
 });
@@ -196,10 +202,18 @@ const getAcceptedRequestsCount = () => {
 };
 
 const getTimeLeft = () => {
-  const timeLeft = Math.max(
-    0,
-    new Date(props.card.date).getTime() - new Date().getTime()
-  );
+  const now = new Date().getTime();
+  const startDate = new Date(props.card.date).getTime();
+  const duration = (props.card.duration || 0) * 60 * 60 * 1000; // Convert hours to milliseconds
+  const endDate = startDate + duration;
+
+  // Check if the event is ongoing
+  if (now >= startDate && now <= endDate) {
+    return t('offers.card.ongoing');
+  }
+
+  // Calculate time left before the event starts
+  const timeLeft = Math.max(0, startDate - now);
 
   // Convert milliseconds to days, hours, and minutes
   const totalMinutes = timeLeft / (60 * 1000);
@@ -207,14 +221,17 @@ const getTimeLeft = () => {
   const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
   const minutes = Math.floor(totalMinutes % 60);
 
+  // Check if date is not set
   if (isNaN(days) || isNaN(hours) || isNaN(minutes)) {
     return t('offers.card.timeNotSet');
   }
 
-  if (days === 0 && hours === 0 && minutes === 0) {
+  // Check if event is expired
+  if (now > endDate) {
     return t('offers.card.expired');
   }
 
+  // Format time left
   if (days > 0) {
     return `${t('offers.card.timeLeft')}: ${t('time.days', days)} ${hours} h`;
   } else if (hours > 0) {
@@ -345,11 +362,8 @@ watchEffect(() => {
 .see-more {
   display: inline-block;
   color: var(--color-gray);
-  font-style: italic;
   font-size: 14px;
-  border: 1px solid var(--color-gray-light);
-  border-radius: 10px;
-  padding: 1px 10px;
+  padding: 1px 5px;
   margin-top: 5px;
 }
 
