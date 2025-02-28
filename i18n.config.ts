@@ -77,6 +77,9 @@ export default defineI18nConfig(() => ({
       },
       auth: {
         logout: 'Logout',
+        forgotPassword: 'Reset password',
+        resetPassword: 'Reset Password',
+        resetPasswordLinkSent: 'Reset password link sent',
         titles: {
           login: 'Welcome Back',
           register: 'Create Account',
@@ -161,7 +164,8 @@ export default defineI18nConfig(() => ({
           logout: 'Logout',
           deleteAccount: 'Delete Account',
           language: 'Language',
-          defaultRadius: 'Domyślny promień',
+          defaultRadius: 'Default Radius',
+          notifications: 'Notifications',
         },
         modals: {
           changeName: {
@@ -207,6 +211,10 @@ export default defineI18nConfig(() => ({
             success: 'Default radius updated',
             error: 'Failed to update default radius',
           },
+          enabled: 'Notifications enabled',
+          disabled: 'Notifications disabled',
+          enableSuccess: 'Notifications enabled successfully',
+          enableError: 'Failed to enable notifications',
         },
       },
       categories: {
@@ -653,6 +661,9 @@ export default defineI18nConfig(() => ({
       },
       auth: {
         logout: 'Wyloguj',
+        resetPassword: 'Resetuj hasło',
+        forgotPassword: 'Resetuj hasło',
+        resetPasswordLinkSent: 'Link do resetowania hasła został wysłany',
         titles: {
           login: 'Witaj ponownie',
           register: 'Utwórz konto',
@@ -739,6 +750,7 @@ export default defineI18nConfig(() => ({
           deleteAccount: 'Usuń konto',
           language: 'Język',
           defaultRadius: 'Domyślny promień',
+          notifications: 'Powaidomienia',
         },
         modals: {
           changeName: {
@@ -784,6 +796,10 @@ export default defineI18nConfig(() => ({
             success: 'Domyślny promień zaktualizowany',
             error: 'Nie udało się zaktualizować domyślnego promienia',
           },
+          enabled: 'Powiadomienia włączone',
+          disabled: 'Powiadomienia wyłączone',
+          enableSuccess: 'Pomyślnie włączono powiadomienia',
+          enableError: 'Błąd przy włączaniu powiadomienia',
         },
       },
       categories: {

@@ -28,6 +28,14 @@
       <CookiesPage />
     </BaseModal>
 
+    <BaseModal
+      v-model="showResetPasswordModal"
+      set-yinset-auto
+      max-height="80vh"
+      :title="$t('auth.resetPassword')"
+      ><PasswordReset
+    /></BaseModal>
+
     <h2 class="auth-card__title">
       {{ $t(`auth.titles.${isLogin ? 'login' : 'register'}`) }}
     </h2>
@@ -221,6 +229,12 @@
           {{ $t(`auth.form.toggles.${isLogin ? 'signUp' : 'signIn'}`) }}
         </a>
       </p>
+      <p
+        class="auth-form__link reset-password"
+        @click="showResetPasswordModal = true"
+      >
+        {{ $t('auth.forgotPassword') }}
+      </p>
     </form>
   </div>
 </template>
@@ -240,6 +254,7 @@ import CookiesPage from '~/pages/cookies.vue';
 
 const { t } = useI18n();
 const { $firestore } = useNuxtApp();
+const localePath = useLocalePath();
 
 const isLogin = ref(true);
 const email = ref('');
@@ -250,6 +265,7 @@ const loading = ref(false);
 const error = ref('');
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
+const showResetPasswordModal = ref(false);
 const errors = ref({
   email: '',
   password: '',
@@ -382,7 +398,7 @@ const handleSubmit = async () => {
       );
       await createUserProfiles(userCredential.user);
     }
-    navigateTo('/');
+    navigateTo(localePath('/'));
   } catch (err) {
     messageLogger(err);
 
@@ -577,5 +593,13 @@ const toggleMode = () => {
   &:hover {
     color: var(--color-black);
   }
+}
+
+.reset-password {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--color-gray);
+  font-style: italic;
+  cursor: pointer;
 }
 </style>

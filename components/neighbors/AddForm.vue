@@ -292,7 +292,6 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .add-form {
-  max-width: 600px;
   margin: 0 auto;
 }
 

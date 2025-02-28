@@ -37,9 +37,10 @@ html {
 body {
   box-sizing: border-box;
   padding: 0;
-  margin: 0;
+  margin: 0 auto;
   background-color: var(--color-white);
   word-wrap: break-word;
+  max-width: 700px;
 }
 
 h1,
@@ -96,7 +97,7 @@ button {
   border: none;
   padding: 10px 15px;
   background-color: var(--color-green);
-  color: var(--color-white);
+  color: var(--color-black);
   border-radius: var(--border-radius-md);
   font-size: var(--font-size-sm);
   font-weight: 600;
@@ -138,11 +139,11 @@ button {
 
   &.outline {
     background-color: transparent;
-    border: 1px solid currentColor;
-    color: var(--color-blue);
+    border: 1px solid var(--color-gray-light);
+    color: var(--color-black);
 
     &:hover:not(:disabled) {
-      background-color: var(--color-blue-light);
+      background-color: var(--color-gray-light);
     }
   }
 

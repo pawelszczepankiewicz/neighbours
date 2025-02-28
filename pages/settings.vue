@@ -142,6 +142,31 @@
           <i class="fas fa-chevron-right" />
         </button>
 
+        <button
+          v-if="notificationsAvailable"
+          class="settings-item"
+          @click="handleNotificationPermission"
+        >
+          <div class="item-content">
+            <i
+              :class="[
+                notificationsEnabled ? 'fa-solid' : 'fa-regular',
+                'fa-bell',
+              ]"
+            ></i>
+            <div class="item-text">
+              <h3>{{ $t('settings.menu.notifications') }}</h3>
+              <p>
+                {{
+                  notificationsEnabled
+                    ? $t('settings.notifications.enabled')
+                    : $t('settings.notifications.disabled')
+                }}
+              </p>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
         <button class="settings-item danger" @click="isDeleteModalOpen = true">
           <div class="item-content">
             <i class="fas fa-trash" />
@@ -176,9 +201,11 @@
       v-model="isLocationModalOpen"
       :title="$t('settings.modals.location.title')"
       set-yinset-auto
-      min-height="300px"
     >
       <LocationAutocomplete @update:selected-location="handleLocationChange" />
+      <div class="location-modal-map">
+        <i class="fa-regular fa-map fa-xl"></i>
+      </div>
     </BaseModal>
 
     <BaseModal
@@ -194,7 +221,7 @@
           class="material-input"
         />
         <button
-          class="delete-button"
+          class="delete-button danger"
           :disabled="deleteConfirmation !== user?.email"
           @click="handleDeleteAccount"
         >
@@ -221,14 +248,18 @@
           <button
             v-for="option in radiusOptions"
             :key="option.value"
+            class="outline"
             :class="{ active: tempRadius === option.value }"
             @click="selectRadius(option.value)"
           >
             {{ option.label }}
           </button>
         </div>
-        <div class="modal-actions">
-          <button class="cancel-btn" @click="isRadiusModalOpen = false">
+        <div class="radius-modal-actions">
+          <button
+            class="cancel-btn secondary"
+            @click="isRadiusModalOpen = false"
+          >
             {{ $t('common.cancel') }}
           </button>
           <button class="confirm-btn" @click="saveDefaultRadius">
@@ -275,7 +306,6 @@ const { showToast } = useToast();
 const selectedLocation = useState('selectedLocation');
 const localePath = useLocalePath();
 
-// Refs
 const fileInput = ref<HTMLInputElement | null>(null);
 const isNameModalOpen = ref(false);
 const isLocationModalOpen = ref(false);
@@ -293,6 +323,52 @@ const isRadiusModalOpen = ref(false);
 
 const selectRadius = (value) => {
   tempRadius.value = value;
+};
+
+const {
+  isAvailable: pushAvailable,
+  hasPermission: pushEnabled,
+  requestNotificationPermission: requestPushPermission,
+} = usePushNotifications();
+
+const {
+  isAvailable: localAvailable,
+  hasPermission: localEnabled,
+  requestNotificationPermission: requestLocalPermission,
+} = useLocalNotifications();
+
+// Unified notification handling for settings
+const notificationsAvailable = computed(
+  () => pushAvailable.value || localAvailable.value
+);
+const notificationsEnabled = computed(
+  () => pushEnabled.value || localEnabled.value
+);
+
+// Handle notification permission request
+const handleNotificationPermission = async () => {
+  let success = false;
+
+  try {
+    // Try to enable both types if available
+    if (localAvailable.value) {
+      success = (await requestLocalPermission()) || success;
+    }
+
+    if (pushAvailable.value) {
+      success = (await requestPushPermission()) || success;
+    }
+
+    showToast(
+      success
+        ? t('settings.notifications.enableSuccess')
+        : t('settings.notifications.enableError'),
+      success ? 'success' : 'error'
+    );
+  } catch (error) {
+    messageLogger('Error requesting notification permissions:', error);
+    showToast(t('settings.notifications.enableError'), 'error');
+  }
 };
 
 const saveDefaultRadius = async () => {
@@ -775,6 +851,15 @@ watchEffect(async () => {
   }
 }
 
+.location-modal-map {
+  color: var(--color-gray);
+  width: 100%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .modal-form {
   display: flex;
   flex-direction: column;
@@ -806,24 +891,8 @@ watchEffect(async () => {
   }
 
   .delete-button {
-    background-color: var(--color-red);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 0.75rem 1.5rem;
     margin-top: 1rem;
-    cursor: pointer;
     width: 100%;
-    transition: opacity 0.2s;
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    &:not(:disabled):hover {
-      opacity: 0.9;
-    }
   }
 }
 
@@ -861,58 +930,16 @@ watchEffect(async () => {
   }
 
   button {
-    color: var(--color-black);
-    cursor: pointer;
-    background-color: transparent;
-    border: 1px solid var(--color-gray-light);
-    border-radius: 10px;
-    padding: 12px;
-    transition: all 0.2s ease;
-    font-size: 14px;
-
-    &:hover {
-      background-color: var(--color-gray-light);
-    }
-
     &.active {
-      background-color: var(--color-blue);
-      color: var(--color-white);
-      border-color: var(--color-blue);
+      background-color: var(--color-green);
     }
   }
 }
 
-.modal-actions {
+.radius-modal-actions {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px;
-
-  button {
-    flex: 1;
-    padding: 12px;
-    border-radius: 10px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-  }
-
-  .cancel-btn {
-    background-color: var(--color-gray-light);
-    color: var(--color-black);
-
-    &:hover {
-      background-color: var(--color-gray);
-    }
-  }
-
-  .confirm-btn {
-    background-color: var(--color-green);
-    color: var(--color-white);
-
-    &:hover {
-      background-color: var(--color-green-light);
-    }
-  }
 }
 
 .hidden {

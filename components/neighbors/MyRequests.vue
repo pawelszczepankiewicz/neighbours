@@ -48,7 +48,9 @@
       v-else-if="card?.status === 'finished' && !localCard.myRequests.accepted"
       class="request-card"
     >
-      <h3>{{ $t('myRequests.userNotResponded') }}</h3>
+      <h3 style="text-align: center">
+        {{ $t('myRequests.userNotResponded') }}
+      </h3>
     </div>
 
     <!-- Cancel Modal -->

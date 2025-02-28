@@ -7,45 +7,50 @@ import messageLogger from '~/utils/messageLogger';
 export function useLocalNotifications() {
   const router = useRouter();
   const notificationsReady = ref(false);
+  const hasPermission = ref(false);
+  const isAvailable = ref(Capacitor.isNativePlatform());
   const { t } = useI18n();
   const localePath = useLocalePath();
 
   const setupChannels = async () => {
+    if (!isAvailable.value) return;
+
     if (Capacitor.getPlatform() === 'android') {
-      // Optionally check if channels exist first
-      const channels = await LocalNotifications.listChannels();
+      try {
+        // Optionally check if channels exist first
+        const channels = await LocalNotifications.listChannels();
 
-      // Only create if it doesn't exist
-      if (!channels.channels.find((c) => c.id === 'chat_messages')) {
-        await LocalNotifications.createChannel({
-          id: 'chat_messages',
-          name: 'Chat Messages',
-          importance: 4,
-          vibration: true,
-        });
-      }
+        // Only create if it doesn't exist
+        if (!channels.channels.find((c) => c.id === 'chat_messages')) {
+          await LocalNotifications.createChannel({
+            id: 'chat_messages',
+            name: 'Chat Messages',
+            importance: 4,
+            vibration: true,
+          });
+        }
 
-      if (!channels.channels.find((c) => c.id === 'join_requests')) {
-        await LocalNotifications.createChannel({
-          id: 'join_requests',
-          name: 'Join Requests',
-          importance: 4,
-          vibration: true,
-        });
+        if (!channels.channels.find((c) => c.id === 'join_requests')) {
+          await LocalNotifications.createChannel({
+            id: 'join_requests',
+            name: 'Join Requests',
+            importance: 4,
+            vibration: true,
+          });
+        }
+      } catch (error) {
+        messageLogger('Error setting up notification channels:', error);
       }
     }
   };
+
+  // Initialize without requesting permissions
   const initializeLocalNotifications = async () => {
+    if (!isAvailable.value) {
+      return;
+    }
+
     try {
-      // Request permissions
-      const permissionStatus = await LocalNotifications.requestPermissions();
-
-      if (permissionStatus.display === 'granted') {
-        notificationsReady.value = true;
-      }
-
-      await setupChannels();
-
       // Set up listener for notification clicks
       LocalNotifications.addListener(
         'localNotificationActionPerformed',
@@ -65,15 +70,55 @@ export function useLocalNotifications() {
           }
         }
       );
+
+      // Set up channels (this doesn't require permissions)
+      await setupChannels();
+
+      // Check existing permission
+      await checkPermissionStatus();
     } catch (error) {
       messageLogger('Error initializing local notifications:', error);
     }
   };
 
+  // Request permissions (should be called from a user interaction)
+  const requestNotificationPermission = async () => {
+    if (!isAvailable.value) {
+      return false;
+    }
+
+    try {
+      // Request permissions
+      const permissionStatus = await LocalNotifications.requestPermissions();
+      hasPermission.value = permissionStatus.display === 'granted';
+      notificationsReady.value = hasPermission.value;
+      return hasPermission.value;
+    } catch (error) {
+      messageLogger('Error requesting notification permissions:', error);
+      return false;
+    }
+  };
+
+  // Check if we already have permission
+  const checkPermissionStatus = async () => {
+    if (!isAvailable.value) {
+      return false;
+    }
+
+    try {
+      const status = await LocalNotifications.checkPermissions();
+      hasPermission.value = status.display === 'granted';
+      notificationsReady.value = hasPermission.value;
+      return hasPermission.value;
+    } catch (error) {
+      messageLogger('Error checking notification permissions:', error);
+      return false;
+    }
+  };
+
   // Function to show a notification
   const showNotification = async (title, body, type, extraData = {}) => {
-    if (!notificationsReady.value) {
-      messageLogger('Local notifications not ready');
+    if (!notificationsReady.value || !isAvailable.value) {
       return;
     }
 
@@ -125,7 +170,9 @@ export function useLocalNotifications() {
   });
 
   const cleanup = () => {
-    LocalNotifications.removeAllListeners();
+    if (isAvailable.value) {
+      LocalNotifications.removeAllListeners();
+    }
   };
 
   onUnmounted(() => {
@@ -134,8 +181,12 @@ export function useLocalNotifications() {
 
   return {
     notificationsReady,
+    isAvailable,
+    hasPermission,
     showNotification,
     showChatMessageNotification,
     showJoinRequestNotification,
+    requestNotificationPermission,
+    checkPermissionStatus,
   };
 }

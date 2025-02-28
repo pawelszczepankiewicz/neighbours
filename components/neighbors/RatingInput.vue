@@ -1,5 +1,12 @@
 <template>
   <div class="rating-input">
+    <p v-if="!currentRating">
+      <span
+        v-for="star in 5"
+        :key="`current-${star}`"
+        :class="'fa-regular fa-star'"
+      ></span>
+    </p>
     <p v-if="currentRating" class="current-rating-comment">
       <span
         v-for="star in 5"
