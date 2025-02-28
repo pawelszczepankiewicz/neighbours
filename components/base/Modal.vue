@@ -15,13 +15,13 @@
         }"
       >
         <div class="modal-title-close">
-          <h2 class="modal-title">{{ title }}</h2>
+          <h3 class="modal-title">{{ title }}</h3>
           <button
             class="modal-close"
             aria-label="Close modal"
             @click="handleClose"
           >
-            <span class="fa-solid fa-xmark fa-sm"></span>
+            <i class="fa-regular fa-circle-xmark fa-xl"></i>
           </button>
         </div>
         <div class="modal-content">
@@ -84,6 +84,7 @@ $modal-padding: 1rem;
     position: fixed;
     inset: 0;
     background-color: $backdrop-color;
+    backdrop-filter: blur(2px);
   }
 
   &-container {
@@ -93,31 +94,33 @@ $modal-padding: 1rem;
     border-radius: 10px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     overflow: auto;
-    padding: $modal-padding;
+    padding: 10px;
     display: flex; // Add this
     flex-direction: column; // Add this
   }
 
   &-title-close {
     display: flex;
+    align-items: center;
+    background-color: var(--color-gray-light);
+    border-radius: 5px;
+    padding: 0 10px;
   }
 
   &-title {
     overflow: hidden;
-    flex-grow: 1;
   }
 
   &-close {
     color: var(--color-black);
-    font-size: 2rem;
     transition: color $animation-duration ease;
     background-color: transparent;
     border: none;
     text-align: right;
-    padding: 0;
-    min-width: 25px;
-    width: 25px;
-    align-self: flex-start;
+    width: 30px;
+    max-width: 30px;
+    margin-left: auto;
+    margin-right: 5px;
   }
 
   &-content {

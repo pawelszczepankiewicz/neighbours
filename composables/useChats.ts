@@ -185,7 +185,7 @@ export const useChats = () => {
   }
 
   onMounted(() => {
-    if (user.value?.uid) {
+    if (user.value?.uid && !unsubscribe) {
       initializeChats(user.value.uid);
     }
   });

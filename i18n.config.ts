@@ -50,7 +50,7 @@ export default defineI18nConfig(() => ({
         apply: 'Apply',
       },
       myRequests: {
-        title: 'My Requests',
+        title: 'My requests',
         requestStatus: 'Request status',
         noRequests: "You haven't sent any requests yet",
         fetchError: 'Failed to fetch requests',
