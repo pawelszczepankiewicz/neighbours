@@ -9,8 +9,8 @@ export function useLocalNotifications() {
   const notificationsReady = ref(false);
   const hasPermission = ref(false);
   const isAvailable = ref(Capacitor.isNativePlatform());
-  const { t } = useI18n();
   const localePath = useLocalePath();
+  const listenersRegistered = ref(false);
 
   const setupChannels = async () => {
     if (!isAvailable.value) return;
@@ -46,7 +46,7 @@ export function useLocalNotifications() {
 
   // Initialize without requesting permissions
   const initializeLocalNotifications = async () => {
-    if (!isAvailable.value) {
+    if (!isAvailable.value || listenersRegistered.value) {
       return;
     }
 
@@ -70,6 +70,8 @@ export function useLocalNotifications() {
           }
         }
       );
+
+      listenersRegistered.value = true;
 
       // Set up channels (this doesn't require permissions)
       await setupChannels();
@@ -149,9 +151,9 @@ export function useLocalNotifications() {
 
   // Specific function for join request notifications
   const showJoinRequestNotification = async (userName, offerId, offerTitle) => {
+    const { t } = useI18n();
     const title = t('notifications.joinRequest.title');
     const body = t('notifications.joinRequest.body', { userName, offerTitle });
-
     await showNotification(title, body, 'join_request', { offerId });
   };
 
@@ -166,12 +168,15 @@ export function useLocalNotifications() {
   };
 
   onMounted(() => {
-    initializeLocalNotifications();
+    if (isAvailable.value && !listenersRegistered.value) {
+      initializeLocalNotifications();
+    }
   });
 
   const cleanup = () => {
-    if (isAvailable.value) {
+    if (isAvailable.value && listenersRegistered.value) {
       LocalNotifications.removeAllListeners();
+      listenersRegistered.value = false;
     }
   };
 

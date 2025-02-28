@@ -275,6 +275,7 @@ export default defineI18nConfig(() => ({
         noComments: 'No comments',
       },
       radius: {
+        title: 'Radius',
         display: {
           infinity: '🌍',
           km: '{value} km',
@@ -860,6 +861,7 @@ export default defineI18nConfig(() => ({
         noComments: 'Brak komentarzy',
       },
       radius: {
+        title: 'Promień',
         display: {
           infinity: '🌍',
           km: '{value} km',

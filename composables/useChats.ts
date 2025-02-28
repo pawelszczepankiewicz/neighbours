@@ -17,6 +17,10 @@ export const useChats = () => {
   const chats = ref({});
   const messages = ref({});
   const loading = ref(true);
+
+  // Initialize a Set to track recently notified messages to prevent duplicates
+  const recentlyNotifiedMessages = new Set();
+
   let unsubscribe = null;
   let chatUnsubscribe = null;
 
@@ -62,7 +66,13 @@ export const useChats = () => {
           // Check if this is a new message (within the last 5 seconds)
           const isNewMessage = Date.now() - lastMessage.timestamp < 5000;
 
-          if (isNewMessage && document.visibilityState !== 'visible') {
+          // Add a deduplication check using a Set or ref to track recently notified messages
+          if (
+            isNewMessage &&
+            document.visibilityState !== 'visible' &&
+            !recentlyNotifiedMessages.has(lastMessage.id)
+          ) {
+            recentlyNotifiedMessages.add(lastMessage.id);
             showChatMessageNotification(
               recipientName || 'New message',
               lastMessage.text,
@@ -71,6 +81,11 @@ export const useChats = () => {
                 (key) => messages[key] === lastMessage
               ) || ''
             );
+
+            // Remove from set after a while to avoid memory leaks
+            setTimeout(() => {
+              recentlyNotifiedMessages.delete(lastMessage.id);
+            }, 10000);
           }
         }
 

@@ -2,7 +2,11 @@
   <div>
     <div class="radius" @click="isModalOpen = true">{{ displayRadius }}</div>
     <Teleport to="body">
-      <BaseModal v-model="isModalOpen" title="Set radius" set-yinset-auto>
+      <BaseModal
+        v-model="isModalOpen"
+        :title="t('radius.title')"
+        set-yinset-auto
+      >
         <div class="radius-container">
           <div class="radius-options">
             <button
@@ -60,7 +64,6 @@ const handleRadiusSelect = (value: number) => {
 
 .radius-container {
   box-sizing: border-box;
-  overflow: hidden; // Hide scrollbar when not needed
 }
 
 .radius-options {

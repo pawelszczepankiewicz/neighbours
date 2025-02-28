@@ -12,7 +12,7 @@ export default defineNuxtPlugin(() => {
       // For Android, ensure status bar is visible and has a contrasting background
       if (Capacitor.getPlatform() === 'android') {
         // Set a background color for the status bar (slightly different from white)
-        StatusBar.setBackgroundColor({ color: '#f8f8f8' });
+        StatusBar.setBackgroundColor({ color: '#2d2d2d' });
 
         // Make sure it's visible (not translucent)
         StatusBar.setOverlaysWebView({ overlay: false });

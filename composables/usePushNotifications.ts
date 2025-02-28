@@ -1,9 +1,4 @@
 import { ref, onMounted } from 'vue';
-import type {
-  Token,
-  PushNotificationSchema,
-  ActionPerformed,
-} from '@capacitor/push-notifications';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { Capacitor } from '@capacitor/core';
 import messageLogger from '~/utils/messageLogger';
@@ -12,41 +7,49 @@ export function usePushNotifications() {
   const pushToken = ref<string | null>(null);
   const isAvailable = ref(Capacitor.isNativePlatform());
   const hasPermission = ref(false);
+  const listenersRegistered = ref(false);
 
   // Initialize push notification listeners but don't request permission yet
   const initializePushNotifications = async () => {
-    // Skip completely on web platforms
-    if (!isAvailable.value) {
-      messageLogger('Push notifications not available on web', '');
+    if (!isAvailable.value || listenersRegistered.value) {
       return;
     }
 
     try {
       // Set up listeners
-      PushNotifications.addListener('registration', (token: Token) => {
-        messageLogger('Push registration success, token: ' + token.value);
+      PushNotifications.addListener('registration', (token) => {
+        messageLogger('Push registration success, token: ' + token.value, '');
         pushToken.value = token.value;
       });
 
       PushNotifications.addListener('registrationError', (error) => {
-        messageLogger('Error on registration: ' + JSON.stringify(error));
+        messageLogger('Error on registration: ', JSON.stringify(error));
       });
 
       PushNotifications.addListener(
         'pushNotificationReceived',
-        (notification: PushNotificationSchema) => {
-          messageLogger('Push received: ' + JSON.stringify(notification));
+        (notification) => {
+          messageLogger(
+            'Push notification received: ',
+            JSON.stringify(notification)
+          );
         }
       );
 
       PushNotifications.addListener(
         'pushNotificationActionPerformed',
-        (notification: ActionPerformed) => {
+        (notification) => {
           messageLogger(
-            'Push action performed: ' + JSON.stringify(notification)
+            'Push action performed: ',
+            JSON.stringify(notification)
           );
         }
       );
+
+      listenersRegistered.value = true;
+
+      // Check existing permission status
+      await checkPermissionStatus();
     } catch (error) {
       messageLogger(
         'Error initializing push notifications',
@@ -100,9 +103,15 @@ export function usePushNotifications() {
   };
 
   onMounted(() => {
-    if (isAvailable.value) {
+    if (isAvailable.value && !listenersRegistered.value) {
       initializePushNotifications();
-      checkPermissionStatus();
+    }
+  });
+
+  onUnmounted(() => {
+    if (isAvailable.value && listenersRegistered.value) {
+      PushNotifications.removeAllListeners();
+      listenersRegistered.value = false;
     }
   });
 
