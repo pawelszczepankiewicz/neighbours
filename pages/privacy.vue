@@ -1,184 +1,274 @@
 <template>
   <div class="privacy-policy container mx-auto px-4 py-8">
     <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">1. Wstęp</h2>
+      <h2 class="text-2xl font-semibold mb-4">1. Introduction</h2>
       <p class="mb-4">
-        1.1. Niniejsza Polityka Prywatności określa zasady przetwarzania danych
-        osobowych użytkowników Aplikacji „FindMyBuddy" (dalej „Aplikacja") oraz
-        informuje o prawach przysługujących użytkownikowi w związku z
-        przetwarzaniem jego danych osobowych.
+        1.1. This Privacy Policy outlines how we process personal data of users
+        of the "Neighbours" application (hereinafter "App") and informs you
+        about your rights regarding the processing of your personal data.
       </p>
       <p class="mb-4">
-        1.2. Administrator danych osobowych: [Nazwa firmy], z siedzibą pod
-        adresem [adres firmy], jest administratorem danych osobowych
-        użytkowników Aplikacji.
+        1.2. Data Controller: [Company Name], with headquarters at [Company
+        Address], is the controller of personal data of App users.
       </p>
     </section>
 
     <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">2. Rodzaje danych osobowych</h2>
+      <h2 class="text-2xl font-semibold mb-4">2. Types of Personal Data</h2>
       <p class="mb-4">
-        2.1. W ramach korzystania z Aplikacji przetwarzamy następujące dane
-        osobowe użytkowników:
+        2.1. While using the App, we process the following personal data of
+        users:
       </p>
       <ul class="list-disc list-inside mb-4">
-        <li>Imię i nazwisko</li>
-        <li>Adres e-mail</li>
-        <li>Numer telefonu (jeśli użytkownik zdecyduje się podać)</li>
-        <li>Lokalizacja</li>
-        <li>Preferencje dotyczące aktywności</li>
-        <li>Zdjęcia</li>
+        <li>Full name and username</li>
+        <li>Email address</li>
+        <li>Profile picture</li>
+        <li>Location data</li>
+        <li>Activity preferences and interests</li>
+        <li>Chat messages and communications with other users</li>
+        <li>Information about created and joined activities</li>
+        <li>Ratings and feedback provided to other users</li>
+        <li>Friend connections</li>
+        <li>Device information and app usage data</li>
         <li>
-          Inne dane, które użytkownik udostępnia w trakcie rejestracji lub
-          korzystania z Aplikacji
+          Other information you choose to provide when registering or using the
+          App
         </li>
       </ul>
     </section>
 
     <section class="mb-6">
       <h2 class="text-2xl font-semibold mb-4">
-        3. Cele przetwarzania danych osobowych
+        3. Purposes of Data Processing
       </h2>
       <p class="mb-4">
-        3.1. Dane osobowe użytkowników są przetwarzane w następujących celach:
+        3.1. Users' personal data is processed for the following purposes:
+      </p>
+      <ul class="list-disc list-inside mb-4">
+        <li>Providing App services, including finding activity partners</li>
+        <li>Creating and managing user accounts</li>
+        <li>Enabling communication between users through the chat feature</li>
+        <li>
+          Displaying offers and activities based on location and preferences
+        </li>
+        <li>Managing friend connections and social interactions</li>
+        <li>Processing activity join requests and notifications</li>
+        <li>Providing user ratings and feedback systems</li>
+        <li>Personalizing user experience and recommendations</li>
+        <li>Statistical analysis and improving App quality</li>
+        <li>
+          Sending information about updates and new features (with user consent)
+        </li>
+        <li>Ensuring App security and preventing abuse</li>
+        <li>Fulfilling legal obligations</li>
+      </ul>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-semibold mb-4">4. Legal Basis for Processing</h2>
+      <p class="mb-4">
+        4.1. The processing of personal data is based on the following legal
+        grounds:
       </p>
       <ul class="list-disc list-inside mb-4">
         <li>
-          Świadczenie usług Aplikacji, w tym wyszukiwanie partnerów do
-          aktywności
-        </li>
-        <li>Utrzymywanie i zarządzanie kontem użytkownika</li>
-        <li>Personalizacja oferty i rekomendacji w Aplikacji</li>
-        <li>Analiza statystyczna i poprawa jakości Aplikacji</li>
-        <li>
-          Przesyłanie informacji o aktualizacjach i nowych funkcjach Aplikacji
-          (jeśli użytkownik wyraził na to zgodę)
+          User consent (Art. 6(1)(a) GDPR) – for processing data for purposes
+          such as personalization of content and location-based services
         </li>
         <li>
-          Realizacja obowiązków prawnych, np. w przypadku wystąpienia
-          konieczności zabezpieczenia danych
+          Performance of a contract (Art. 6(1)(b) GDPR) – for providing App
+          services
+        </li>
+        <li>
+          Legitimate interest of the controller (Art. 6(1)(f) GDPR) – for
+          ensuring App security, preventing abuse, and improving service quality
         </li>
       </ul>
     </section>
 
     <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">
-        4. Podstawy prawne przetwarzania danych
-      </h2>
+      <h2 class="text-2xl font-semibold mb-4">5. Location Data</h2>
       <p class="mb-4">
-        4.1. Przetwarzanie danych osobowych odbywa się na podstawie
-        następujących podstaw prawnych:
+        5.1. The App collects and processes your location data to:
       </p>
       <ul class="list-disc list-inside mb-4">
+        <li>Show activities and users near your location</li>
+        <li>Calculate distances between you and activities</li>
+        <li>Provide location-based search and filtering</li>
+        <li>Save your default location preferences</li>
+      </ul>
+      <p class="mb-4">
+        5.2. You can control location permissions through your device settings.
+        Note that limiting location access may affect some App functionalities.
+      </p>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-semibold mb-4">
+        6. Recipients of Personal Data
+      </h2>
+      <p class="mb-4">6.1. Users' personal data may be shared with:</p>
+      <ul class="list-disc list-inside mb-4">
         <li>
-          Zgoda użytkownika (art. 6 ust. 1 lit. a RODO) – w przypadku
-          przetwarzania danych w celu realizacji funkcji Aplikacji, takich jak
-          personalizacja treści
+          Other App users (limited to information you choose to share in your
+          profile, created offers, and communications)
         </li>
         <li>
-          Wykonanie umowy (art. 6 ust. 1 lit. b RODO) – w przypadku świadczenia
-          usług Aplikacji
+          Service providers processing data on behalf of the controller, such as
+          IT services, analytics, hosting providers, etc.
         </li>
         <li>
-          Prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO)
-          – np. w celu zapewnienia bezpieczeństwa Aplikacji i ochrony przed
-          nadużyciami
+          Firebase and Google services used for app functionality, analytics,
+          and hosting
+        </li>
+        <li>
+          Law enforcement or other institutions if required by applicable law
         </li>
       </ul>
     </section>
 
     <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">5. Odbiorcy danych osobowych</h2>
-      <p class="mb-4">5.1. Dane osobowe użytkowników mogą być udostępniane:</p>
+      <h2 class="text-2xl font-semibold mb-4">7. Storage of Personal Data</h2>
+      <p class="mb-4">
+        7.1. Users' personal data is stored for the period necessary to provide
+        App services or until withdrawal of consent, if data is processed based
+        on consent.
+      </p>
+      <p class="mb-4">
+        7.2. When a user deletes their account, their personal data will be:
+      </p>
       <ul class="list-disc list-inside mb-4">
+        <li>Deleted completely, or</li>
+        <li>Anonymized for statistical purposes, or</li>
         <li>
-          Podmiotom przetwarzającym dane na zlecenie administratora, takim jak
-          dostawcy usług IT, usługi analityczne, hostingu, itp.
-        </li>
-        <li>
-          Organom ścigania lub innym instytucjom, jeśli jest to wymagane na mocy
-          obowiązujących przepisów prawa
+          Retained only if required by law or for legitimate business purposes
+          (e.g., for security, fraud prevention, or dispute resolution)
         </li>
       </ul>
     </section>
 
     <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">
-        6. Przechowywanie danych osobowych
-      </h2>
-      <p class="mb-4">
-        6.1. Dane osobowe użytkowników są przechowywane przez okres niezbędny do
-        realizacji usług Aplikacji lub do momentu wycofania zgody przez
-        użytkownika, jeśli dane przetwarzane są na podstawie zgody.
-      </p>
-    </section>
-
-    <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">7. Prawa użytkownika</h2>
-      <p class="mb-4">7.1. Użytkownik ma prawo do:</p>
+      <h2 class="text-2xl font-semibold mb-4">8. User Rights</h2>
+      <p class="mb-4">8.1. Users have the right to:</p>
       <ul class="list-disc list-inside mb-4">
-        <li>Dostępu do swoich danych osobowych</li>
-        <li>Sprostowania swoich danych osobowych</li>
-        <li>Usunięcia swoich danych osobowych (prawo do bycia zapomnianym)</li>
-        <li>Ograniczenia przetwarzania danych</li>
-        <li>Przenoszenia danych</li>
-        <li>Wniesienia sprzeciwu wobec przetwarzania danych osobowych</li>
+        <li>Access their personal data</li>
+        <li>Rectify their personal data</li>
+        <li>Delete their personal data (right to be forgotten)</li>
+        <li>Restrict processing of their data</li>
+        <li>Data portability</li>
+        <li>Object to the processing of personal data</li>
         <li>
-          Wycofania zgody na przetwarzanie danych osobowych (jeśli przetwarzanie
-          odbywa się na podstawie zgody)
+          Withdraw consent for data processing (if processing is based on
+          consent)
         </li>
       </ul>
       <p class="mb-4">
-        7.2. Aby skorzystać z powyższych praw, użytkownik może skontaktować się
-        z administratorem za pośrednictwem opcji kontaktowych dostępnych w
-        Aplikacji.
+        8.2. To exercise these rights, users can contact the controller through
+        the contact options available in the App or via the settings menu in the
+        App.
       </p>
     </section>
 
     <section class="mb-6">
       <h2 class="text-2xl font-semibold mb-4">
-        8. Przekazywanie danych poza UE
+        9. Data Transfer Outside the EU
       </h2>
       <p class="mb-4">
-        8.1. Dane osobowe użytkowników mogą być przekazywane do państw spoza
-        Unii Europejskiej w celu świadczenia usług związanych z działaniem
-        Aplikacji, jednak administrator zapewnia odpowiedni poziom ochrony
-        danych zgodnie z RODO.
+        9.1. Users' personal data may be transferred to countries outside the
+        European Union for purposes related to App operations, but the
+        controller ensures an adequate level of data protection in accordance
+        with GDPR requirements.
+      </p>
+      <p class="mb-4">
+        9.2. When using services such as Firebase, data may be stored on servers
+        located in various regions. We ensure that appropriate safeguards are in
+        place for such transfers.
       </p>
     </section>
 
     <section class="mb-6">
       <h2 class="text-2xl font-semibold mb-4">
-        9. Zabezpieczenie danych osobowych
+        10. Cookies and Similar Technologies
       </h2>
       <p class="mb-4">
-        9.1. Administrator podejmuje odpowiednie środki techniczne i
-        organizacyjne, aby zapewnić bezpieczeństwo danych osobowych
-        użytkowników, w tym ochronę przed nieautoryzowanym dostępem, utratą czy
-        usunięciem.
+        10.1. The App may use cookies and similar technologies to remember user
+        preferences, analyze usage patterns, and improve overall user
+        experience.
+      </p>
+      <p class="mb-4">
+        10.2. For more information about cookies used, please refer to our
+        Cookies Policy.
+      </p>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-semibold mb-4">11. Data Security</h2>
+      <p class="mb-4">
+        11.1. The controller implements appropriate technical and organizational
+        measures to ensure the security of users' personal data, including
+        protection against unauthorized access, loss, or deletion.
+      </p>
+      <p class="mb-4">
+        11.2. We use industry-standard security protocols and data encryption to
+        protect information transmitted through the App.
+      </p>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-semibold mb-4">12. Notifications</h2>
+      <p class="mb-4">12.1. The App sends notifications regarding:</p>
+      <ul class="list-disc list-inside mb-4">
+        <li>Chat messages and communication from other users</li>
+        <li>Activity join requests</li>
+        <li>Accepted join requests</li>
+        <li>Friend requests and connections</li>
+        <li>App updates and new features</li>
+      </ul>
+      <p class="mb-4">
+        12.2. You can manage notification settings through your device settings
+        or within the App.
+      </p>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-semibold mb-4">13. Children's Privacy</h2>
+      <p class="mb-4">
+        13.1. The App is intended for users who are at least 18 years old. We do
+        not knowingly collect personal data from individuals under 18 years of
+        age.
+      </p>
+      <p class="mb-4">
+        13.2. If we discover that we have collected personal data from a child
+        under 18, we will take steps to delete this information as quickly as
+        possible.
       </p>
     </section>
 
     <section class="mb-6">
       <h2 class="text-2xl font-semibold mb-4">
-        10. Zmiany w Polityce Prywatności
+        14. Changes to the Privacy Policy
       </h2>
       <p class="mb-4">
-        10.1. Administrator zastrzega sobie prawo do zmiany niniejszej Polityki
-        Prywatności w dowolnym momencie. Zmiany będą publikowane w Aplikacji i
-        wchodzą w życie z dniem ich publikacji.
+        14.1. The controller reserves the right to modify this Privacy Policy at
+        any time. Changes will be published in the App and take effect on the
+        date of publication.
+      </p>
+      <p class="mb-4">
+        14.2. Users will be notified of significant changes to the Privacy
+        Policy through the App.
       </p>
     </section>
 
     <section class="mb-6">
-      <h2 class="text-2xl font-semibold mb-4">11. Kontakt</h2>
+      <h2 class="text-2xl font-semibold mb-4">15. Contact</h2>
       <p class="mb-4">
-        11.1. W przypadku pytań dotyczących Polityki Prywatności lub
-        przetwarzania danych osobowych użytkownicy mogą skontaktować się z
-        administratorem Aplikacji za pośrednictwem opcji kontaktowych dostępnych
-        w Aplikacji.
+        15.1. If you have any questions about this Privacy Policy or the
+        processing of personal data, you can contact the App controller through
+        the contact options available in the App or at [contact email].
       </p>
     </section>
+
+    <p class="text-sm text-gray-600 mt-8">Last updated: March 1, 2025</p>
   </div>
 </template>
 
