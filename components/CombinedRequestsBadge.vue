@@ -17,10 +17,13 @@ const props = defineProps({
 });
 
 const { pendingRequestsCount, pendingRequests } = usePendingRequests();
-const { showJoinRequestNotification } = useLocalNotifications();
-const { acceptedRequestsCount } = useAcceptedRequests();
+const { acceptedRequestsCount, acceptedRequests } = useAcceptedRequests();
+const { showJoinRequestNotification, showNotification } =
+  useLocalNotifications();
+const { t } = useI18n();
 
-const previousCount = ref(0);
+const previousPendingCount = ref(0);
+const previousAcceptedCount = ref(0);
 const isInitialized = ref(false);
 
 // Calculate the total count of both request types
@@ -36,10 +39,12 @@ const displayCount = computed(() => {
 });
 
 onMounted(() => {
-  previousCount.value = pendingRequestsCount.value;
+  previousPendingCount.value = pendingRequestsCount.value;
+  previousAcceptedCount.value = acceptedRequestsCount.value;
   isInitialized.value = true;
 });
 
+// Watch for changes in pending requests
 watch(
   () => pendingRequestsCount.value,
   async (newCount, oldCount) => {
@@ -69,7 +74,36 @@ watch(
     }
 
     // Update the previous count for next comparison
-    previousCount.value = newCount;
+    previousPendingCount.value = newCount;
+  }
+);
+
+// Watch for changes in accepted requests
+watch(
+  () => acceptedRequestsCount.value,
+  async (newCount, oldCount) => {
+    // Only show notifications if initialized and count increased
+    if (isInitialized.value && newCount > oldCount && oldCount >= 0) {
+      // Find the most recent accepted request
+      if (acceptedRequests.value && acceptedRequests.value.length > 0) {
+        // Sort by acceptance time to get the most recent one
+        const sortedRequests = [...acceptedRequests.value].sort(
+          (a, b) => (b.acceptedAt || 0) - (a.acceptedAt || 0)
+        );
+
+        const latestRequest = sortedRequests[0];
+        const offerTitle = latestRequest.offerTitle || 'an activity';
+        const offerId = latestRequest.offerId;
+
+        // Show notification that your request was accepted
+        const title = t('notifications.requestAccepted.title');
+        const body = t('notifications.requestAccepted.body', { offerTitle });
+        await showNotification(title, body, 'request_accepted', { offerId });
+      }
+    }
+
+    // Update previous count for next comparison
+    previousAcceptedCount.value = newCount;
   }
 );
 </script>

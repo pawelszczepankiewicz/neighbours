@@ -21,6 +21,10 @@ export default defineI18nConfig(() => ({
           title: 'New join request',
           body: '{userName} wants to join your offer: {offerTitle}',
         },
+        requestAccepted: {
+          title: 'Request accepted',
+          body: 'Your request to join {offerTitle} has been accepted!',
+        },
       },
       pullToRefresh: {
         refreshing: 'Refreshing...',
@@ -605,6 +609,10 @@ export default defineI18nConfig(() => ({
         joinRequest: {
           title: 'Nowa prośba o dołączenie',
           body: '{userName} chce dołączyć do Twojej oferty: {offerTitle}',
+        },
+        requestAccepted: {
+          title: 'Prośba zaakceptowana',
+          body: 'Twoja prośba o dołączenie do {offerTitle} została zaakceptowana!',
         },
       },
       pullToRefresh: {

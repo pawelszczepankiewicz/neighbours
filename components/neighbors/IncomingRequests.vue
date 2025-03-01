@@ -274,7 +274,13 @@ const acceptRequest = async (offerId: string, request: Request) => {
     if (offerDoc.exists()) {
       const currentRequests = offerDoc.data().requests || [];
       const updatedRequests = currentRequests.map((r: Request) =>
-        r.userId === request.userId ? { ...r, accepted: true } : r
+        r.userId === request.userId
+          ? {
+              ...r,
+              accepted: true,
+              acceptedAt: Date.now(), // Add timestamp when request is accepted
+            }
+          : r
       );
 
       await updateDoc(offerRef, { requests: updatedRequests });

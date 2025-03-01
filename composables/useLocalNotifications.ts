@@ -66,7 +66,7 @@ export function useLocalNotifications() {
             if (extraData.type === 'chat_message' && extraData.chatId) {
               router.push(localePath(`/chat`));
             } else if (extraData.type === 'join_request' && extraData.offerId) {
-              router.push(localePath(`/offers`));
+              router.push(localePath(`/my-offers`));
             }
           }
         }
