@@ -29,7 +29,10 @@ export const useFavorites = () => {
             query(offersRef, where('__name__', 'in', favoriteIds)),
             (snapshot) => {
               myFavourites.value = snapshot.docs
-                .filter((doc) => !doc.data().archived) // Filter out archived offers in memory
+                .filter(
+                  (doc) =>
+                    !doc.data().archived && doc.data().status !== 'finished'
+                ) // Filter out archived offers in memory
                 .map((doc) => ({
                   ...doc.data(),
                   id: doc.id,

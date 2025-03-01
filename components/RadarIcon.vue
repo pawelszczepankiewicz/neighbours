@@ -196,3 +196,10 @@
     <circle cx="200" cy="200" r="3" fill="black" />
   </svg>
 </template>
+
+<style scoped>
+svg {
+  width: 200px;
+  height: 200px;
+}
+</style>

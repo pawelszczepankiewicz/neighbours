@@ -8,25 +8,28 @@ import {
 } from 'firebase/database';
 import { useLocalNotifications } from './useLocalNotifications';
 
+// Create a singleton instance to prevent multiple instantiations
+let initialized = false;
+const globalRecentlyNotifiedMessages = new Set();
+
+// Shared state across all composable instances
+const sharedState = {
+  chats: ref({}),
+  messages: ref({}),
+  loading: ref(true),
+  unsubscribe: null,
+  chatUnsubscribe: null,
+};
+
 export const useChats = () => {
   const { $realtimedb } = useNuxtApp();
   const { user } = useAuth();
   const selectedChatId = useState('selectedChatId', () => null);
   const { showChatMessageNotification } = useLocalNotifications();
 
-  const chats = ref({});
-  const messages = ref({});
-  const loading = ref(true);
-
-  // Initialize a Set to track recently notified messages to prevent duplicates
-  const recentlyNotifiedMessages = new Set();
-
-  let unsubscribe = null;
-  let chatUnsubscribe = null;
-
   const messagesList = computed(() =>
-    messages.value
-      ? Object.entries(messages.value).map(([id, msg]) => ({
+    sharedState.messages.value
+      ? Object.entries(sharedState.messages.value).map(([id, msg]) => ({
           ...msg,
           id,
         }))
@@ -39,18 +42,39 @@ export const useChats = () => {
     )
   );
 
+  // Use a message ID generator to create consistent IDs for deduplication
+  const generateMessageId = (chatId, message) => {
+    return `${chatId}-${message.userId}-${message.timestamp}`;
+  };
+
   function initializeChats(userId) {
+    // If already initialized with the same user, don't initialize again
+    if (initialized && sharedState.unsubscribe) {
+      return;
+    }
+
+    initialized = true;
     const chatsRef = dbRef($realtimedb, `messages/${userId}`);
 
-    unsubscribe = onValue(chatsRef, (snapshot) => {
+    // Clean up any existing subscription first
+    if (sharedState.unsubscribe) {
+      sharedState.unsubscribe();
+      sharedState.unsubscribe = null;
+    }
+
+    sharedState.unsubscribe = onValue(chatsRef, (snapshot) => {
       const chatsData = snapshot.val() || {};
       const updatedChats = {};
 
       Object.entries(chatsData).forEach(([chatId, messages]) => {
         const messagesArray = Object.values(messages);
+
+        // Sort to find the last message
         const lastMessage = messagesArray.sort(
           (a, b) => (b.timestamp || 0) - (a.timestamp || 0)
         )[0];
+
+        if (!lastMessage) return;
 
         const otherUserMessages = messagesArray.filter(
           (msg) => msg.userId === chatId
@@ -62,51 +86,65 @@ export const useChats = () => {
           lastMessage?.timestamp > (lastMessage?.readAt || 0) &&
           chatId !== selectedChatId.value;
 
-        if (isUnread && lastMessage) {
-          // Check if this is a new message (within the last 5 seconds)
-          const isNewMessage = Date.now() - lastMessage.timestamp < 5000;
-
-          // Add a deduplication check using a Set or ref to track recently notified messages
-          if (
-            isNewMessage &&
-            document.visibilityState !== 'visible' &&
-            !recentlyNotifiedMessages.has(lastMessage.id)
-          ) {
-            recentlyNotifiedMessages.add(lastMessage.id);
-            showChatMessageNotification(
-              recipientName || 'New message',
-              lastMessage.text,
-              chatId,
-              Object.keys(messages).find(
-                (key) => messages[key] === lastMessage
-              ) || ''
-            );
-
-            // Remove from set after a while to avoid memory leaks
-            setTimeout(() => {
-              recentlyNotifiedMessages.delete(lastMessage.id);
-            }, 10000);
-          }
-        }
-
+        // Store in updatedChats
         updatedChats[chatId] = {
           lastMessage,
           isUnread,
           recipientName,
         };
+
+        // Handle notification logic only for unread messages from the other user
+        if (isUnread && lastMessage?.userId !== user.value?.uid) {
+          // Create a unique ID for this message
+          const messageKey =
+            Object.keys(messages).find(
+              (key) => messages[key] === lastMessage
+            ) || '';
+          const messageId = generateMessageId(chatId, lastMessage);
+
+          // Check if this is a recent message (within the last 10 seconds)
+          const isRecentMessage = Date.now() - lastMessage.timestamp < 10000;
+
+          // Only show notification if:
+          // 1. It's a recent message
+          // 2. App is not in foreground (document is not visible)
+          // 3. We haven't already notified about this message
+          if (
+            isRecentMessage &&
+            document.visibilityState !== 'visible' &&
+            !globalRecentlyNotifiedMessages.has(messageId)
+          ) {
+            // Add to our deduplication set
+            globalRecentlyNotifiedMessages.add(messageId);
+
+            // Show the notification
+            showChatMessageNotification(
+              recipientName || 'New message',
+              lastMessage.text,
+              chatId,
+              messageKey
+            );
+
+            // Clean up the set after a while to prevent memory leaks
+            setTimeout(() => {
+              globalRecentlyNotifiedMessages.delete(messageId);
+            }, 30000); // Longer timeout to ensure we catch all instances
+          }
+        }
       });
 
-      chats.value = updatedChats;
-      loading.value = false;
+      // Update shared state
+      sharedState.chats.value = updatedChats;
+      sharedState.loading.value = false;
     });
   }
 
   async function initializeChat(receiverId) {
     if (!user.value?.uid || !receiverId) return;
 
-    if (chatUnsubscribe) {
-      chatUnsubscribe();
-      messages.value = {};
+    if (sharedState.chatUnsubscribe) {
+      sharedState.chatUnsubscribe();
+      sharedState.messages.value = {};
     }
 
     const chatPath = `messages/${user.value.uid}/${receiverId}`;
@@ -114,14 +152,13 @@ export const useChats = () => {
 
     try {
       const snapshot = await get(messagesRef);
-      messages.value = snapshot.val() || {};
+      sharedState.messages.value = snapshot.val() || {};
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Error initializing chat:', error);
+      messageLogger('Error initializing chat:', error);
     }
 
-    chatUnsubscribe = onValue(messagesRef, (snapshot) => {
-      messages.value = snapshot.val() || {};
+    sharedState.chatUnsubscribe = onValue(messagesRef, (snapshot) => {
+      sharedState.messages.value = snapshot.val() || {};
     });
   }
 
@@ -150,8 +187,7 @@ export const useChats = () => {
         push(receiverRef, messageData),
       ]);
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Error sending message:', error);
+      messageLogger('Error sending message:', error);
     }
   }
 
@@ -185,23 +221,38 @@ export const useChats = () => {
   }
 
   onMounted(() => {
-    if (user.value?.uid && !unsubscribe) {
+    if (user.value?.uid) {
       initializeChats(user.value.uid);
     }
   });
 
   onUnmounted(() => {
-    if (unsubscribe) unsubscribe();
-    if (chatUnsubscribe) chatUnsubscribe();
+    // We don't unsubscribe on unmount to maintain the chat state
+    // Only unsubscribe when the app is closing or changing users
   });
 
+  // Clean up function to be called when app unmounts or user changes
+  const cleanup = () => {
+    if (sharedState.unsubscribe) {
+      sharedState.unsubscribe();
+      sharedState.unsubscribe = null;
+    }
+    if (sharedState.chatUnsubscribe) {
+      sharedState.chatUnsubscribe();
+      sharedState.chatUnsubscribe = null;
+    }
+    initialized = false;
+    globalRecentlyNotifiedMessages.clear();
+  };
+
   return {
-    chats,
+    chats: sharedState.chats,
     messages: sortedMessages,
-    loading,
+    loading: sharedState.loading,
     formatTime,
     markAsRead,
     initializeChat,
     sendMessage,
+    cleanup,
   };
 };

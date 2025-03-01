@@ -193,7 +193,6 @@
 
 <script setup lang="ts">
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { useLocalNotifications } from '~/composables/useLocalNotifications';
 
 const props = defineProps({
   card: {
@@ -211,7 +210,6 @@ const emit = defineEmits(['update:offer']);
 const { $firestore } = useNuxtApp();
 const { t } = useI18n();
 const { showToast } = useToast();
-const { showJoinRequestNotification } = useLocalNotifications();
 
 // Refs
 const previousRequestsCount = ref(0);
@@ -367,33 +365,6 @@ const confirmRemoveRequest = async () => {
     selectedRequest.value = null;
   }
 };
-
-watch(
-  () => getPendingRequests(props.card).length,
-  (newCount, oldCount) => {
-    // Only notify if there are new requests and it's not the initial load
-    if (newCount > oldCount && previousRequestsCount.value > 0) {
-      // Find the new request(s)
-      const pendingRequests = getPendingRequests(props.card);
-      pendingRequests.slice(-(newCount - oldCount)).forEach(async (request) => {
-        // Fetch user profile if not already loaded
-        if (!userProfiles.value[request.userId]) {
-          await fetchUserProfile(request.userId);
-        }
-
-        // Send notification
-        const userName =
-          userProfiles.value[request.userId]?.userName || 'Someone';
-        showJoinRequestNotification(
-          userName,
-          props.card.id,
-          props.card.title || 'your offer'
-        );
-      });
-    }
-    previousRequestsCount.value = newCount;
-  }
-);
 
 // Initialize previousRequestsCount after initial data load
 onMounted(() => {

@@ -497,10 +497,6 @@ const toggleMode = () => {
     margin: 10px 0 10px 0;
     color: var(--color-white);
     transition: background-color 0.3s ease;
-
-    &:hover:not(:disabled) {
-      background-color: var(--color-green-light);
-    }
   }
 
   &__error {

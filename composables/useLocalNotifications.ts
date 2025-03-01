@@ -11,6 +11,7 @@ export function useLocalNotifications() {
   const isAvailable = ref(Capacitor.isNativePlatform());
   const localePath = useLocalePath();
   const listenersRegistered = ref(false);
+  const { t } = useI18n();
 
   const setupChannels = async () => {
     if (!isAvailable.value) return;
@@ -151,7 +152,6 @@ export function useLocalNotifications() {
 
   // Specific function for join request notifications
   const showJoinRequestNotification = async (userName, offerId, offerTitle) => {
-    const { t } = useI18n();
     const title = t('notifications.joinRequest.title');
     const body = t('notifications.joinRequest.body', { userName, offerTitle });
     await showNotification(title, body, 'join_request', { offerId });

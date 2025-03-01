@@ -18,6 +18,7 @@ const { user } = useAuth();
 const { showToast } = useToast();
 const selectedLocation = useState('selectedLocation');
 const radius = useState('radius', () => 200);
+const { cleanup } = useChats();
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { myFavourites } = useFavorites(); // Initialized favorites globally (should me moved to plugin)
@@ -47,5 +48,9 @@ watchEffect(async () => {
   } catch (error) {
     showToast('Failed to fetch default location', 'error');
   }
+});
+
+onBeforeUnmount(() => {
+  cleanup();
 });
 </script>

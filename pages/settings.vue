@@ -110,12 +110,15 @@
             <i class="fas fa-circle-notch" />
             <div class="item-text">
               <h3>{{ $t('settings.menu.defaultRadius') }}</h3>
-              <p>
+              <p v-if="tempRadius">
                 {{
-                  defaultRadius === Infinity
+                  tempRadius === Infinity
                     ? $t('radius.display.infinity')
-                    : $t('radius.display.km', { value: defaultRadius })
+                    : $t('radius.display.km', { value: tempRadius })
                 }}
+              </p>
+              <p v-else>
+                {{ $t('settings.menu.radiusNotSet') }}
               </p>
             </div>
           </div>
@@ -315,10 +318,10 @@ const newDisplayName = ref('');
 const deleteConfirmation = ref('');
 const isUploading = ref(false);
 const { radiusOptions } = useOfferConstants();
-const defaultRadius = useState('radius');
+const currentRadius = useState('radius');
 const { t } = useI18n();
 
-const tempRadius = ref(defaultRadius.value || 200);
+const tempRadius = ref(200);
 const isRadiusModalOpen = ref(false);
 
 const selectRadius = (value) => {
@@ -381,7 +384,7 @@ const saveDefaultRadius = async () => {
       { defaultRadius: tempRadius.value },
       { merge: true }
     );
-    defaultRadius.value = tempRadius.value;
+    currentRadius.value = tempRadius.value;
     isRadiusModalOpen.value = false;
     showToast(t('settings.notifications.radius.success'), 'success');
   } catch (error) {
@@ -665,7 +668,7 @@ watchEffect(async () => {
     if (userDoc.exists()) {
       const userData = userDoc.data();
       defaultLocation.value = userData.defaultLocation ?? null;
-      defaultRadius.value = userData.defaultRadius ?? 200;
+      tempRadius.value = userData.defaultRadius ?? null;
 
       if (userData.nameChangeLimits) {
         if (!userData.nameChangeLimits.nextReset) {

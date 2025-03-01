@@ -50,7 +50,7 @@ const toastIconClasses = {
 
 .toast-container {
   position: fixed;
-  bottom: 60px;
+  bottom: 100px;
   left: 50%;
   transform: translateX(-50%);
   width: 80%;

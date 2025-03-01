@@ -6,6 +6,7 @@ export const usePendingRequests = () => {
     'pendingRequestsCount',
     () => 0
   );
+  const pendingRequests = useState('pendingRequests', () => []);
   const isLoading = ref(false);
   const { $firestore } = useNuxtApp();
   const { user } = useAuth();
@@ -30,24 +31,37 @@ export const usePendingRequests = () => {
       q,
       (snapshot) => {
         let count = 0;
+        const allPendingRequests = [];
 
         // Count all pending (not accepted) requests across all user's offers
         // Skip offers with status "finished"
         snapshot.docs.forEach((doc) => {
           const offerData = doc.data();
+          const offerId = doc.id;
 
           // Skip counting if the offer is finished
           if (offerData.status === 'finished') {
             return;
           }
 
-          const pendingRequests =
+          const pendingRequestsList =
             offerData.requests?.filter((request) => !request.accepted) || [];
 
-          count += pendingRequests.length;
+          // Add offer details to each request
+          pendingRequestsList.forEach((request) => {
+            allPendingRequests.push({
+              ...request,
+              offerId,
+              offerTitle: offerData.title || '',
+              // Add any other offer details you might need
+            });
+          });
+
+          count += pendingRequestsList.length;
         });
 
         pendingRequestsCount.value = count;
+        pendingRequests.value = allPendingRequests;
         isLoading.value = false;
       },
       (error) => {
@@ -71,6 +85,7 @@ export const usePendingRequests = () => {
       initializePendingRequestsListener();
     } else {
       pendingRequestsCount.value = 0;
+      pendingRequests.value = [];
     }
   });
 
@@ -79,6 +94,7 @@ export const usePendingRequests = () => {
 
   return {
     pendingRequestsCount,
+    pendingRequests,
     isLoading,
     cleanup,
   };

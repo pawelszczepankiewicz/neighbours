@@ -64,7 +64,7 @@
             {{ $t('offer.modal.buttons.back') }}
           </button>
           <button
-            class="confirm-btn danger"
+            class="danger"
             :disabled="isSubmitting"
             @click="confirmCancelRequest"
           >

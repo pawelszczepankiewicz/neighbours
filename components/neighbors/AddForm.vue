@@ -157,15 +157,15 @@
 <script setup lang="ts">
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 
+const { t } = useI18n();
 const { user } = useAuth();
-const router = useRouter();
 const { showToast } = useToast();
 const { categories, durations, participants } = useOfferConstants();
 const localePath = useLocalePath();
-const isSubmitting = ref(false);
-const { t } = useI18n();
+const router = useRouter();
 
-const MAX_OFFERS = 3;
+const MAX_OFFERS = 5;
+const isSubmitting = ref(false);
 const userOffersCount = ref(0);
 const isLoading = ref(false);
 
@@ -202,7 +202,8 @@ const checkUserOffersCount = async () => {
   const q = query(
     offersRef,
     where('userId', '==', user.value.uid),
-    where('archived', '==', false)
+    where('archived', '==', false),
+    where('status', '!=', 'finished')
   );
 
   const querySnapshot = await getDocs(q);

@@ -104,7 +104,7 @@ $modal-padding: 1rem;
     align-items: center;
     background-color: var(--color-gray-light);
     border-radius: 5px;
-    padding: 0 10px;
+    padding: 10px;
   }
 
   &-title {
@@ -119,8 +119,9 @@ $modal-padding: 1rem;
     text-align: right;
     width: 30px;
     max-width: 30px;
+    height: 30px;
     margin-left: auto;
-    margin-right: 5px;
+    padding: 0;
   }
 
   &-content {

@@ -123,6 +123,7 @@ button {
 
   &.danger {
     background-color: var(--color-red);
+    color: var(--color-white);
 
     &:hover:not(:disabled) {
       background-color: var(--color-red);

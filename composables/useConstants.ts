@@ -6,77 +6,54 @@ export const useOfferConstants = () => {
 
   const categories = [
     {
-      key: 'skillExchange',
-      value: t('categories.skillExchange'),
-      icon: 'fa-solid fa-arrows-rotate',
-      style:
-        'linear-gradient(225deg, rgba(255, 94, 98, 0.5) 0%, rgba(255, 153, 102, 0) 30%, rgba(255, 153, 102, 0) 100%)',
-    },
-    {
-      key: 'communitySupport',
-      value: t('categories.communitySupport'),
-      icon: 'fa-solid fa-hands-holding-circle',
-      style:
-        'linear-gradient(225deg, rgba(47, 128, 237, 0.5) 0%, rgba(86, 204, 242, 0) 30%, rgba(86, 204, 242, 0) 100%)',
-    },
-    {
       key: 'socialActivities',
       value: t('categories.socialActivities'),
       icon: 'fa-solid fa-users',
       style:
-        'linear-gradient(225deg, rgba(196, 113, 245,  0.5) 0%, rgba(250, 113, 205, 0) 30%, rgba(250, 113, 205, 0) 100%)',
+        'linear-gradient(225deg, rgba(196, 113, 245, 0.5) 0%, rgba(250, 113, 205, 0) 30%, rgba(250, 113, 205, 0) 100%)',
     },
     {
       key: 'educationMentoring',
       value: t('categories.educationMentoring'),
       icon: 'fa-solid fa-graduation-cap',
       style:
-        'linear-gradient(225deg, rgba(67, 233, 123,  0.5) 0%, rgba(56, 249, 215, 0) 30%, rgba(56, 249, 215, 0) 100%)',
+        'linear-gradient(225deg, rgba(67, 233, 123, 0.5) 0%, rgba(56, 249, 215, 0) 30%, rgba(56, 249, 215, 0) 100%)',
     },
     {
       key: 'healthWellness',
       value: t('categories.healthWellness'),
       icon: 'fa-solid fa-heart-pulse',
       style:
-        'linear-gradient(225deg, rgba(250, 112, 154,  0.5) 0%, rgba(254, 225, 64, 0) 30%, rgba(254, 225, 64, 0) 100%)',
+        'linear-gradient(225deg, rgba(250, 112, 154, 0.5) 0%, rgba(254, 225, 64, 0) 30%, rgba(254, 225, 64, 0) 100%)',
     },
     {
       key: 'creativeCollaboration',
       value: t('categories.creativeCollaboration'),
       icon: 'fa-solid fa-paintbrush',
       style:
-        'linear-gradient(225deg, rgba(255, 0, 153,  0.5) 0%, rgba(255, 107, 107, 0) 30%, rgba(255, 107, 107, 0) 100%)',
+        'linear-gradient(225deg, rgba(255, 0, 153, 0.5) 0%, rgba(255, 107, 107, 0) 30%, rgba(255, 107, 107, 0) 100%)',
     },
     {
       key: 'sportsRecreation',
       value: t('categories.sportsRecreation'),
       icon: 'fa-solid fa-baseball',
       style:
-        'linear-gradient(225deg, rgba(79, 172, 254,  0.5) 0%, rgba(0, 242, 254, 0) 30%, rgba(0, 242, 254, 0) 100%)',
+        'linear-gradient(225deg, rgba(79, 172, 254, 0.5) 0%, rgba(0, 242, 254, 0) 30%, rgba(0, 242, 254, 0) 100%)',
     },
     {
       key: 'professionalNetworking',
       value: t('categories.professionalNetworking'),
       icon: 'fa-solid fa-briefcase',
       style:
-        'linear-gradient(225deg, rgba(118, 75, 162,  0.5) 0%, rgba(102, 126, 234, 0) 30%, rgba(102, 126, 234, 0) 100%)',
-    },
-    {
-      key: 'culturalExchange',
-      value: t('categories.culturalExchange'),
-      icon: 'fa-solid fa-earth-americas',
-      style:
-        'linear-gradient(225deg, rgba(255, 154, 158,  0.5) 0%, rgba(250, 208, 196, 0) 30%, rgba(250, 208, 196, 0) 100%)',
+        'linear-gradient(225deg, rgba(118, 75, 162, 0.5) 0%, rgba(102, 126, 234, 0) 30%, rgba(102, 126, 234, 0) 100%)',
     },
     {
       key: 'volunteerOpportunities',
       value: t('categories.volunteerOpportunities'),
       icon: 'fa-solid fa-hand-holding-heart',
       style:
-        'linear-gradient(225deg, rgba(161, 140, 209,  0.5) 0%, rgba(251, 194, 235, 0) 30%, rgba(251, 194, 235, 0) 100%)',
+        'linear-gradient(225deg, rgba(161, 140, 209, 0.5) 0%, rgba(251, 194, 235, 0) 30%, rgba(251, 194, 235, 0) 100%)',
     },
-
-    // New categories
     {
       key: 'beerAndChill',
       value: t('categories.beerAndChill'),
@@ -99,15 +76,15 @@ export const useOfferConstants = () => {
         'linear-gradient(225deg, rgba(79, 172, 254, 0.5) 0%, rgba(0, 242, 254, 0) 30%, rgba(0, 242, 254, 0) 100%)',
     },
     {
-      key: 'boardGameNight',
-      value: t('categories.boardGameNight'),
+      key: 'boardGames',
+      value: t('categories.boardGames'),
       icon: 'fa-solid fa-dice',
       style:
         'linear-gradient(225deg, rgba(196, 113, 245, 0.5) 0%, rgba(250, 113, 205, 0) 30%, rgba(250, 113, 205, 0) 100%)',
     },
     {
-      key: 'sportWatching',
-      value: t('categories.sportWatching'),
+      key: 'sportsBar',
+      value: t('categories.sportsBar'),
       icon: 'fa-solid fa-football',
       style:
         'linear-gradient(225deg, rgba(67, 233, 123, 0.5) 0%, rgba(56, 249, 215, 0) 30%, rgba(56, 249, 215, 0) 100%)',
@@ -118,13 +95,6 @@ export const useOfferConstants = () => {
       icon: 'fa-solid fa-music',
       style:
         'linear-gradient(225deg, rgba(255, 0, 153, 0.5) 0%, rgba(255, 107, 107, 0) 30%, rgba(255, 107, 107, 0) 100%)',
-    },
-    {
-      key: 'cookingTogether',
-      value: t('categories.cookingTogether'),
-      icon: 'fa-solid fa-kitchen-set',
-      style:
-        'linear-gradient(225deg, rgba(118, 75, 162, 0.5) 0%, rgba(102, 126, 234, 0) 30%, rgba(102, 126, 234, 0) 100%)',
     },
     {
       key: 'wineAndCheese',
@@ -141,39 +111,11 @@ export const useOfferConstants = () => {
         'linear-gradient(225deg, rgba(47, 128, 237, 0.5) 0%, rgba(86, 204, 242, 0) 30%, rgba(86, 204, 242, 0) 100%)',
     },
     {
-      key: 'outdoorSports',
-      value: t('categories.outdoorSports'),
-      icon: 'fa-solid fa-person-running',
-      style:
-        'linear-gradient(225deg, rgba(161, 140, 209, 0.5) 0%, rgba(251, 194, 235, 0) 30%, rgba(251, 194, 235, 0) 100%)',
-    },
-    {
       key: 'runningClub',
       value: t('categories.runningClub'),
       icon: 'fa-solid fa-person-running',
       style:
         'linear-gradient(225deg, rgba(255, 94, 98, 0.5) 0%, rgba(255, 153, 102, 0) 30%, rgba(255, 153, 102, 0) 100%)',
-    },
-    {
-      key: 'volleyballMatch',
-      value: t('categories.volleyballMatch'),
-      icon: 'fa-solid fa-volleyball',
-      style:
-        'linear-gradient(225deg, rgba(255, 154, 158, 0.5) 0%, rgba(250, 208, 196, 0) 30%, rgba(250, 208, 196, 0) 100%)',
-    },
-    {
-      key: 'picnicInThePark',
-      value: t('categories.picnicInThePark'),
-      icon: 'fa-solid fa-tree',
-      style:
-        'linear-gradient(225deg, rgba(67, 233, 123, 0.5) 0%, rgba(56, 249, 215, 0) 30%, rgba(56, 249, 215, 0) 100%)',
-    },
-    {
-      key: 'networkingDrinks',
-      value: t('categories.networkingDrinks'),
-      icon: 'fa-solid fa-martini-glass',
-      style:
-        'linear-gradient(225deg, rgba(118, 75, 162, 0.5) 0%, rgba(102, 126, 234, 0) 30%, rgba(102, 126, 234, 0) 100%)',
     },
     {
       key: 'movieNight',
@@ -183,13 +125,6 @@ export const useOfferConstants = () => {
         'linear-gradient(225deg, rgba(79, 172, 254, 0.5) 0%, rgba(0, 242, 254, 0) 30%, rgba(0, 242, 254, 0) 100%)',
     },
     {
-      key: 'streetFoodTour',
-      value: t('categories.streetFoodTour'),
-      icon: 'fa-solid fa-burger',
-      style:
-        'linear-gradient(225deg, rgba(250, 112, 154, 0.5) 0%, rgba(254, 225, 64, 0) 30%, rgba(254, 225, 64, 0) 100%)',
-    },
-    {
       key: 'guitarJam',
       value: t('categories.guitarJam'),
       icon: 'fa-solid fa-guitar',
@@ -197,8 +132,8 @@ export const useOfferConstants = () => {
         'linear-gradient(225deg, rgba(255, 0, 153, 0.5) 0%, rgba(255, 107, 107, 0) 30%, rgba(255, 107, 107, 0) 100%)',
     },
     {
-      key: 'photographyWalk',
-      value: t('categories.photographyWalk'),
+      key: 'photography',
+      value: t('categories.photography'),
       icon: 'fa-solid fa-camera',
       style:
         'linear-gradient(225deg, rgba(196, 113, 245, 0.5) 0%, rgba(250, 113, 205, 0) 30%, rgba(250, 113, 205, 0) 100%)',

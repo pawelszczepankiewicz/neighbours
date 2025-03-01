@@ -55,7 +55,7 @@
       <div>
         <p class="category">
           {{
-            categories.find((cat) => cat.key === card.category).value ??
+            categories.find((cat) => cat.key === card.category)?.value ??
             'no category'
           }}
         </p>
@@ -77,10 +77,15 @@
         {{ getAcceptedRequestsCount() }}/{{ card.participants ?? 1 }}
       </p>
 
-      <div class="time-left">
-        {{ getTimeLeft() }}
+      <div class="duration-time">
+        <div class="duration">
+          {{ $t('offers.card.duration') }}:<br />{{ getDuration() }}
+        </div>
+
+        <div class="time-left">
+          {{ $t('offers.card.timeLeft') }}:<br />{{ getTimeLeft() }}
+        </div>
       </div>
-      <div class="time-left">{{ getDuration() }}</div>
 
       <NeighborsInteractions
         :user-id="card.userId"
@@ -233,11 +238,11 @@ const getTimeLeft = () => {
 
   // Format time left
   if (days > 0) {
-    return `${t('offers.card.timeLeft')}: ${t('time.days', days)} ${hours} h`;
+    return ` ${t('time.days', days)} ${hours} h`;
   } else if (hours > 0) {
-    return `${t('offers.card.timeLeft')}: ${t('time.hours', hours)} ${minutes} min`;
+    return ` ${t('time.hours', hours)} ${minutes} min`;
   } else {
-    return `${t('offers.card.timeLeft')}: ${minutes} min`;
+    return ` ${minutes} min`;
   }
 };
 
@@ -249,15 +254,15 @@ const getDuration = () => {
   }
 
   if (hours < 24) {
-    return `${t('offers.card.duration')}: ${t('time.hours', hours)}`;
+    return `${t('time.hours', hours)}`;
   } else {
     const days = Math.floor(hours / 24);
     const remainingHours = hours % 24;
 
     if (remainingHours === 0) {
-      return `${t('offers.card.duration')}: ${t('time.days', days)}`;
+      return `${t('time.days', days)}`;
     } else {
-      return `${t('offers.card.duration')}: ${t('time.days', days)} ${t('time.hours', remainingHours)}`;
+      return `${t('time.days', days)} ${t('time.hours', remainingHours)}`;
     }
   }
 };
@@ -386,13 +391,31 @@ watchEffect(() => {
   gap: 10px;
 }
 
-.time-left {
+.duration-time {
+  display: flex;
+}
+
+.duration {
   color: var(--color-gray);
   font-style: italic;
   font-size: 14px;
   font-weight: 600;
   display: flex;
   gap: 10px;
+  padding: 5px 0;
+}
+
+.time-left {
+  display: inline-block;
+  background-color: var(--color-blue-light);
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  padding: 5px 10px;
+  border-radius: 10px;
+  align-self: flex-end;
+  text-align: end;
+  margin-left: auto;
 }
 
 .category-corner {
