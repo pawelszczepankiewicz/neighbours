@@ -66,7 +66,7 @@
       </select>
     </div>
 
-    <div class="form-group">
+    <!-- <div class="form-group">
       <label>{{ $t('offers.edit.form.fields.date.label') }}</label>
       <div class="datetime-input-container">
         <input
@@ -88,7 +88,7 @@
       <p v-if="errors.dateError" class="error">
         {{ $t('offers.edit.form.fields.date.error') }}
       </p>
-    </div>
+    </div> -->
 
     <div class="form-group">
       <label for="duration">{{
@@ -183,10 +183,10 @@ const errors = ref({
   dateError: '',
 });
 
-const minDate = computed(() => {
-  const today = new Date();
-  return today.toISOString().split('T')[0];
-});
+// const minDate = computed(() => {
+//   const today = new Date();
+//   return today.toISOString().split('T')[0];
+// });
 
 const setOfferLocation = (location: IqLocation) => {
   formData.location = location;
@@ -203,7 +203,7 @@ const fetchOfferData = async () => {
       const data = docSnap.data();
 
       // Convert timestamp to date and time
-      const offerDate = new Date(data.date);
+      // const offerDate = new Date(data.date);
 
       // Update formData with existing values
       formData.title = data.title;
@@ -212,8 +212,8 @@ const fetchOfferData = async () => {
       formData.category = data.category;
       formData.duration = data.duration;
       formData.participants = data.participants;
-      formData.date = offerDate.toISOString().split('T')[0];
-      formData.time = offerDate.toISOString().split('T')[1].slice(0, 5);
+      // formData.date = offerDate.toISOString().split('T')[0];
+      // formData.time = offerDate.toISOString().split('T')[1].slice(0, 5);
     } else {
       showToast(t('offers.edit.notifications.notFound'), 'error');
       router.push(localePath('/my-offers'));
@@ -254,14 +254,14 @@ const handleSubmit = async () => {
   }
 
   // Combine date and time
-  const combinedDateTime = new Date(`${formData.date}T${formData.time}`);
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
+  // const combinedDateTime = new Date(`${formData.date}T${formData.time}`);
+  // const now = new Date();
+  // now.setHours(0, 0, 0, 0);
 
-  if (combinedDateTime < now) {
-    errors.value.dateError = t('offers.form.errors.date.past');
-    return;
-  }
+  // if (combinedDateTime < now) {
+  //   errors.value.dateError = t('offers.form.errors.date.past');
+  //   return;
+  // }
 
   try {
     const { $firestore } = useNuxtApp();
@@ -274,11 +274,11 @@ const handleSubmit = async () => {
       category: formData.category,
       duration: formData.duration,
       participants: formData.participants,
-      date: combinedDateTime.getTime(),
+      // date: combinedDateTime.getTime(),
       updatedAt: Date.now(),
     });
 
-    router.push(localePath(`/offer/${props.offerId}`));
+    router.push(localePath(`/my-offers`));
     showToast(t('offers.edit.notifications.updateSuccess'), 'success');
   } catch (error) {
     messageLogger('Error updating offer:', error);

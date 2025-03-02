@@ -325,6 +325,7 @@ export default defineI18nConfig(() => ({
           requestCanceled: 'Cancel request',
           cancelError: 'Failed to cancel request',
           alreadyRequested: 'You have already requested to join this offer',
+          someone: 'Someone',
         },
       },
       offers: {
@@ -911,6 +912,7 @@ export default defineI18nConfig(() => ({
           requestCanceled: 'Prośba została anulowana',
           cancelError: 'Nie udało się anulować prośby',
           alreadyRequested: 'Już wysłałeś prośbę o dołączenie do tej oferty',
+          someone: 'Ktoś',
         },
       },
       offers: {

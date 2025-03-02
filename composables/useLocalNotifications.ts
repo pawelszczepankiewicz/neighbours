@@ -65,8 +65,10 @@ export function useLocalNotifications() {
           if (extraData) {
             if (extraData.type === 'chat_message' && extraData.chatId) {
               router.push(localePath(`/chat`));
-            } else if (extraData.type === 'join_request' && extraData.offerId) {
+            } else if (extraData.type === 'join_requests') {
               router.push(localePath(`/my-offers`));
+            } else if (extraData.type === 'request_accepted') {
+              router.push(localePath(`/my-requests`));
             }
           }
         }
@@ -154,7 +156,7 @@ export function useLocalNotifications() {
   const showJoinRequestNotification = async (userName, offerId, offerTitle) => {
     const title = t('notifications.joinRequest.title');
     const body = t('notifications.joinRequest.body', { userName, offerTitle });
-    await showNotification(title, body, 'join_request', { offerId });
+    await showNotification(title, body, 'join_requests', { offerId });
   };
 
   // Specific function for chat notifications

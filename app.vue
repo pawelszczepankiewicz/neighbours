@@ -11,7 +11,8 @@
 </template>
 
 <script lang="ts" setup>
-import { doc, getDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, writeBatch } from 'firebase/firestore';
+import { welcomeCards } from './data/welcomeCards';
 
 const { $firestore } = useNuxtApp();
 const { user } = useAuth();
@@ -19,6 +20,7 @@ const { showToast } = useToast();
 const selectedLocation = useState('selectedLocation');
 const radius = useState('radius', () => 200);
 const { cleanup } = useChats();
+const { setLocale } = useI18n();
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { myFavourites } = useFavorites(); // Initialized favorites globally (should me moved to plugin)
@@ -43,6 +45,9 @@ watchEffect(async () => {
       if (userData.defaultRadius) {
         radius.value = userData.defaultRadius;
       }
+      if (userData.locale) {
+        setLocale(userData.locale);
+      }
     }
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
@@ -53,4 +58,30 @@ watchEffect(async () => {
 onBeforeUnmount(() => {
   cleanup();
 });
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const addWelcomeOffers = async () => {
+  try {
+    // Process in smaller batches to avoid Firestore limits
+    const batchSize = 20;
+
+    for (let i = 0; i < welcomeCards.length; i += batchSize) {
+      const batch = writeBatch($firestore);
+      const end = Math.min(i + batchSize, welcomeCards.length);
+
+      for (let j = i; j < end; j++) {
+        const offer = welcomeCards[j];
+        const newDocRef = doc(collection($firestore, 'offers'));
+        batch.set(newDocRef, offer);
+      }
+
+      await batch.commit();
+    }
+  } catch (error) {
+    messageLogger('Error adding welcome offers:', error);
+  }
+};
+
+// Uncomment the next line to run the function once
+// addWelcomeOffers();
 </script>

@@ -55,7 +55,6 @@ nav {
   position: fixed;
   inset: auto 0 0 0;
   border-top: 1px solid var(--color-gray-light);
-  border-bottom: 1px solid var(--color-gray-light);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   z-index: 1;

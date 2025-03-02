@@ -22,9 +22,8 @@ const { showJoinRequestNotification, showNotification } =
   useLocalNotifications();
 const { t } = useI18n();
 
-// Store processed notification IDs to prevent duplicates
-const processedPendingIds = ref(new Set());
-const processedAcceptedIds = ref(new Set());
+const previousPendingCount = ref(0);
+const previousAcceptedCount = ref(0);
 const isInitialized = ref(false);
 
 // Calculate the total count of both request types
@@ -39,130 +38,73 @@ const displayCount = computed(() => {
     : totalCount.value.toString();
 });
 
-// Create a fingerprint for a pending request to use as ID
-const getPendingRequestId = (request) => {
-  return `pending-${request.offerId}-${request.userId}-${request.requestedAt}`;
-};
-
-// Create a fingerprint for an accepted request to use as ID
-const getAcceptedRequestId = (request) => {
-  return `accepted-${request.offerId}-${request.userId}-${request.acceptedAt}`;
-};
-
-// Process pending requests and show notifications for new ones
-const processPendingRequests = async () => {
-  if (!pendingRequests.value || pendingRequests.value.length === 0) return;
-
-  // Only process if document is visible (app is in foreground)
-  if (document.visibilityState !== 'visible') return;
-
-  const newRequests = pendingRequests.value.filter((req) => {
-    // Check if this is a recent request (within the last minute)
-    const isRecentRequest = Date.now() - (req.requestedAt || 0) < 60000;
-    const requestId = getPendingRequestId(req);
-    return isRecentRequest && !processedPendingIds.value.has(requestId);
-  });
-
-  // Process any new requests
-  for (const request of newRequests) {
-    const requestId = getPendingRequestId(request);
-    const offerTitle = request.offerTitle || 'your offer';
-    const offerId = request.offerId;
-    const userName = request.userName || 'Someone';
-
-    // Add to processed set before showing notification to prevent race conditions
-    processedPendingIds.value.add(requestId);
-
-    // Show notification
-    await showJoinRequestNotification(userName, offerId, offerTitle);
-  }
-};
-
-// Process accepted requests and show notifications for new ones
-const processAcceptedRequests = async () => {
-  if (!acceptedRequests.value || acceptedRequests.value.length === 0) return;
-
-  // Only process if document is visible (app is in foreground)
-  if (document.visibilityState !== 'visible') return;
-
-  const newAcceptances = acceptedRequests.value.filter((req) => {
-    // Check if this is a recent acceptance (within the last minute)
-    const isRecent = Date.now() - (req.acceptedAt || 0) < 60000;
-    const requestId = getAcceptedRequestId(req);
-    return isRecent && !processedAcceptedIds.value.has(requestId);
-  });
-
-  // Process any new acceptances
-  for (const request of newAcceptances) {
-    const requestId = getAcceptedRequestId(request);
-    const offerTitle = request.offerTitle || 'an activity';
-    const offerId = request.offerId;
-
-    // Add to processed set before showing notification to prevent race conditions
-    processedAcceptedIds.value.add(requestId);
-
-    // Show notification
-    const title = t('notifications.requestAccepted.title');
-    const body = t('notifications.requestAccepted.body', { offerTitle });
-    await showNotification(title, body, 'request_accepted', { offerId });
-  }
-};
-
-// Handle visibility change (app becomes visible)
-const handleVisibilityChange = () => {
-  if (document.visibilityState === 'visible' && isInitialized.value) {
-    // Don't process notifications when the app first becomes visible
-    // This prevents notifications when just opening the app
-    return;
-  }
-};
-
-// Initial setup when component mounts
 onMounted(() => {
-  // Mark component as initialized
+  previousPendingCount.value = pendingRequestsCount.value;
+  previousAcceptedCount.value = acceptedRequestsCount.value;
   isInitialized.value = true;
-
-  // Add visibility change listener
-  document.addEventListener('visibilitychange', handleVisibilityChange);
-
-  // Initial processing of existing requests (without notifications)
-  if (pendingRequests.value) {
-    pendingRequests.value.forEach((req) => {
-      processedPendingIds.value.add(getPendingRequestId(req));
-    });
-  }
-
-  if (acceptedRequests.value) {
-    acceptedRequests.value.forEach((req) => {
-      processedAcceptedIds.value.add(getAcceptedRequestId(req));
-    });
-  }
-});
-
-onUnmounted(() => {
-  document.removeEventListener('visibilitychange', handleVisibilityChange);
 });
 
 // Watch for changes in pending requests
 watch(
-  pendingRequests,
-  async () => {
-    if (isInitialized.value) {
-      await processPendingRequests();
+  () => pendingRequestsCount.value,
+  async (newCount, oldCount) => {
+    // Only show notifications if:
+    // 1. Component is initialized (not the first render)
+    // 2. New count is greater than old count (new requests came in)
+    // 3. We're not in the initial load (previousCount has been set)
+    if (isInitialized.value && newCount > oldCount && oldCount >= 0) {
+      // Find the most recent pending request to get its details
+      if (pendingRequests.value && pendingRequests.value.length > 0) {
+        // Sort by requestedAt to get the most recent one
+        const sortedRequests = [...pendingRequests.value].sort(
+          (a, b) => (b.requestedAt || 0) - (a.requestedAt || 0)
+        );
+
+        const latestRequest = sortedRequests[0];
+        const offerTitle = latestRequest.offerTitle || '';
+        const offerId = latestRequest.offerId;
+        const userName = t('offer.notifications.someone');
+
+        // Show the notification with actual data
+        await showJoinRequestNotification(userName, offerId, offerTitle);
+      } else {
+        // Fallback if we can't find the specific request details
+        await showJoinRequestNotification('Someone', 'unknown', 'your offer');
+      }
     }
-  },
-  { deep: true }
+
+    // Update the previous count for next comparison
+    previousPendingCount.value = newCount;
+  }
 );
 
 // Watch for changes in accepted requests
 watch(
-  acceptedRequests,
-  async () => {
-    if (isInitialized.value) {
-      await processAcceptedRequests();
+  () => acceptedRequestsCount.value,
+  async (newCount, oldCount) => {
+    // Only show notifications if initialized and count increased
+    if (isInitialized.value && newCount > oldCount && oldCount >= 0) {
+      // Find the most recent accepted request
+      if (acceptedRequests.value && acceptedRequests.value.length > 0) {
+        // Sort by acceptance time to get the most recent one
+        const sortedRequests = [...acceptedRequests.value].sort(
+          (a, b) => (b.acceptedAt || 0) - (a.acceptedAt || 0)
+        );
+
+        const latestRequest = sortedRequests[0];
+        const offerTitle = latestRequest.offerTitle || 'an activity';
+        const offerId = latestRequest.offerId;
+
+        // Show notification that your request was accepted
+        const title = t('notifications.requestAccepted.title');
+        const body = t('notifications.requestAccepted.body', { offerTitle });
+        await showNotification(title, body, 'request_accepted', { offerId });
+      }
     }
-  },
-  { deep: true }
+
+    // Update previous count for next comparison
+    previousAcceptedCount.value = newCount;
+  }
 );
 </script>
 

@@ -7,7 +7,7 @@
         :key="lang.code"
         class="language-button"
         :class="{ active: locale === lang.code }"
-        @click="setLocale(lang.code)"
+        @click="setAndSaveLocale(lang.code)"
       >
         <span class="language-code">{{ lang.code }}</span>
       </button>
@@ -15,13 +15,38 @@
   </div>
 </template>
 
-<script setup>
+<script lang="ts" setup>
+import { doc, updateDoc } from 'firebase/firestore';
+
+const { $firestore } = useNuxtApp();
 const { setLocale, locale } = useI18n();
+const { user } = useAuth();
 
 const languages = [
   { code: 'en', name: 'English', flag: '🇬🇧' },
   { code: 'pl', name: 'Polski', flag: '🇵🇱' },
 ];
+
+// Function to save selected locale to user's Firebase document
+const saveUserLocale = async (newLocale) => {
+  if (user.value?.uid) {
+    try {
+      const userDocRef = doc($firestore, 'users', user.value.uid);
+      await updateDoc(userDocRef, {
+        locale: newLocale,
+        updatedAt: Date.now(),
+      });
+    } catch (error) {
+      messageLogger('Error saving user locale:', error);
+    }
+  }
+};
+
+// Custom locale setter that also saves to Firebase
+const setAndSaveLocale = (newLocale) => {
+  setLocale(newLocale);
+  saveUserLocale(newLocale);
+};
 </script>
 
 <style lang="scss" scoped>
