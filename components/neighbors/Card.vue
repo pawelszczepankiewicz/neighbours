@@ -52,6 +52,7 @@
           ></i>
         </h2>
       </div>
+
       <div>
         <p class="category">
           {{
@@ -60,30 +61,31 @@
           }}
         </p>
       </div>
-      <h4>{{ card.description }}</h4>
-      <div class="location">
-        <p>{{ card.location.address.name }}</p>
-        &#x2022;
-        <p>{{ distance ?? $t('offers.selectLocation') }}</p>
+      <h4 class="card-description">{{ card.description }}</h4>
+
+      <NeighborsMap :card="card" />
+
+      <div class="location-participants">
+        <div class="location tile">
+          <i class="fa-regular fa-map"></i>
+          <p>{{ card.location.address.name }}</p>
+          <!-- &#x2022;
+          <p>{{ distance ?? $t('offers.selectLocation') }}</p> -->
+        </div>
+        <div class="participants tile">
+          <i class="fa-regular fa-circle-user"></i>
+          <p>{{ getAcceptedRequestsCount() }}/{{ card.participants ?? 1 }}</p>
+        </div>
       </div>
-      <p
-        @click="
-          !$route.fullPath.includes('/offer/')
-            ? $router.push(localePath(`/offer/${card.id}`))
-            : ''
-        "
-      >
-        <span class="fa-solid fa-person"></span>
-        {{ getAcceptedRequestsCount() }}/{{ card.participants ?? 1 }}
-      </p>
 
       <div class="duration-time">
-        <div class="duration">
-          {{ $t('offers.card.duration') }}:<br />{{ getDuration() }}
+        <div class="time-left tile">
+          <i class="fa-regular fa-hourglass"></i>
+          <p>{{ $t('offers.card.timeLeft') }}:<br />{{ getTimeLeft() }}</p>
         </div>
-
-        <div class="time-left">
-          {{ $t('offers.card.timeLeft') }}:<br />{{ getTimeLeft() }}
+        <div class="duration tile">
+          <i class="fa-regular fa-clock"></i>
+          <p>{{ $t('offers.card.duration') }}:<br />{{ getDuration() }}</p>
         </div>
       </div>
 
@@ -143,7 +145,7 @@ const localePath = useLocalePath();
 
 const receiverId = useState('receiverId');
 const myFavourites = useState('myFavourites');
-const selectedLocation = useState('selectedLocation');
+// const selectedLocation = useState('selectedLocation');
 const { t } = useI18n();
 
 const currentCardId = ref(null);
@@ -152,24 +154,24 @@ const userProfile = ref(null);
 const isLoading = ref(true);
 const localCard = ref({ ...props.card });
 
-const distance = computed(() => {
-  if (
-    selectedLocation.value?.lat &&
-    selectedLocation.value?.lon &&
-    props.card.location.lat &&
-    props.card.location.lon
-  ) {
-    const dist = calculateDistance(
-      selectedLocation.value.lat,
-      selectedLocation.value.lon,
-      props.card.location.lat,
-      props.card.location.lon
-    );
+// const distance = computed(() => {
+//   if (
+//     selectedLocation.value?.lat &&
+//     selectedLocation.value?.lon &&
+//     props.card.location.lat &&
+//     props.card.location.lon
+//   ) {
+//     const dist = calculateDistance(
+//       selectedLocation.value.lat,
+//       selectedLocation.value.lon,
+//       props.card.location.lat,
+//       props.card.location.lon
+//     );
 
-    return dist === 0 ? t('common.nearby') : dist + ' km';
-  }
-  return null;
-});
+//     return dist === 0 ? t('common.nearby') : dist + ' km';
+//   }
+//   return null;
+// });
 
 const isInFavorites = computed(() => {
   return myFavourites.value.some((f) => f.id === props.card.id);
@@ -354,6 +356,10 @@ watchEffect(() => {
   }
 }
 
+.card-description {
+  font-weight: 600;
+}
+
 .user {
   display: flex;
   gap: 10px;
@@ -380,42 +386,51 @@ watchEffect(() => {
   font-size: 12px;
   font-weight: 600;
   padding: 5px 10px;
-  border-radius: 10px;
+  border-radius: 5px;
 }
 
-.location {
-  color: var(--color-gray);
-  font-style: italic;
-  font-size: 14px;
+.location-participants {
   display: flex;
   gap: 10px;
 }
 
 .duration-time {
   display: flex;
+  gap: 10px;
 }
 
-.duration {
-  color: var(--color-gray);
-  font-style: italic;
-  font-size: 14px;
-  font-weight: 600;
+.tile {
+  box-sizing: border-box;
   display: flex;
-  gap: 10px;
-  padding: 5px 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-black);
+  border-radius: 5px;
+  padding: 10px 5px;
+  font-size: 14px;
+  flex: 1 1 0px;
+  text-align: center;
+  gap: 5px;
+  min-height: 75px;
+  background-color: var(--color-blue-light);
+
+  i {
+    color: var(--color-blue);
+    font-size: 18px;
+  }
+}
+
+.location {
+}
+
+.participants {
 }
 
 .time-left {
-  display: inline-block;
-  background-color: var(--color-blue-light);
-  font-size: 14px;
-  font-weight: 600;
-  font-style: italic;
-  padding: 5px 10px;
-  border-radius: 10px;
-  align-self: flex-end;
-  text-align: end;
-  margin-left: auto;
+}
+
+.duration {
 }
 
 .category-corner {

@@ -3,7 +3,7 @@
     <div v-if="user" class="settings-card">
       <!-- Profile Section -->
       <section class="profile-section">
-        <div class="profile-image" @click="triggerFileInput">
+        <div class="profile-image" @click="showCropperModal = true">
           <img
             v-if="user.photoURL"
             :src="user.photoURL"
@@ -13,17 +13,8 @@
             <span class="fas fa-user fa-xl"></span>
           </div>
           <div class="image-overlay">
-            <i
-              :class="isUploading ? 'fas fa-spinner fa-spin' : 'fas fa-camera'"
-            />
+            <i class="fas fa-camera"></i>
           </div>
-          <input
-            ref="fileInput"
-            type="file"
-            accept="image/*"
-            class="hidden"
-            @change="handleImageChange"
-          />
         </div>
 
         <div class="user-info">
@@ -271,6 +262,23 @@
         </div>
       </div>
     </BaseModal>
+
+    <BaseModal
+      v-model="showCropperModal"
+      :title="
+        $t('settings.profile.updatePhoto') || $t('settings.profile.updatePhoto')
+      "
+      set-yinset-auto
+    >
+      <LoaderIcon v-if="isUploading" />
+      <ImageCropper
+        v-else
+        :preview-url="user?.photoURL || ''"
+        :aspect-ratio="1"
+        @crop-complete="handleCroppedImage"
+        @crop-cancel="closeCropperModal"
+      />
+    </BaseModal>
   </div>
 </template>
 
@@ -309,7 +317,6 @@ const { showToast } = useToast();
 const selectedLocation = useState('selectedLocation');
 const localePath = useLocalePath();
 
-const fileInput = ref<HTMLInputElement | null>(null);
 const isNameModalOpen = ref(false);
 const isLocationModalOpen = ref(false);
 const isLangModalOpen = ref(false);
@@ -321,6 +328,7 @@ const { radiusOptions } = useOfferConstants();
 const currentRadius = useState('radius');
 const { t } = useI18n();
 
+const showCropperModal = ref(false);
 const tempRadius = ref(200);
 const isRadiusModalOpen = ref(false);
 
@@ -484,7 +492,7 @@ const updateNameChangeLimits = async (
     nameChanges.value = updatedLimits;
   } catch (error) {
     messageLogger('Error updating name change limits:', error);
-    showToast('Failed to update name change limits', 'error');
+    showToast(t('settings.notifications.nameChangeLimits.error'), 'error');
   }
 };
 
@@ -503,26 +511,15 @@ const checkAndResetNameChanges = async () => {
   return false;
 };
 
-// Event Handlers
-const triggerFileInput = () => {
-  fileInput.value?.click();
-};
-
-const handleImageChange = async (event: Event) => {
-  const file = (event.target as HTMLInputElement).files?.[0];
-  if (!file || !user.value?.uid) return;
+// This will handle the cropped image when the user completes cropping
+const handleCroppedImage = async (croppedFile: File) => {
+  if (!user.value?.uid) return;
 
   try {
     isUploading.value = true;
-    const optimizedImageBlob = await optimizeImageSize(file, 500, 500);
-    const optimizedImageFile = new File([optimizedImageBlob], file.name, {
-      type: 'image/webp',
-      lastModified: Date.now(),
-    });
-
     const storage = getStorage();
     const imageRef = storageRef(storage, `users/${user.value.uid}/profile`);
-    const snapshot = await uploadBytes(imageRef, optimizedImageFile);
+    const snapshot = await uploadBytes(imageRef, croppedFile);
     const downloadURL = await getDownloadURL(snapshot.ref);
 
     // Update Firebase Auth profile
@@ -532,13 +529,21 @@ const handleImageChange = async (event: Event) => {
     await updateUserProfiles({ photoURL: downloadURL });
 
     user.value = { ...user.value, photoURL: downloadURL };
-    showToast('Profile picture updated successfully', 'success');
+    showToast(t('settings.notifications.profilePicture.success'), 'success');
+
+    // Close the modal
+    closeCropperModal();
   } catch (error) {
     messageLogger('Error updating profile image:', error);
-    showToast('Failed to update profile picture', 'error');
+    showToast(t('settings.notifications.profilePicture.error'), 'error');
   } finally {
     isUploading.value = false;
   }
+};
+
+// Close the cropper modal
+const closeCropperModal = () => {
+  showCropperModal.value = false;
 };
 
 const handleNameChange = async () => {
@@ -548,7 +553,7 @@ const handleNameChange = async () => {
     const wasReset = await checkAndResetNameChanges();
 
     if (!wasReset && nameChanges.value.count >= 2) {
-      showToast('Name change limit reached', 'error');
+      showToast(t('settings.notifications.displayName.limitReached'), 'error');
       return;
     }
 
@@ -572,10 +577,10 @@ const handleNameChange = async () => {
     isNameModalOpen.value = false;
     newDisplayName.value = '';
 
-    showToast('Display name updated successfully', 'success');
+    showToast(t('settings.notifications.displayName.success'), 'success');
   } catch (error) {
     messageLogger('Error updating display name:', error);
-    showToast('Failed to update display name', 'error');
+    showToast(t('settings.notifications.displayName.error'), 'error');
   }
 };
 
@@ -588,10 +593,10 @@ const handleLocationChange = async (location: { lat: number; lon: number }) => {
     defaultLocation.value = location;
     isLocationModalOpen.value = false;
     selectedLocation.value = location;
-    showToast('Default location updated', 'success');
+    showToast(t('settings.notifications.location.success'), 'success');
   } catch (error) {
     messageLogger('Error updating default location:', error);
-    showToast('Failed to update default location', 'error');
+    showToast(t('settings.notifications.location.error'), 'error');
   }
 };
 
@@ -601,7 +606,7 @@ const handleLogout = async () => {
     navigateTo('/login');
   } catch (error) {
     messageLogger('Error signing out:', error);
-    showToast('Failed to sign out', 'error');
+    showToast(t('settings.notifications.logout.error'), 'error');
   }
 };
 
@@ -721,13 +726,14 @@ watchEffect(async () => {
 }
 
 .profile-image {
+  position: relative;
   width: 100px;
   height: 100px;
   border-radius: 50%;
   border: 2px solid white;
   overflow: hidden;
-  position: relative;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
   img {
     width: 100%;
@@ -735,11 +741,11 @@ watchEffect(async () => {
     object-fit: cover;
   }
 
-  &-default {
+  .profile-image-default {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-gray-light);
+    background-color: var(--color-gray-light);
     color: var(--color-gray);
     height: 100%;
   }
@@ -752,16 +758,12 @@ watchEffect(async () => {
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: opacity 0.2s;
-    color: var(--color-white);
+    transition: opacity 0.3s ease;
+    color: white;
 
-    i {
-      font-size: 1.5rem;
+    &:hover {
+      opacity: 1;
     }
-  }
-
-  &:hover .image-overlay {
-    opacity: 1;
   }
 }
 

@@ -6,6 +6,7 @@
 </template>
 
 <script setup lang="ts">
+import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { usePendingRequests } from '~/composables/usePendingRequests';
 import { useAcceptedRequests } from '~/composables/useAcceptedRequests';
 
@@ -16,6 +17,7 @@ const props = defineProps({
   },
 });
 
+const { $firestore } = useNuxtApp();
 const { pendingRequestsCount, pendingRequests } = usePendingRequests();
 const { acceptedRequestsCount, acceptedRequests } = useAcceptedRequests();
 const { showJoinRequestNotification, showNotification } =
@@ -44,32 +46,67 @@ onMounted(() => {
   isInitialized.value = true;
 });
 
+// Update the notification flag in Firestore
+const markNotificationSent = async (offerId, requestUserId, field) => {
+  try {
+    const offerRef = doc($firestore, 'offers', offerId);
+    const offerDoc = await getDoc(offerRef);
+
+    if (offerDoc.exists()) {
+      const offerData = offerDoc.data();
+      const requests = offerData.requests || [];
+
+      // Find and update the specific request
+      const updatedRequests = requests.map((request) => {
+        if (request.userId === requestUserId) {
+          return { ...request, [field]: true };
+        }
+        return request;
+      });
+
+      // Update the document
+      await updateDoc(offerRef, { requests: updatedRequests });
+    }
+  } catch (error) {
+    messageLogger('Error updating notification status:', error);
+  }
+};
+
 // Watch for changes in pending requests
 watch(
   () => pendingRequestsCount.value,
   async (newCount, oldCount) => {
-    // Only show notifications if:
-    // 1. Component is initialized (not the first render)
-    // 2. New count is greater than old count (new requests came in)
-    // 3. We're not in the initial load (previousCount has been set)
+    // Only show notifications if initialized, count increased, and not the initial load
     if (isInitialized.value && newCount > oldCount && oldCount >= 0) {
-      // Find the most recent pending request to get its details
+      // Find unsent notifications
       if (pendingRequests.value && pendingRequests.value.length > 0) {
-        // Sort by requestedAt to get the most recent one
-        const sortedRequests = [...pendingRequests.value].sort(
-          (a, b) => (b.requestedAt || 0) - (a.requestedAt || 0)
+        // Get requests that haven't had notifications sent yet
+        const unnotifiedRequests = pendingRequests.value.filter(
+          (request) => !request.notificationToOwnerSent
         );
 
-        const latestRequest = sortedRequests[0];
-        const offerTitle = latestRequest.offerTitle || '';
-        const offerId = latestRequest.offerId;
-        const userName = t('offer.notifications.someone');
+        if (unnotifiedRequests.length > 0) {
+          // Sort by requestedAt to get the most recent one first
+          const sortedRequests = [...unnotifiedRequests].sort(
+            (a, b) => (b.requestedAt || 0) - (a.requestedAt || 0)
+          );
 
-        // Show the notification with actual data
-        await showJoinRequestNotification(userName, offerId, offerTitle);
-      } else {
-        // Fallback if we can't find the specific request details
-        await showJoinRequestNotification('Someone', 'unknown', 'your offer');
+          for (const request of sortedRequests) {
+            const offerTitle = request.offerTitle || '';
+            const offerId = request.offerId;
+            const userName = t('offer.notifications.someone');
+
+            // Show the notification
+            await showJoinRequestNotification(userName, offerId, offerTitle);
+
+            // Mark this notification as sent
+            await markNotificationSent(
+              offerId,
+              request.userId,
+              'notificationToOwnerSent'
+            );
+          }
+        }
       }
     }
 
@@ -84,21 +121,39 @@ watch(
   async (newCount, oldCount) => {
     // Only show notifications if initialized and count increased
     if (isInitialized.value && newCount > oldCount && oldCount >= 0) {
-      // Find the most recent accepted request
       if (acceptedRequests.value && acceptedRequests.value.length > 0) {
-        // Sort by acceptance time to get the most recent one
-        const sortedRequests = [...acceptedRequests.value].sort(
-          (a, b) => (b.acceptedAt || 0) - (a.acceptedAt || 0)
+        // Get requests that haven't had acceptance notifications sent yet
+        const unnotifiedAcceptances = acceptedRequests.value.filter(
+          (request) => !request.notificationIfAcceptedSent
         );
 
-        const latestRequest = sortedRequests[0];
-        const offerTitle = latestRequest.offerTitle || 'an activity';
-        const offerId = latestRequest.offerId;
+        if (unnotifiedAcceptances.length > 0) {
+          // Sort by acceptedAt to get the most recent ones first
+          const sortedRequests = [...unnotifiedAcceptances].sort(
+            (a, b) => (b.acceptedAt || 0) - (a.acceptedAt || 0)
+          );
 
-        // Show notification that your request was accepted
-        const title = t('notifications.requestAccepted.title');
-        const body = t('notifications.requestAccepted.body', { offerTitle });
-        await showNotification(title, body, 'request_accepted', { offerId });
+          for (const request of sortedRequests) {
+            const offerTitle = request.offerTitle || 'an activity';
+            const offerId = request.offerId;
+
+            // Show notification that the request was accepted
+            const title = t('notifications.requestAccepted.title');
+            const body = t('notifications.requestAccepted.body', {
+              offerTitle,
+            });
+            await showNotification(title, body, 'request_accepted', {
+              offerId,
+            });
+
+            // Mark this notification as sent
+            await markNotificationSent(
+              offerId,
+              request.userId,
+              'notificationIfAcceptedSent'
+            );
+          }
+        }
       }
     }
 

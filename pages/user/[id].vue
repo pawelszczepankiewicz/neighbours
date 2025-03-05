@@ -43,6 +43,7 @@
                 {{ $t('friends.actions.message') }}
               </button>
             </div>
+            <div v-else>{{ $t('user.profile.title') }}</div>
           </div>
         </div>
 

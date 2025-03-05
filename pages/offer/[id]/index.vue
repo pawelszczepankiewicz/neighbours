@@ -16,7 +16,7 @@
         }}
       </button>
       <ShareButton
-        title="Check out this awesome page!"
+        :title="$t('common.shareButton')"
         text="Share"
         class="share-button"
         :url="fullUrl"
@@ -140,6 +140,8 @@ const confirmRequest = async () => {
       {
         userId: user.value.uid,
         accepted: false,
+        notificationToOwnerSent: false,
+        notificationIfAcceptedSent: false,
         requestedAt: Date.now(),
       },
     ];

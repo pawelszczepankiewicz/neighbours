@@ -23,7 +23,10 @@
               :key="request.userId"
               class="request-item"
             >
-              <div class="user-info">
+              <div
+                class="user-info"
+                @click="$router.push(localePath(`/user/${request.userId}`))"
+              >
                 <NeighborsImage
                   v-if="userProfiles[request.userId]?.photoURL"
                   :user-photo="userProfiles[request.userId].photoURL"
@@ -82,7 +85,10 @@
               :key="request.userId"
               class="request-item accepted"
             >
-              <div class="user-info">
+              <div
+                class="user-info"
+                @click="$router.push(localePath(`/user/${request.userId}`))"
+              >
                 <NeighborsImage
                   v-if="userProfiles[request.userId]?.photoURL"
                   :user-photo="userProfiles[request.userId].photoURL"
@@ -210,6 +216,7 @@ const emit = defineEmits(['update:offer']);
 const { $firestore } = useNuxtApp();
 const { t } = useI18n();
 const { showToast } = useToast();
+const localePath = useLocalePath();
 
 // Refs
 const previousRequestsCount = ref(0);

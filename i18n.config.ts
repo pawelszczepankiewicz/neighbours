@@ -15,11 +15,12 @@ export default defineI18nConfig(() => ({
         nearby: 'Nearby',
         friend: 'Friend',
         archived: 'Archived',
+        shareButton: 'Check out this awesome activity!',
       },
       notifications: {
         joinRequest: {
           title: 'New join request',
-          body: '{userName} wants to join your offer: {offerTitle}',
+          body: '{userName} wants to join your activity: {offerTitle}',
         },
         requestAccepted: {
           title: 'Request accepted',
@@ -53,8 +54,8 @@ export default defineI18nConfig(() => ({
           title: 'Categories',
         },
         myOffers: {
-          title: 'My Offers',
-          label: 'Hide my offers',
+          title: 'My Activities',
+          label: 'Hide my activities',
         },
         reset: 'Reset',
         apply: 'Apply',
@@ -70,7 +71,7 @@ export default defineI18nConfig(() => ({
           cancelled: 'Cancelled',
         },
         actions: {
-          view: 'View Offer',
+          view: 'View Activity',
           cancel: 'Cancel Request',
         },
         cancel: {
@@ -82,7 +83,7 @@ export default defineI18nConfig(() => ({
           error: 'Failed to cancel request',
         },
         addUserOpinion: 'Add user opinion',
-        userNotResponded: 'User did not responded',
+        userNotResponded: 'User did not respond',
         didNotAcceptedAnyRequests: 'You have not accepted any requests',
       },
       auth: {
@@ -110,7 +111,7 @@ export default defineI18nConfig(() => ({
             label: 'Username',
             errors: {
               required: 'Username is required',
-              tooShort: ' Username must be at least 3 characters long',
+              tooShort: 'Username must be at least 3 characters long',
             },
           },
           password: {
@@ -165,6 +166,7 @@ export default defineI18nConfig(() => ({
           changeUsername: 'Change username',
           newDisplayName: 'New display name',
           save: 'Save',
+          updatePhoto: 'Update Profile Picture',
         },
         menu: {
           myOffers: 'My offers',
@@ -295,7 +297,7 @@ export default defineI18nConfig(() => ({
         },
       },
       offer: {
-        pageTitle: 'Offer details',
+        pageTitle: 'Activity details',
         buttons: {
           requestToJoin: 'Request to join',
           cancelRequest: 'Cancel request',
@@ -303,7 +305,7 @@ export default defineI18nConfig(() => ({
         modal: {
           sendRequest: 'Send Request',
           requestConfirmation:
-            'Are you sure you want to send a request to join this offer?',
+            'Are you sure you want to send a request to join this activity?',
           cancelRequest: 'Cancel Request',
           cancelConfirmation: 'Are you sure you want to cancel your request?',
           buttons: {
@@ -324,7 +326,7 @@ export default defineI18nConfig(() => ({
           requestError: 'Failed to send request',
           requestCanceled: 'Cancel request',
           cancelError: 'Failed to cancel request',
-          alreadyRequested: 'You have already requested to join this offer',
+          alreadyRequested: 'You have already requested to join this activity',
           someone: 'Someone',
         },
       },
@@ -376,7 +378,7 @@ export default defineI18nConfig(() => ({
         limits: {
           remaining: 'Left to add: {count}',
           checking: 'Checking availability',
-          error: 'You can only have up to 3 active offers at a time',
+          error: 'You can only have up to 3 active activities at a time',
         },
         form: {
           fields: {
@@ -411,7 +413,7 @@ export default defineI18nConfig(() => ({
               placeholder: 'Choose how many participants',
             },
           },
-          submit: 'Add Offer',
+          submit: 'Add Activity',
           errors: {
             title: {
               minLength: 'Title must be at least 3 characters long',
@@ -425,22 +427,22 @@ export default defineI18nConfig(() => ({
             date: {
               past: 'Date cannot be in the past',
             },
-            limit: 'You can only have up to 3 active offers at a time',
-            submission: 'Failed to add offer',
+            limit: 'You can only have up to 3 active activities at a time',
+            submission: 'Failed to add activity',
           },
-          success: 'Offer added successfully!',
+          success: 'Activity added successfully!',
         },
         card: {
           seeMore: 'See more',
           selectLocation: 'select a location',
           noResults: 'No results',
           noActivities: 'No activities added',
-          sureDelete: 'Are you sure you want to delete this offer?',
+          sureDelete: 'Are you sure you want to delete this activity?',
           sureDeleteUndone: 'This action cannot be undone.',
           deleteOffer: 'Delete',
           deletingOffer: 'Deleting',
-          offerArchivedSuccess: 'Offer archived successfully',
-          offerArchivedError: 'Error archiving offer',
+          offerArchivedSuccess: 'Activity archived successfully',
+          offerArchivedError: 'Error archiving activity',
           expired: 'Finished',
           ongoing: 'Ongoing',
           timeLeft: 'Time to start',
@@ -449,7 +451,7 @@ export default defineI18nConfig(() => ({
           durationNotSet: 'Duration not set',
         },
         edit: {
-          title: 'Edit Offer',
+          title: 'Edit Activity',
           form: {
             fields: {
               title: {
@@ -482,15 +484,15 @@ export default defineI18nConfig(() => ({
               },
             },
             buttons: {
-              update: 'Update Offer',
+              update: 'Update Activity',
               cancel: 'Cancel',
             },
           },
           notifications: {
-            notFound: 'Offer not found',
-            loadError: 'Error loading offer data',
-            updateSuccess: 'Offer updated successfully!',
-            updateError: 'Error updating offer',
+            notFound: 'Activity not found',
+            loadError: 'Error loading activity data',
+            updateSuccess: 'Activity updated successfully!',
+            updateError: 'Error updating activity',
           },
         },
         rating: {
@@ -582,7 +584,7 @@ export default defineI18nConfig(() => ({
         offers: {
           title: 'User Activities',
           noOffers: 'This user has not created any activities yet',
-          error: 'Error loading user offers',
+          error: 'Error loading user activities',
         },
         actions: {
           friendAdded: 'User added to friends',
@@ -605,11 +607,12 @@ export default defineI18nConfig(() => ({
         nearby: 'Niedaleko',
         friend: 'Znajomy',
         archived: 'Zarchiwizowane',
+        shareButton: 'Zobacz to fantastyczne aktywności!',
       },
       notifications: {
         joinRequest: {
           title: 'Nowa prośba o dołączenie',
-          body: '{userName} chce dołączyć do Twojej oferty: {offerTitle}',
+          body: '{userName} chce dołączyć do Twojej aktywności: {offerTitle}',
         },
         requestAccepted: {
           title: 'Prośba zaakceptowana',
@@ -617,8 +620,8 @@ export default defineI18nConfig(() => ({
         },
       },
       pullToRefresh: {
-        refreshing: 'Odswieżanie...',
-        hold: 'Przytrzymaj by odswieżyć...',
+        refreshing: 'Odświeżanie...',
+        hold: 'Przytrzymaj by odświeżyć...',
         pull: 'Pociągnij by odświeżyć',
       },
       home: {
@@ -643,8 +646,8 @@ export default defineI18nConfig(() => ({
           title: 'Kategorie',
         },
         myOffers: {
-          title: 'Moje oferty',
-          label: 'Ukryj moje oferty',
+          title: 'Moje aktywności',
+          label: 'Ukryj moje aktywności',
         },
         reset: 'Resetuj',
         apply: 'Zastosuj',
@@ -660,7 +663,7 @@ export default defineI18nConfig(() => ({
           cancelled: 'Anulowana',
         },
         actions: {
-          view: 'Zobacz ofertę',
+          view: 'Zobacz aktywność',
           cancel: 'Anuluj prośbę',
         },
         cancel: {
@@ -671,7 +674,7 @@ export default defineI18nConfig(() => ({
           success: 'Prośba została anulowana',
           error: 'Nie udało się anulować prośby',
         },
-        addUserOpinion: 'Dodaj opinie',
+        addUserOpinion: 'Dodaj opinię',
         userNotResponded: 'Użytkownik nie odpowiedział',
         didNotAcceptedAnyRequests: 'Nie przyjęto żadnych próśb',
       },
@@ -732,11 +735,11 @@ export default defineI18nConfig(() => ({
           },
           policies: {
             terms: {
-              label: 'Akceptują ',
+              label: 'Akceptuję ',
               link: 'Regulamin',
             },
             privacy: {
-              label: 'Akceptują ',
+              label: 'Akceptuję ',
               link: 'Politykę Prywatności',
             },
             cookies: {
@@ -752,10 +755,11 @@ export default defineI18nConfig(() => ({
       },
       settings: {
         profile: {
-          anonymous: 'Anonimowy',
+          anonymous: 'Anonim',
           changeUsername: 'Zmień nazwę użytkownika',
           newDisplayName: 'Nowa nazwa wyświetlana',
           save: 'Zapisz',
+          updatePhoto: 'Zaktualizuj zdjęcie profilowe',
         },
         menu: {
           myOffers: 'Moje oferty',
@@ -886,15 +890,15 @@ export default defineI18nConfig(() => ({
         },
       },
       offer: {
-        pageTitle: 'Szczegóły oferty',
+        pageTitle: 'Szczegóły aktywności',
         buttons: {
-          requestToJoin: 'Dołącz do oferty',
+          requestToJoin: 'Dołącz do aktywności',
           cancelRequest: 'Anuluj prośbę',
         },
         modal: {
           sendRequest: 'Wyślij prośbę',
           requestConfirmation:
-            'Czy na pewno chcesz wysłać prośbę o dołączenie do tej oferty?',
+            'Czy na pewno chcesz wysłać prośbę o dołączenie do tej aktywności?',
           cancelRequest: 'Anuluj prośbę',
           cancelConfirmation: 'Czy na pewno chcesz anulować swoją prośbę?',
           buttons: {
@@ -911,7 +915,8 @@ export default defineI18nConfig(() => ({
           requestError: 'Nie udało się wysłać prośby',
           requestCanceled: 'Prośba została anulowana',
           cancelError: 'Nie udało się anulować prośby',
-          alreadyRequested: 'Już wysłałeś prośbę o dołączenie do tej oferty',
+          alreadyRequested:
+            'Już wysłałeś prośbę o dołączenie do tej aktywności',
           someone: 'Ktoś',
         },
       },
@@ -923,7 +928,7 @@ export default defineI18nConfig(() => ({
         selectLocationInTopMenu: 'Wybierz lokalizację w górnym menu',
         searching: 'Wyszukiwanie',
         forActivitiesAround: 'aktywności w okolicy',
-        noFavsFound: 'Brak ulubionych ofert',
+        noFavsFound: 'Brak ulubionych aktywności',
         joinRequests: {
           title: 'Prośby o dołączenie',
           accept: 'Akceptuj',
@@ -959,11 +964,11 @@ export default defineI18nConfig(() => ({
             unaccepting: 'Cofanie akceptacji...',
           },
         },
-        myOffers: 'Moje oferty',
+        myOffers: 'Moje aktywności',
         limits: {
           remaining: 'Pozostało do dodania: {count}',
           checking: 'Sprawdzanie dostępności',
-          error: 'Możesz mieć maksymalnie 3 aktywne oferty',
+          error: 'Możesz mieć maksymalnie 3 aktywne aktywności',
         },
         form: {
           fields: {
@@ -998,7 +1003,7 @@ export default defineI18nConfig(() => ({
               placeholder: 'Wybierz liczbę uczestników',
             },
           },
-          submit: 'Dodaj ofertę',
+          submit: 'Dodaj aktywność',
           errors: {
             title: {
               minLength: 'Tytuł musi mieć co najmniej 3 znaki',
@@ -1012,22 +1017,22 @@ export default defineI18nConfig(() => ({
             date: {
               past: 'Data nie może być w przeszłości',
             },
-            limit: 'Możesz mieć maksymalnie 3 aktywne oferty',
-            submission: 'Nie udało się dodać oferty',
+            limit: 'Możesz mieć maksymalnie 3 aktywne aktywności',
+            submission: 'Nie udało się dodać aktywności',
           },
-          success: 'Oferta została dodana pomyślnie!',
+          success: 'Aktywność została dodana pomyślnie!',
         },
         card: {
           seeMore: 'Zobacz więcej',
           selectLocation: 'wybierz lokalizację',
           noResults: 'Brak wyników',
           noActivities: 'Brak dodanych aktywności',
-          sureDelete: 'Czy na pewno chcesz usunąć tę ofertę?',
+          sureDelete: 'Czy na pewno chcesz usunąć tę aktywność?',
           sureDeleteUndone: 'Tej akcji nie można cofnąć.',
           deleteOffer: 'Usuń',
           deletingOffer: 'Usuwanie',
-          offerArchivedSuccess: 'Oferta została zarchiwizowana',
-          offerArchivedError: 'Błąd podczas archiwizacji oferty',
+          offerArchivedSuccess: 'Aktywność została zarchiwizowana',
+          offerArchivedError: 'Błąd podczas archiwizacji aktywności',
           expired: 'Zakończona',
           ongoing: 'Trwa',
           timeLeft: 'Czas do startu',
@@ -1036,7 +1041,7 @@ export default defineI18nConfig(() => ({
           durationNotSet: 'Nie ustawiono czasu trwania',
         },
         edit: {
-          title: 'Edytuj ofertę',
+          title: 'Edytuj aktywność',
           form: {
             fields: {
               title: {
@@ -1069,15 +1074,15 @@ export default defineI18nConfig(() => ({
               },
             },
             buttons: {
-              update: 'Zaktualizuj ofertę',
+              update: 'Zaktualizuj aktywność',
               cancel: 'Anuluj',
             },
           },
           notifications: {
-            notFound: 'Nie znaleziono oferty',
-            loadError: 'Błąd podczas ładowania danych oferty',
-            updateSuccess: 'Oferta została zaktualizowana!',
-            updateError: 'Błąd podczas aktualizacji oferty',
+            notFound: 'Nie znaleziono aktywności',
+            loadError: 'Błąd podczas ładowania danych aktywności',
+            updateSuccess: 'Aktywność została zaktualizowana!',
+            updateError: 'Błąd podczas aktualizacji aktywności',
           },
         },
         rating: {
@@ -1109,7 +1114,7 @@ export default defineI18nConfig(() => ({
         actions: {
           message: 'Wiadomość',
           remove: 'Usuń',
-          add: 'Dodaj do znajomych',
+          add: 'Dodaj',
         },
         modal: {
           remove: {
@@ -1169,7 +1174,7 @@ export default defineI18nConfig(() => ({
         offers: {
           title: 'Aktywności użytkownika',
           noOffers: 'Ten użytkownik nie utworzył jeszcze żadnych aktywności',
-          error: 'Błąd podczas ładowania ofert użytkownika',
+          error: 'Błąd podczas ładowania aktywności użytkownika',
         },
         actions: {
           friendAdded: 'Użytkownik dodany do znajomych',

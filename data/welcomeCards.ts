@@ -5,7 +5,7 @@ export const welcomeCards = [
     createdAt: 1740931044084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Katowicach! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -41,7 +41,7 @@ export const welcomeCards = [
     createdAt: 1740931156084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Warszawie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -77,7 +77,7 @@ export const welcomeCards = [
     createdAt: 1740931256084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Krakowie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -113,7 +113,7 @@ export const welcomeCards = [
     createdAt: 1740931356084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników we Wrocławiu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -149,7 +149,7 @@ export const welcomeCards = [
     createdAt: 1740931456084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Poznaniu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -185,7 +185,7 @@ export const welcomeCards = [
     createdAt: 1740931556084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Gdańsku! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -221,7 +221,7 @@ export const welcomeCards = [
     createdAt: 1740931656084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Szczecinie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -257,7 +257,7 @@ export const welcomeCards = [
     createdAt: 1740931756084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Bydgoszczy! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -293,7 +293,7 @@ export const welcomeCards = [
     createdAt: 1740931856084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Lublinie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -329,7 +329,7 @@ export const welcomeCards = [
     createdAt: 1740931956084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Białymstoku! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -365,7 +365,7 @@ export const welcomeCards = [
     createdAt: 1740932056084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Gdyni! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -401,7 +401,7 @@ export const welcomeCards = [
     createdAt: 1740932156084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Częstochowie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -437,7 +437,7 @@ export const welcomeCards = [
     createdAt: 1740932256084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Radomiu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -473,7 +473,7 @@ export const welcomeCards = [
     createdAt: 1740932356084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Sosnowcu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -509,7 +509,7 @@ export const welcomeCards = [
     createdAt: 1740932456084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Toruniu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -545,7 +545,7 @@ export const welcomeCards = [
     createdAt: 1740932556084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Kielcach! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -581,7 +581,7 @@ export const welcomeCards = [
     createdAt: 1740932656084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Rzeszowie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -617,7 +617,7 @@ export const welcomeCards = [
     createdAt: 1740931044084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Katowicach! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -653,7 +653,7 @@ export const welcomeCards = [
     createdAt: 1740933156084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Bielsku-Białej! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -689,7 +689,7 @@ export const welcomeCards = [
     createdAt: 1740933256084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Zielonej Górze! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -725,7 +725,7 @@ export const welcomeCards = [
     createdAt: 1740933356084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Gorzowie Wielkopolskim! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -761,7 +761,7 @@ export const welcomeCards = [
     createdAt: 1740933456084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Opolu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -797,7 +797,7 @@ export const welcomeCards = [
     createdAt: 1740932856084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Gliwicach! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -833,7 +833,7 @@ export const welcomeCards = [
     createdAt: 1740932956084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Zabrzu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -866,46 +866,10 @@ export const welcomeCards = [
   {
     userId: 'EgKmAvXX4xbK1VWuJ36zyNn4CuW2',
     likes: [],
-    createdAt: 1740933056084,
-    archived: false,
-    status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
-    description:
-      'To jest powitalna oferta dla użytkowników w Bytomiu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
-    location: {
-      place_id: '223445281613',
-      osm_id: '2774509',
-      osm_type: 'relation',
-      licence: 'https://locationiq.com/attribution',
-      lat: '50.3472911',
-      lon: '18.9231675',
-      boundingbox: ['50.3066446', '50.438962', '18.8363873', '19.0043408'],
-      class: 'boundary',
-      type: 'administrative',
-      display_name: 'Katowice, Polska',
-      display_place: 'Katowice',
-      display_address: 'Polska',
-      address: {
-        name: 'Katowice',
-        country: 'Polska',
-        country_code: 'pl',
-      },
-    },
-    category: 'socialActivities',
-    userImg: '',
-    duration: 24,
-    date: 1741629600000,
-    time: '12:00',
-    participants: 50,
-    requests: [],
-  },
-  {
-    userId: 'EgKmAvXX4xbK1VWuJ36zyNn4CuW2',
-    likes: [],
     createdAt: 1740933556084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Płocku! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -941,7 +905,7 @@ export const welcomeCards = [
     createdAt: 1740933656084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Elblągu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -977,7 +941,7 @@ export const welcomeCards = [
     createdAt: 1740933756084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Tarnowie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -1013,7 +977,7 @@ export const welcomeCards = [
     createdAt: 1740933856084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Koninie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -1049,7 +1013,7 @@ export const welcomeCards = [
     createdAt: 1740933956084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Włocławku! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -1085,7 +1049,7 @@ export const welcomeCards = [
     createdAt: 1740934056084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Koszalinie! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -1121,7 +1085,7 @@ export const welcomeCards = [
     createdAt: 1740934156084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Przemyślu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -1157,7 +1121,7 @@ export const welcomeCards = [
     createdAt: 1740934256084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Kaliszu! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
@@ -1193,7 +1157,7 @@ export const welcomeCards = [
     createdAt: 1740934356084,
     archived: false,
     status: 'open',
-    title: 'Witaj w aplikacji Neighbors Find',
+    title: 'Witaj w aplikacji Buddseek',
     description:
       'To jest powitalna oferta dla użytkowników w Legnicy! Połącz się z ludźmi w pobliżu, aby dzielić się aktywnościami, hobby i nawiązywać nowe znajomości w swojej okolicy.',
     location: {
