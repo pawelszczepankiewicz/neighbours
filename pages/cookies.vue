@@ -5,7 +5,7 @@
     <section class="mb-6">
       <h2 class="text-2xl font-semibold mb-4">1. Introduction</h2>
       <p class="mb-4">
-        1.1. This Cookies Policy explains how the "Neighbours" application
+        1.1. This Cookies Policy explains how the "BuddSeek" application
         (hereinafter "App") uses cookies and similar technologies to ensure
         proper functioning and improve the quality of services provided. By
         using the App, you consent to the use of cookies in accordance with this
@@ -27,7 +27,7 @@
         threat to your device.
       </p>
       <p class="mb-4">
-        2.2. In mobile applications like Neighbours, we use both traditional
+        2.2. In mobile applications like BuddSeek, we use both traditional
         cookies and similar technologies such as local storage, application
         cache, and device identifiers to provide and enhance your experience.
       </p>

@@ -3,7 +3,7 @@
     <section class="mb-6">
       <h2 class="text-2xl font-semibold mb-4">1. Introduction</h2>
       <p class="mb-4">
-        1.1. These Terms of Use ("Terms") govern your use of the "Neighbours"
+        1.1. These Terms of Use ("Terms") govern your use of the "BuddSeek"
         mobile application (hereinafter referred to as the "App"), available in
         the Google Play Store. The App enables users to find and connect with
         other people for various social activities, sports, recreation, and

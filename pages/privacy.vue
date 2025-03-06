@@ -4,8 +4,8 @@
       <h2 class="text-2xl font-semibold mb-4">1. Introduction</h2>
       <p class="mb-4">
         1.1. This Privacy Policy outlines how we process personal data of users
-        of the "Neighbours" application (hereinafter "App") and informs you
-        about your rights regarding the processing of your personal data.
+        of the "BuddSeek" application (hereinafter "App") and informs you about
+        your rights regarding the processing of your personal data.
       </p>
       <p class="mb-4">
         1.2. Data Controller: [Company Name], with headquarters at [Company

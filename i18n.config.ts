@@ -564,7 +564,7 @@ export default defineI18nConfig(() => ({
       },
       social: {
         brand: {
-          name: 'Neighbours',
+          name: 'BuddSeek',
           slogan: 'Find your buddy for everything!',
         },
         auth: {
@@ -1154,7 +1154,7 @@ export default defineI18nConfig(() => ({
       },
       social: {
         brand: {
-          name: 'Neighbours',
+          name: 'BuddSeek',
           slogan: 'Znajdź kompana do wszystkiego!',
         },
         auth: {

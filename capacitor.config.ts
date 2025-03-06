@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.neighborsfind.app',
-  appName: 'Neighbors Find',
+  appId: 'com.buddseek.app',
+  appName: 'BuddSeek',
   webDir: 'dist',
   plugins: {
     Keyboard: {

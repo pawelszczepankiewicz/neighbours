@@ -39,6 +39,8 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
+  max-width: 680px;
+  margin: 0 auto;
 }
 
 .mobile-safe-area {

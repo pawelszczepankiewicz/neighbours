@@ -3,9 +3,19 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.neighborsfind.app",
+      "package_name": "com.buddseek.app",
       "sha256_cert_fingerprints": [
         "3D:87:A1:DD:7F:11:FA:74:5D:CA:DB:2E:02:06:6E:27:DF:B9:47:E2:A2:37:30:6C:42:F5:4A:95:CE:43:F2:9D"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.buddseek.app",
+      "sha256_cert_fingerprints": [
+        "FF:AB:DA:39:B0:0C:50:E7:65:C3:8D:B8:F1:59:1B:A6:0B:A5:E1:35:52:6C:D8:C6:F7:03:FF:03:6C:88:B1:71"
       ]
     }
   }
