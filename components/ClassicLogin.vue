@@ -245,6 +245,7 @@ import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   updateProfile,
 } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
@@ -255,6 +256,7 @@ import CookiesPage from '~/pages/cookies.vue';
 const { t } = useI18n();
 const { $firestore } = useNuxtApp();
 const localePath = useLocalePath();
+const { showToast } = useToast();
 
 const isLogin = ref(true);
 const email = ref('');
@@ -396,12 +398,23 @@ const handleSubmit = async () => {
         email.value,
         password.value
       );
+
+      // Send email verification
+      await sendEmailVerification(userCredential.user);
+
+      // Create user profiles
       await createUserProfiles(userCredential.user);
+
+      // Show success message about verification email
+      showToast(
+        t('auth.verification.emailSent') ||
+          'Verification email has been sent. Please check your inbox.',
+        'success'
+      );
     }
     navigateTo(localePath('/'));
   } catch (err) {
     messageLogger(err);
-
     error.value = err.message;
   } finally {
     loading.value = false;

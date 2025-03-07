@@ -1,6 +1,40 @@
 <template>
   <form class="add-form" @submit.prevent="handleSubmit">
+    <!-- Email Verification Warning -->
+    <div v-if="!isEmailVerified" class="email-verification-warning">
+      <div class="warning-icon">
+        <i class="fa-solid fa-envelope-circle-check"></i>
+      </div>
+      <div class="warning-content">
+        <h3>
+          {{
+            $t('offers.form.emailVerification.title') ||
+            'Email Verification Required'
+          }}
+        </h3>
+        <p>
+          {{
+            $t('offers.form.emailVerification.message') ||
+            'Please verify your email before adding new offers.'
+          }}
+        </p>
+        <button
+          class="resend-button"
+          :disabled="resendingVerification"
+          @click.prevent="resendVerificationEmail"
+        >
+          {{
+            resendingVerification
+              ? $t('offers.form.emailVerification.resending') || 'Sending...'
+              : $t('offers.form.emailVerification.resend') ||
+                'Resend Verification Email'
+          }}
+        </button>
+      </div>
+    </div>
+
     <div
+      v-else
       class="offers-limit-info"
       :class="{ 'near-limit': userOffersCount >= 2 }"
     >
@@ -10,22 +44,6 @@
         }}
       </p>
       <p v-else>{{ $t('offers.limits.checking') }}</p>
-    </div>
-
-    <div class="form-group">
-      <label for="title">{{ $t('offers.form.fields.title.label') }}</label>
-      <input
-        id="title"
-        v-model="formData.title"
-        type="text"
-        required
-        maxlength="100"
-        minlength="3"
-        :placeholder="$t('offers.form.fields.title.placeholder')"
-      />
-      <p v-if="errors.titleError" class="error">
-        {{ $t('offers.form.fields.title.error') }}
-      </p>
     </div>
 
     <div class="form-group">
@@ -147,7 +165,9 @@
     <button
       type="submit"
       class="submit-btn"
-      :disabled="userOffersCount >= MAX_OFFERS || isSubmitting"
+      :disabled="
+        !isEmailVerified || userOffersCount >= MAX_OFFERS || isSubmitting
+      "
     >
       {{ $t('offers.form.submit') }}
     </button>
@@ -156,6 +176,7 @@
 
 <script setup lang="ts">
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
+import { getAuth, sendEmailVerification } from 'firebase/auth';
 
 const { t } = useI18n();
 const { user } = useAuth();
@@ -168,6 +189,37 @@ const MAX_OFFERS = 5;
 const isSubmitting = ref(false);
 const userOffersCount = ref(0);
 const isLoading = ref(false);
+const resendingVerification = ref(false);
+
+// Check if email is verified
+const isEmailVerified = computed(() => {
+  return user.value?.emailVerified === true;
+});
+
+// Function to resend verification email
+const resendVerificationEmail = async () => {
+  if (!user.value || resendingVerification.value) return;
+
+  resendingVerification.value = true;
+  try {
+    const auth = getAuth();
+    await sendEmailVerification(auth.currentUser);
+    showToast(
+      t('offers.form.emailVerification.resendSuccess') ||
+        'Verification email sent! Please check your inbox.',
+      'success'
+    );
+  } catch (error) {
+    messageLogger('Error sending verification email:', error);
+    showToast(
+      t('offers.form.emailVerification.resendError') ||
+        'Could not send verification email. Please try again later.',
+      'error'
+    );
+  } finally {
+    resendingVerification.value = false;
+  }
+};
 
 const formData = reactive({
   title: '',
@@ -217,6 +269,16 @@ const setOfferLocation = (location: IqLocation) => {
 };
 
 const handleSubmit = async () => {
+  // Add verification check
+  if (!isEmailVerified.value) {
+    showToast(
+      t('offers.form.emailVerification.required') ||
+        'Please verify your email before adding new offers.',
+      'error'
+    );
+    return;
+  }
+
   isSubmitting.value = true;
 
   if (!user.value) return;
@@ -424,5 +486,55 @@ onMounted(() => {
 
 .time-input {
   max-width: 150px;
+}
+
+.email-verification-warning {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: var(--color-green-max-light);
+  border-radius: 10px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.warning-icon {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.warning-content {
+  flex: 1;
+
+  h3 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+  }
+}
+
+.resend-button {
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #6d5100;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 </style>

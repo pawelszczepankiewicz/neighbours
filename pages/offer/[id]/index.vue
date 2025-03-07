@@ -17,7 +17,7 @@
       </button>
       <ShareButton
         :title="$t('common.shareButton')"
-        text="Share"
+        :text="$t('common.share')"
         class="share-button"
         :url="fullUrl"
       />

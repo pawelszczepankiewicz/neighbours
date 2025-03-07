@@ -16,6 +16,7 @@ export default defineI18nConfig(() => ({
         friend: 'Friend',
         archived: 'Archived',
         shareButton: 'Check out this awesome activity!',
+        share: 'Share',
       },
       notifications: {
         joinRequest: {
@@ -60,6 +61,16 @@ export default defineI18nConfig(() => ({
         reset: 'Reset',
         apply: 'Apply',
       },
+      myOffers: {
+        tabs: {
+          active: 'Active',
+          archived: 'Archived',
+          finished: 'Finished',
+        },
+        noActiveOffers: 'No active offers',
+        noArchivedOffers: 'No archived offers',
+        noFinishedOffers: 'No finished offers',
+      },
       myRequests: {
         title: 'My requests',
         requestStatus: 'Request status',
@@ -82,11 +93,23 @@ export default defineI18nConfig(() => ({
           success: 'Request canceled successfully',
           error: 'Failed to cancel request',
         },
+        tabs: {
+          pending: 'Pending',
+          accepted: 'Accepted',
+          finished: 'Finished',
+          noFinishedRequests: 'No finished requests',
+          noPendingRequests: 'No pending requests',
+          noAcceptedRequests: 'No accepted requests',
+        },
         addUserOpinion: 'Add user opinion',
         userNotResponded: 'User did not respond',
         didNotAcceptedAnyRequests: 'You have not accepted any requests',
       },
       auth: {
+        verification: {
+          emailSent:
+            'Verification email has been sent. Please check your inbox.',
+        },
         logout: 'Logout',
         forgotPassword: 'Reset password',
         resetPassword: 'Reset Password',
@@ -381,6 +404,16 @@ export default defineI18nConfig(() => ({
           error: 'You can only have up to 3 active activities at a time',
         },
         form: {
+          emailVerification: {
+            title: 'Email Verification Required',
+            message: 'Please verify your email before adding new offers.',
+            resend: 'Resend Verification Email',
+            resending: 'Sending...',
+            resendSuccess: 'Verification email sent! Please check your inbox.',
+            resendError:
+              'Could not send verification email. Please try again later.',
+            required: 'Please verify your email before adding new offers.',
+          },
           fields: {
             title: {
               label: 'Title',
@@ -607,6 +640,7 @@ export default defineI18nConfig(() => ({
         nearby: 'Niedaleko',
         friend: 'Znajomy',
         archived: 'Zarchiwizowane',
+        share: 'Udostępnij',
         shareButton: 'Zobacz to fantastyczne aktywności!',
       },
       notifications: {
@@ -652,6 +686,16 @@ export default defineI18nConfig(() => ({
         reset: 'Resetuj',
         apply: 'Zastosuj',
       },
+      myOffers: {
+        tabs: {
+          active: 'Aktywne',
+          archived: 'Zarchiwizowane',
+          finished: 'Zakończone',
+        },
+        noActiveOffers: 'Brak aktywnych ofert',
+        noArchivedOffers: 'Brak zarchiwizowanych ofert',
+        noFinishedOffers: 'Brak zakończonych ofert',
+      },
       myRequests: {
         title: 'Moje prośby',
         noRequests: 'Nie wysłałeś jeszcze żadnych próśb',
@@ -674,11 +718,23 @@ export default defineI18nConfig(() => ({
           success: 'Prośba została anulowana',
           error: 'Nie udało się anulować prośby',
         },
+        tabs: {
+          pending: 'Oczekujące',
+          accepted: 'Zaakceptowane',
+          finished: 'Zakonczone',
+          noFinishedRequests: 'Brak zakonczonych prośb',
+          noPendingRequests: 'Nie wysłałeś jeszcze żadnych próśb',
+          noAcceptedRequests: 'Nie przyjąto żadnych próśb',
+        },
         addUserOpinion: 'Dodaj opinię',
         userNotResponded: 'Użytkownik nie odpowiedział',
         didNotAcceptedAnyRequests: 'Nie przyjęto żadnych próśb',
       },
       auth: {
+        verification: {
+          emailSent:
+            'Email weryfikacyjny został wysłany. Sprawdzaj swoję skrzynę pocztą.',
+        },
         logout: 'Wyloguj',
         resetPassword: 'Resetuj hasło',
         forgotPassword: 'Resetuj hasło',
@@ -771,7 +827,7 @@ export default defineI18nConfig(() => ({
           deleteAccount: 'Usuń konto',
           language: 'Język',
           defaultRadius: 'Domyślny promień',
-          notifications: 'Powaidomienia',
+          notifications: 'Powiadomienia',
         },
         modals: {
           changeName: {
@@ -971,6 +1027,19 @@ export default defineI18nConfig(() => ({
           error: 'Możesz mieć maksymalnie 3 aktywne aktywności',
         },
         form: {
+          emailVerification: {
+            title: 'Wymagana weryfikacja e-mail',
+            message:
+              'Proszę zweryfikować adres e-mail przed dodawaniem nowych ofert.',
+            resend: 'Wyślij ponownie e-mail weryfikacyjny',
+            resending: 'Wysyłanie...',
+            resendSuccess:
+              'E-mail weryfikacyjny wysłany! Sprawdź swoją skrzynkę odbiorczą.',
+            resendError:
+              'Nie udało się wysłać e-maila weryfikacyjnego. Spróbuj ponownie później.',
+            required:
+              'Proszę zweryfikować adres e-mail przed dodawaniem nowych ofert.',
+          },
           fields: {
             title: {
               label: 'Tytuł',

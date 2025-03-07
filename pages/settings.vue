@@ -159,7 +159,8 @@
               </p>
             </div>
           </div>
-          <i class="fas fa-chevron-right"></i>
+          <i v-if="notificationsEnabled" class="fa-regular fa-circle-check"></i>
+          <i v-else class="fa-regular fa-circle-xmark"></i>
         </button>
         <button class="settings-item danger" @click="isDeleteModalOpen = true">
           <div class="item-content">
