@@ -47,6 +47,22 @@
     </div>
 
     <div class="form-group">
+      <label for="title">{{ $t('offers.form.fields.title.label') }}</label>
+      <input
+        id="title"
+        v-model="formData.title"
+        type="text"
+        required
+        maxlength="100"
+        minlength="3"
+        :placeholder="$t('offers.form.fields.title.placeholder')"
+      />
+      <p v-if="errors.titleError" class="error">
+        {{ $t('offers.form.fields.title.error') }}
+      </p>
+    </div>
+
+    <div class="form-group">
       <label for="description">{{
         $t('offers.form.fields.description.label')
       }}</label>
@@ -527,10 +543,6 @@ onMounted(() => {
   font-size: 13px;
   cursor: pointer;
   transition: background-color 0.2s;
-
-  &:hover:not(:disabled) {
-    background-color: #6d5100;
-  }
 
   &:disabled {
     opacity: 0.6;

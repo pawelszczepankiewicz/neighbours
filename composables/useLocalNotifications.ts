@@ -63,7 +63,7 @@ export function useLocalNotifications() {
 
           // Navigate based on notification type
           if (extraData) {
-            if (extraData.type === 'chat_message' && extraData.chatId) {
+            if (extraData.type === 'chat_message') {
               router.push(localePath(`/chat`));
             } else if (extraData.type === 'join_requests') {
               router.push(localePath(`/my-offers`));

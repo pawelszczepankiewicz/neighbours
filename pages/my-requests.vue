@@ -213,6 +213,13 @@ h2 {
   justify-content: space-between;
   margin-bottom: 10px;
   gap: 10px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .tab-button {
@@ -222,9 +229,9 @@ h2 {
   font-weight: 500;
   background: var(--color-gray-light);
   border: none;
-  border-bottom: 2px solid transparent;
   transition: all 0.2s ease;
-  width: 100%;
+  white-space: nowrap;
+  margin-top: 10px;
 
   &.active {
     color: var(--color-blue);

@@ -8,8 +8,8 @@
         your rights regarding the processing of your personal data.
       </p>
       <p class="mb-4">
-        1.2. Data Controller: [Company Name], with headquarters at [Company
-        Address], is the controller of personal data of App users.
+        1.2. Data Controller: PS Usługi Informatyczne, with headquarters at
+        Gliwice, is the controller of personal data of App users.
       </p>
     </section>
 

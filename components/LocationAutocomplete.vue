@@ -130,6 +130,8 @@ const selectLocation = (location) => {
   color: var(--color-gray);
   cursor: pointer;
   transition: color 0.2s ease;
+  background-color: var(--color-white);
+  padding: 10px;
 }
 
 .location-input {
@@ -147,6 +149,8 @@ const selectLocation = (location) => {
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-gray);
+  background-color: var(--color-white);
+  padding: 10px;
   transition: color 0.2s ease;
 
   &.fa-spin {

@@ -1,7 +1,9 @@
 <template>
   <div class="default-layout">
     <AppPullDownToRefresh
-      v-if="!$route.path.includes('/offers')"
+      v-if="
+        !$route.path.includes('/offers') && !$route.path.includes('/settings')
+      "
       @refresh="handleRefresh"
     />
     <AppHeader />

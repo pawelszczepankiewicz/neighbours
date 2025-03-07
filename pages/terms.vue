@@ -98,8 +98,8 @@
         5. Privacy and Personal Data Protection
       </h2>
       <p class="mb-4">
-        5.1. The personal data administrator is [Company Name], located at
-        [company address].
+        5.1. The personal data administrator is PS Usługi Informatyczne, located
+        at Gliwice.
       </p>
       <p class="mb-4">
         5.2. Processing of users' personal data is conducted in accordance with

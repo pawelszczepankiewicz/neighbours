@@ -791,6 +791,8 @@ watchEffect(async () => {
     border: 1px solid var(--color-black);
     border-radius: 10px;
     padding: 5px 15px;
+    white-space: wrap;
+    word-break: break-all;
   }
 }
 
