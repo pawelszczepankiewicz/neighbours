@@ -229,6 +229,7 @@
           {{ $t(`auth.form.toggles.${isLogin ? 'signUp' : 'signIn'}`) }}
         </a>
       </p>
+
       <p
         class="auth-form__link reset-password"
         @click="showResetPasswordModal = true"

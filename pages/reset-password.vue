@@ -10,7 +10,7 @@
         <i class="fa-solid fa-triangle-exclamation fa-2x"></i>
         <h2>Error</h2>
         <p>{{ error }}</p>
-        <button @click="$router.push(localePath('/login'))">
+        <button class="blue" @click="$router.push(localePath('/login'))">
           Return to Login
         </button>
       </div>
@@ -22,7 +22,9 @@
           Your password has been successfully reset. You can now login with your
           new password.
         </p>
-        <button @click="$router.push(localePath('/login'))">Go to Login</button>
+        <button class="blue" @click="$router.push(localePath('/login'))">
+          Go to Login
+        </button>
       </div>
 
       <form v-else class="reset-form" @submit.prevent="resetPassword">
@@ -179,12 +181,17 @@ const resetPassword = async () => {
 
 <style lang="scss" scoped>
 .reset-password-container {
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 2rem;
-  background-color: var(--color-gray-light);
+  background: linear-gradient(
+    to top left,
+    var(--color-green),
+    var(--color-blue)
+  );
 }
 
 .reset-password-card {
@@ -193,7 +200,8 @@ const resetPassword = async () => {
   padding: 2rem;
   max-width: 400px;
   width: 100%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-gray-light);
+  text-align: center;
 }
 
 .loading-state,
@@ -215,21 +223,6 @@ const resetPassword = async () => {
     color: var(--color-gray);
     margin-bottom: 1rem;
     line-height: 1.5;
-  }
-
-  button {
-    background-color: var(--color-blue);
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 5px;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
-
-    &:hover {
-      background-color: var(--color-blue-dark, #1a56db);
-    }
   }
 }
 

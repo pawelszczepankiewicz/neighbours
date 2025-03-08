@@ -10,7 +10,7 @@
         <i class="fa-solid fa-triangle-exclamation fa-2x"></i>
         <h2>Error</h2>
         <p>{{ error }}</p>
-        <button @click="$router.push(localePath('/login'))">
+        <button class="blue" @click="$router.push(localePath('/login'))">
           Return to Login
         </button>
       </div>
@@ -19,7 +19,7 @@
         <i class="fa-solid fa-circle-check fa-2x"></i>
         <h2>{{ actionTitle }}</h2>
         <p>{{ actionMessage }}</p>
-        <button @click="$router.push(localePath('/login'))">
+        <button class="blue" @click="$router.push(localePath('/login'))">
           Continue to Login
         </button>
       </div>
@@ -87,12 +87,17 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .auth-action-container {
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 2rem;
-  background-color: var(--color-gray-light);
+  background: linear-gradient(
+    to top left,
+    var(--color-green),
+    var(--color-blue)
+  );
 }
 
 .auth-action-card {
@@ -101,7 +106,7 @@ onMounted(async () => {
   padding: 2rem;
   max-width: 400px;
   width: 100%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-gray-light);
   text-align: center;
 
   h2 {
@@ -114,21 +119,6 @@ onMounted(async () => {
     color: var(--color-gray);
     margin-bottom: 1.5rem;
     line-height: 1.5;
-  }
-
-  button {
-    background-color: var(--color-blue);
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 5px;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
-
-    &:hover {
-      background-color: var(--color-blue-dark, #1a56db);
-    }
   }
 }
 

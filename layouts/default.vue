@@ -6,6 +6,7 @@
       "
       @refresh="handleRefresh"
     />
+    <ConnectionStatusIcon class="connection-status-icon" />
     <AppHeader />
     <slot />
     <AppMenu />
@@ -22,5 +23,11 @@ const handleRefresh = async () => {
 .default-layout {
   margin: calc(50px + env(safe-area-inset-top)) 0
     calc(70px + env(safe-area-inset-bottom)) 0;
+}
+
+.connection-status-icon {
+  position: fixed;
+  top: calc(70px + env(safe-area-inset-top));
+  right: 10px;
 }
 </style>

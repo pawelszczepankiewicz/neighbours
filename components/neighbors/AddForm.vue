@@ -18,18 +18,23 @@
             'Please verify your email before adding new offers.'
           }}
         </p>
-        <button
-          class="resend-button"
-          :disabled="resendingVerification"
-          @click.prevent="resendVerificationEmail"
-        >
-          {{
-            resendingVerification
-              ? $t('offers.form.emailVerification.resending') || 'Sending...'
-              : $t('offers.form.emailVerification.resend') ||
-                'Resend Verification Email'
-          }}
-        </button>
+        <div class="warning-actions">
+          <button
+            class="resend-button"
+            :disabled="resendingVerification"
+            @click.prevent="resendVerificationEmail"
+          >
+            {{
+              resendingVerification
+                ? $t('offers.form.emailVerification.resending') || 'Sending...'
+                : $t('offers.form.emailVerification.resend') ||
+                  'Resend Verification Email'
+            }}
+          </button>
+          <button class="refresh-button" @click.prevent="$router.go(0)">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -533,6 +538,15 @@ onMounted(() => {
   p {
     margin: 0 0 12px 0;
     font-size: 14px;
+  }
+}
+
+.warning-actions {
+  display: flex;
+  gap: 5px;
+
+  .refresh-button {
+    width: min-content;
   }
 }
 

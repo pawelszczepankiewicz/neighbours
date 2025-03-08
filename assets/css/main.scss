@@ -99,7 +99,7 @@ button {
   padding: 10px 15px;
   background-color: var(--color-green);
   color: var(--color-black);
-  border-radius: var(--border-radius-md);
+  border-radius: var(--border-radius-sm);
   font-size: var(--font-size-sm);
   font-weight: 600;
   width: 100%;
@@ -119,6 +119,15 @@ button {
     &:hover:not(:disabled) {
       background-color: var(--color-gray);
       color: var(--color-white);
+    }
+  }
+
+  &.blue {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-blue);
     }
   }
 
