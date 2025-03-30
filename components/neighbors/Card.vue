@@ -38,13 +38,7 @@
         </div>
       </div>
 
-      <div
-        @click="
-          !$route.fullPath.includes('/offer/')
-            ? $router.push(localePath(`/offer/${card.id}`))
-            : ''
-        "
-      >
+      <div @click="navigateToOffer(card)">
         <h2>
           {{ card.title
           }}<i
@@ -63,9 +57,9 @@
       </div>
       <h4 class="card-description">{{ card.description }}</h4>
 
-      <NeighborsMap :card="card" />
+      <NeighborsMap :card="card" @click="navigateToOffer(card)" />
 
-      <div class="location-participants">
+      <div class="location-participants" @click="navigateToOffer(card)">
         <div class="location tile">
           <i class="fa-regular fa-map"></i>
           <p>{{ card.location.address.name }}</p>
@@ -78,7 +72,7 @@
         </div>
       </div>
 
-      <div class="duration-time">
+      <div class="duration-time" @click="navigateToOffer(card)">
         <div class="time-left tile">
           <i class="fa-regular fa-hourglass"></i>
           <p>{{ $t('offers.card.timeLeft') }}:<br />{{ getTimeLeft() }}</p>
@@ -99,7 +93,18 @@
         @show-comments="showComments(card)"
         @toggle-favorite="addToFavorites(card)"
         @set-chat="setCurrentChat(card)"
-      />
+      >
+        <div
+          v-if="!$route.path.includes('/offer/') && card.userId !== user?.uid"
+          class="join-button"
+          @click="navigateToOffer(card)"
+        >
+          <span v-if="!hasJoinedActivity" class="join">{{
+            $t('offers.card.join')
+          }}</span>
+          <span v-else class="joined">{{ $t('offers.card.joined') }}</span>
+        </div>
+      </NeighborsInteractions>
 
       <NeighborsIncomingRequests
         v-if="$route.path.includes('/my-offers')"
@@ -142,10 +147,11 @@ const { user } = useAuth();
 const { showChatModal } = useUi();
 const { categories } = useOfferConstants();
 const localePath = useLocalePath();
+const router = useRouter();
+const route = useRoute();
 
 const receiverId = useState('receiverId');
 const myFavourites = useState('myFavourites');
-// const selectedLocation = useState('selectedLocation');
 const { t } = useI18n();
 
 const currentCardId = ref(null);
@@ -154,27 +160,17 @@ const userProfile = ref(null);
 const isLoading = ref(true);
 const localCard = ref({ ...props.card });
 
-// const distance = computed(() => {
-//   if (
-//     selectedLocation.value?.lat &&
-//     selectedLocation.value?.lon &&
-//     props.card.location.lat &&
-//     props.card.location.lon
-//   ) {
-//     const dist = calculateDistance(
-//       selectedLocation.value.lat,
-//       selectedLocation.value.lon,
-//       props.card.location.lat,
-//       props.card.location.lon
-//     );
-
-//     return dist === 0 ? t('common.nearby') : dist + ' km';
-//   }
-//   return null;
-// });
-
 const isInFavorites = computed(() => {
   return myFavourites.value.some((f) => f.id === props.card.id);
+});
+
+const hasJoinedActivity = computed(() => {
+  if (!user.value?.uid || !props.card.requests) return false;
+
+  // Check if the current user has an accepted request for this activity
+  return props.card.requests.some(
+    (request) => request.userId === user.value.uid && request.accepted === true
+  );
 });
 
 const categoryDetails = computed(() => {
@@ -186,6 +182,12 @@ const categoryDetails = computed(() => {
     }
   );
 });
+
+const navigateToOffer = (card) => {
+  if (!route.fullPath.includes('/offer/')) {
+    router.push(localePath(`/offer/${card.id}`));
+  }
+};
 
 const handleUpdateOffer = (offer) => {
   localCard.value = {
@@ -421,16 +423,23 @@ watchEffect(() => {
   }
 }
 
-.location {
-}
+.join-button {
+  display: inline-block;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: var(--color-blue-light);
 
-.participants {
-}
+  .join {
+    color: var(--color-blue);
+  }
 
-.time-left {
-}
-
-.duration {
+  .joined {
+    color: var(--color-green);
+  }
 }
 
 .category-corner {

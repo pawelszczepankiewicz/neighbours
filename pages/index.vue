@@ -24,6 +24,7 @@ const { offers, loading, hasMore, fetchInitialOffers, handleLoadMore } =
   useOffers();
 
 const selectedLocation = useState('selectedLocation');
+
 const radius = useState('radius');
 
 const userLat = computed(() => selectedLocation.value?.lat);

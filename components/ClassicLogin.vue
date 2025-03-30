@@ -259,6 +259,8 @@ const { $firestore } = useNuxtApp();
 const localePath = useLocalePath();
 const { showToast } = useToast();
 
+const { $requestNotificationsAfterLogin } = useNuxtApp();
+
 const isLogin = ref(true);
 const email = ref('');
 const password = ref('');
@@ -393,6 +395,16 @@ const handleSubmit = async () => {
     const auth = getAuth();
     if (isLogin.value) {
       await signInWithEmailAndPassword(auth, email.value, password.value);
+
+      // Request notification permissions after successful login
+      if (Capacitor.isNativePlatform()) {
+        try {
+          await $requestNotificationsAfterLogin();
+        } catch (err) {
+          // Just log the error, don't block the login process
+          messageLogger('Failed to request notification permissions:', err);
+        }
+      }
     } else {
       const userCredential = await createUserWithEmailAndPassword(
         auth,
@@ -405,6 +417,16 @@ const handleSubmit = async () => {
 
       // Create user profiles
       await createUserProfiles(userCredential.user);
+
+      // Request notification permissions after successful registration
+      if (Capacitor.isNativePlatform()) {
+        try {
+          await $requestNotificationsAfterLogin();
+        } catch (err) {
+          // Just log the error, don't block the registration process
+          messageLogger('Failed to request notification permissions:', err);
+        }
+      }
 
       // Show success message about verification email
       showToast(

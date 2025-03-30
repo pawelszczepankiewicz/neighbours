@@ -106,6 +106,37 @@ watchEffect(async () => {
   }
 });
 
+// Handle auth state changes for notification permissions
+const { $requestNotificationsAfterLogin } = useNuxtApp();
+const hasRequestedPermissions = ref(false);
+
+watch(
+  () => user.value,
+  async (newUser, oldUser) => {
+    // Only request permissions if:
+    // 1. User is newly logged in (oldUser was null, newUser is not)
+    // 2. Haven't already requested permissions in this session
+    // 3. Running on a native platform
+    if (
+      newUser &&
+      !oldUser &&
+      !hasRequestedPermissions.value &&
+      Capacitor.isNativePlatform()
+    ) {
+      hasRequestedPermissions.value = true;
+      try {
+        await $requestNotificationsAfterLogin();
+      } catch (err) {
+        messageLogger(
+          'Failed to request notification permissions after auth state change:',
+          err
+        );
+      }
+    }
+  },
+  { immediate: true }
+);
+
 onBeforeUnmount(() => {
   cleanup();
 });

@@ -32,7 +32,8 @@
             }}
           </button>
           <button class="refresh-button" @click.prevent="$router.go(0)">
-            <i class="fa-solid fa-arrows-rotate"></i>
+            <i class="fa-solid fa-arrows-rotate"></i
+            >{{ $t('offers.form.emailVerification.clickToRefresh') }}
           </button>
         </div>
       </div>
@@ -592,10 +593,14 @@ const handleSubmit = async () => {
 
 .warning-actions {
   display: flex;
+  flex-direction: column;
   gap: 5px;
 
   .refresh-button {
-    width: min-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
 }
 

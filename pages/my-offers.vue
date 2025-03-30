@@ -15,17 +15,17 @@
       </button>
       <button
         class="tab-button"
-        :class="{ active: activeTab === 'archived' }"
-        @click="activeTab = 'archived'"
-      >
-        {{ $t('myOffers.tabs.archived') || 'Archived' }}
-      </button>
-      <button
-        class="tab-button"
         :class="{ active: activeTab === 'finished' }"
         @click="activeTab = 'finished'"
       >
         {{ $t('myOffers.tabs.finished') || 'Finished' }}
+      </button>
+      <button
+        class="tab-button"
+        :class="{ active: activeTab === 'archived' }"
+        @click="activeTab = 'archived'"
+      >
+        {{ $t('myOffers.tabs.archived') || 'Archived' }}
       </button>
     </div>
 

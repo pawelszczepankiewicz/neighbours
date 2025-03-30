@@ -69,10 +69,10 @@
           <span class="code-value">{{ error?.statusCode || 500 }}</span>
         </div>
 
-        <div v-if="error?.message" class="error-message">
+        <!-- <div v-if="error?.message" class="error-message">
           <span class="message-label">Message:</span>
           <span class="message-value">{{ error.message }}</span>
-        </div>
+        </div> -->
 
         <div class="error-timestamp">
           <span class="timestamp-label">Timestamp:</span>
@@ -200,9 +200,8 @@ const reloadPage = () => {
 }
 
 .server-error-illustration {
-  margin: 0 auto 30px;
+  margin: 0 auto;
   width: 220px;
-  height: 220px;
   animation: shake 5s ease-in-out infinite;
 }
 
@@ -286,6 +285,7 @@ const reloadPage = () => {
 }
 
 .reload-btn {
+  width: 20px;
   background: none;
   border: none;
   color: #2563eb;
@@ -382,7 +382,6 @@ const reloadPage = () => {
 
   .server-error-illustration {
     width: 180px;
-    height: 180px;
   }
 
   .server-error-message {

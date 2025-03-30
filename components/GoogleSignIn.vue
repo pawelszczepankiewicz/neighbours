@@ -29,6 +29,8 @@ const localePath = useLocalePath();
 const loading = ref(false);
 const error = ref('');
 
+const { $requestNotificationsAfterLogin } = useNuxtApp();
+
 const signInWithGoogle = async () => {
   loading.value = true;
   error.value = '';
@@ -38,13 +40,25 @@ const signInWithGoogle = async () => {
 
     if (Capacitor.isNativePlatform()) {
       await signInWithRedirect($auth, provider);
+
+      // For redirect flow, we handle notification permission in app.vue's auth state change listener
     } else {
       await signInWithPopup($auth, provider);
+
+      // After successful login with popup, request notifications
+      if (Capacitor.isNativePlatform()) {
+        try {
+          await $requestNotificationsAfterLogin();
+        } catch (err) {
+          messageLogger('Failed to request notification permissions:', err);
+        }
+      }
+
       router.push(localePath('/'));
     }
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err) {
     error.value = t('social.auth.google.error');
+    messageLogger('Error signing in with Google:', err);
   } finally {
     loading.value = false;
   }

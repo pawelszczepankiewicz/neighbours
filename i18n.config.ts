@@ -422,6 +422,7 @@ export default defineI18nConfig(() => ({
             resendError:
               'Could not send verification email. Please try again later.',
             required: 'Please verify your email before adding new offers.',
+            clickToRefresh: 'Click to refresh',
           },
           fields: {
             title: {
@@ -491,6 +492,8 @@ export default defineI18nConfig(() => ({
           timeNotSet: 'Time not set',
           duration: 'Duration',
           durationNotSet: 'Duration not set',
+          join: 'Join',
+          joined: 'Joined',
         },
         edit: {
           title: 'Edit Activity',
@@ -1057,6 +1060,7 @@ export default defineI18nConfig(() => ({
               'Nie udało się wysłać e-maila weryfikacyjnego. Spróbuj ponownie później.',
             required:
               'Proszę zweryfikować adres e-mail przed dodawaniem nowych aktywności.',
+            clickToRefresh: 'Kliknij aby odświeżyć',
           },
           fields: {
             title: {
@@ -1126,6 +1130,8 @@ export default defineI18nConfig(() => ({
           timeNotSet: 'Nie ustawiono czasu',
           duration: 'Czas trwania',
           durationNotSet: 'Nie ustawiono czasu trwania',
+          join: 'Dołącz',
+          joined: 'Dołączono',
         },
         edit: {
           title: 'Edytuj aktywność',

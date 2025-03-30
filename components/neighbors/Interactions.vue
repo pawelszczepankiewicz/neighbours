@@ -7,12 +7,13 @@
       ></span>
       <span style="margin: 0 5px">{{ likesCount }}</span>
     </div>
-    <div>
+    <div style="margin-right: auto">
       <span
         class="fa-regular fa-message fa-lg"
         @click="$emit('show-comments')"
       ></span>
     </div>
+    <slot />
     <div v-if="userId !== currentUserId" style="margin-left: auto">
       <span
         :class="[

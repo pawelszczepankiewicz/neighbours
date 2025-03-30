@@ -180,8 +180,8 @@ const handleAdditionalFilters = (filters: {
 
 .fa-circle-up {
   position: fixed;
-  top: 90px;
-  left: 12px;
+  top: 100px;
+  left: 47%;
 
   animation: moveUpDown 2s ease-in-out infinite;
 }

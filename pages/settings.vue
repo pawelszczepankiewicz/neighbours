@@ -292,7 +292,7 @@
     </BaseModal>
 
     <BaseModal v-model="showDocsModal" :title="$t('docs.docs')" set-yinset-auto>
-      <ul>
+      <ul class="docs-list">
         <li>
           <NuxtLink to="/privacy">{{ $t('docs.privacy') }}</NuxtLink>
         </li>
@@ -977,6 +977,16 @@ watchEffect(async () => {
   display: flex;
   justify-content: space-between;
   gap: 10px;
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  a {
+    color: var(--color-green);
+  }
 }
 
 .hidden {

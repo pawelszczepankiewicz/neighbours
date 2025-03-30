@@ -2,6 +2,7 @@
   <div class="location-autocomplete">
     <div class="location-wrapper">
       <input
+        ref="neighborsSearch"
         v-model="query"
         :placeholder="$t('location.search')"
         type="text"
