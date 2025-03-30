@@ -183,6 +183,13 @@ export default defineI18nConfig(() => ({
           },
         },
       },
+      docs: {
+        docs: 'Documents',
+        privacy: 'Privacy Policy',
+        cookies: 'Cookies Policy',
+        terms: 'Terms and Conditions',
+        csae: 'Child Safety Policy',
+      },
       settings: {
         profile: {
           anonymous: 'Anonymous',
@@ -202,6 +209,7 @@ export default defineI18nConfig(() => ({
           language: 'Language',
           defaultRadius: 'Default Radius',
           notifications: 'Notifications',
+          docs: 'Dokumenty',
         },
         modals: {
           changeName: {
@@ -809,6 +817,13 @@ export default defineI18nConfig(() => ({
           },
         },
       },
+      docs: {
+        docs: 'Dokumenty',
+        privacy: 'Polityka Prywatności',
+        cookies: 'Polityka Cookies',
+        terms: 'Regulamin',
+        csae: 'Polityka CSEA',
+      },
       settings: {
         profile: {
           anonymous: 'Anonim',
@@ -828,6 +843,7 @@ export default defineI18nConfig(() => ({
           language: 'Język',
           defaultRadius: 'Domyślny promień',
           notifications: 'Powiadomienia',
+          docs: 'Dokumenty',
         },
         modals: {
           changeName: {

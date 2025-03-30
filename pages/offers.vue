@@ -1,6 +1,6 @@
 <template>
   <section>
-    <h2>Add activity</h2>
+    <h2>{{ $t('offers.addActivity') }}</h2>
     <NeighborsAddForm />
   </section>
 </template>

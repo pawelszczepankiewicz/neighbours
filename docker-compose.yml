@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      # Don't mount node_modules from host to container
+      - /app/node_modules
+    ports:
+      - '3000:3000' # Application port
+      - '24678:24678' # Vite HMR (Hot Module Replacement) port
+    environment:
+      - HOST=0.0.0.0
+      - NODE_ENV=development
+      # Add explicit Firebase env vars to ensure they're available
+      - NUXT_PUBLIC_API_KEY=${NUXT_PUBLIC_API_KEY}
+      - NUXT_PUBLIC_AUTH_DOMAIN=${NUXT_PUBLIC_AUTH_DOMAIN}
+      - NUXT_PUBLIC_PROJECT_ID=${NUXT_PUBLIC_PROJECT_ID}
+      - NUXT_PUBLIC_STORAGE_BUCKET=${NUXT_PUBLIC_STORAGE_BUCKET}
+      - NUXT_PUBLIC_MESSAGING_SENDER_ID=${NUXT_PUBLIC_MESSAGING_SENDER_ID}
+      - NUXT_PUBLIC_APP_ID=${NUXT_PUBLIC_APP_ID}
+      - NUXT_PUBLIC_DATABASE_URL=${NUXT_PUBLIC_DATABASE_URL}
+      - NUXT_PUBLIC_MEASUREMENT_ID=${NUXT_PUBLIC_MEASUREMENT_ID}
+      - NUXT_PUBLIC_LOCATION_IQ_TOKEN=${NUXT_PUBLIC_LOCATION_IQ_TOKEN}
+    restart: unless-stopped

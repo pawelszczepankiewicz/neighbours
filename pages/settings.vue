@@ -171,6 +171,16 @@
           </div>
           <i class="fas fa-chevron-right" />
         </button>
+
+        <button class="settings-item" @click="showDocsModal = true">
+          <div class="item-content">
+            <i class="fa-solid fa-file"></i>
+            <div class="item-text">
+              <h3>{{ $t('settings.menu.docs') }}</h3>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right" />
+        </button>
       </div>
     </div>
 
@@ -280,6 +290,23 @@
         @crop-cancel="closeCropperModal"
       />
     </BaseModal>
+
+    <BaseModal v-model="showDocsModal" :title="$t('docs.docs')" set-yinset-auto>
+      <ul>
+        <li>
+          <NuxtLink to="/privacy">{{ $t('docs.privacy') }}</NuxtLink>
+        </li>
+        <li>
+          <NuxtLink to="/terms">{{ $t('docs.terms') }}</NuxtLink>
+        </li>
+        <li>
+          <NuxtLink to="/cookies">{{ $t('docs.cookies') }}</NuxtLink>
+        </li>
+        <li>
+          <NuxtLink to="/csae">{{ $t('docs.csae') }}</NuxtLink>
+        </li>
+      </ul>
+    </BaseModal>
   </div>
 </template>
 
@@ -325,6 +352,8 @@ const isDeleteModalOpen = ref(false);
 const newDisplayName = ref('');
 const deleteConfirmation = ref('');
 const isUploading = ref(false);
+const showDocsModal = ref(false);
+
 const { radiusOptions } = useOfferConstants();
 const currentRadius = useState('radius');
 const { t } = useI18n();

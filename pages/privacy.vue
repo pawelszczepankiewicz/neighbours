@@ -7,10 +7,10 @@
         of the "BuddSeek" application (hereinafter "App") and informs you about
         your rights regarding the processing of your personal data.
       </p>
-      <p class="mb-4">
+      <!-- <p class="mb-4">
         1.2. Data Controller: PS Usługi Informatyczne, with headquarters at
         Gliwice, is the controller of personal data of App users.
-      </p>
+      </p> -->
     </section>
 
     <section class="mb-6">

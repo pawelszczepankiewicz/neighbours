@@ -31,6 +31,10 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' },
   },
   css: ['~/assets/css/main.scss'],
+  // devServer: {
+  //   host: '0.0.0.0',
+  //   port: 3000,
+  // },
   vite: {
     css: {
       preprocessorOptions: {
@@ -39,6 +43,17 @@ export default defineNuxtConfig({
         },
       },
     },
+    // server: {
+    //   hmr: {
+    //     protocol: 'ws',
+    //     host: '0.0.0.0',
+    //     port: 24678,
+    //     clientPort: 24678,
+    //   },
+    //   watch: {
+    //     usePolling: true,
+    //   },
+    // },
   },
   nitro: {
     firebase: {

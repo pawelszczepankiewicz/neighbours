@@ -98,25 +98,25 @@
         5. Privacy and Personal Data Protection
       </h2>
       <p class="mb-4">
-        5.1. The personal data administrator is PS Usługi Informatyczne, located
-        at Gliwice.
-      </p>
-      <p class="mb-4">
-        5.2. Processing of users' personal data is conducted in accordance with
+        5.1. Processing of users' personal data is conducted in accordance with
         the Privacy Policy, which is available in the App. Users consent to the
         processing of their personal data for purposes related to the
         functioning of the App.
       </p>
       <p class="mb-4">
-        5.3. Users have the right to access, correct, delete their personal
+        5.2. Users have the right to access, correct, delete their personal
         data, and to limit the processing of their data in accordance with
         applicable law.
       </p>
       <p class="mb-4">
-        5.4. The App collects location data to provide location-based services.
+        5.3. The App collects location data to provide location-based services.
         This data is used to show nearby activities and calculate distances
         between users.
       </p>
+      <!-- <p class="mb-4">
+        5.1. The personal data administrator is PS Usługi Informatyczne, located
+        at Gliwice.
+      </p> -->
     </section>
 
     <section class="mb-6">

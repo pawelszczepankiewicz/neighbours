@@ -63,6 +63,7 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  z-index: 99;
 }
 
 .status-indicator {
