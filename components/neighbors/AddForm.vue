@@ -250,7 +250,7 @@ const formData = reactive({
   userImg: '',
   duration: '',
   date: '',
-  time: '', // Add time field
+  time: '',
   participants: '',
 });
 
@@ -344,7 +344,7 @@ const handleSubmit = async () => {
     return;
   }
 
-  const finalOfferData: Offer = {
+  const finalOfferData = {
     userId: user.value.uid,
     likes: [],
     createdAt: Date.now(),

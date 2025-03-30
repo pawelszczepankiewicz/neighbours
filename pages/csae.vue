@@ -292,8 +292,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+
+definePageMeta({
+  layout: 'clean',
+});
 
 const { $firestore } = useNuxtApp();
 const { user } = useAuth();

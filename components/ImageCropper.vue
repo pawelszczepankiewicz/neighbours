@@ -83,7 +83,7 @@
       <!-- Controls -->
       <div class="crop-controls">
         <button class="cancel-btn" :disabled="isLoading" @click="cancelCrop">
-          Cancel
+          {{ $t('common.cancel') }}
         </button>
         <button
           class="crop-btn"
@@ -91,7 +91,11 @@
           @click="applyAndUploadCrop"
         >
           <i v-if="isLoading" class="fa-solid fa-spinner fa-spin"></i>
-          <span>{{ isLoading ? 'Processing...' : 'Crop & Save' }}</span>
+          <span>{{
+            isLoading
+              ? $t('common.loading')
+              : $t('settings.profile.cropAndSave')
+          }}</span>
         </button>
       </div>
     </div>

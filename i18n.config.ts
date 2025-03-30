@@ -197,6 +197,7 @@ export default defineI18nConfig(() => ({
           newDisplayName: 'New display name',
           save: 'Save',
           updatePhoto: 'Update Profile Picture',
+          cropAndSave: 'Crop',
         },
         menu: {
           myOffers: 'My offers',
@@ -649,7 +650,7 @@ export default defineI18nConfig(() => ({
         friend: 'Znajomy',
         archived: 'Zarchiwizowane',
         share: 'Udostępnij',
-        shareButton: 'Zobacz to fantastyczne aktywności!',
+        shareButton: 'Zobacz te fantastyczne aktywności!',
       },
       notifications: {
         joinRequest: {
@@ -700,9 +701,9 @@ export default defineI18nConfig(() => ({
           archived: 'Zarchiwizowane',
           finished: 'Zakończone',
         },
-        noActiveOffers: 'Brak aktywnych ofert',
-        noArchivedOffers: 'Brak zarchiwizowanych ofert',
-        noFinishedOffers: 'Brak zakończonych ofert',
+        noActiveOffers: 'Brak aktywnych aktywności',
+        noArchivedOffers: 'Brak zarchiwizowanych aktywności',
+        noFinishedOffers: 'Brak zakończonych aktywności',
       },
       myRequests: {
         title: 'Moje prośby',
@@ -730,9 +731,9 @@ export default defineI18nConfig(() => ({
           pending: 'Oczekujące',
           accepted: 'Zaakceptowane',
           finished: 'Zakonczone',
-          noFinishedRequests: 'Brak zakonczonych prośb',
+          noFinishedRequests: 'Brak zakończonych prośb',
           noPendingRequests: 'Nie wysłałeś jeszcze żadnych próśb',
-          noAcceptedRequests: 'Nie przyjąto żadnych próśb',
+          noAcceptedRequests: 'Nie przyjęto żadnych próśb',
         },
         addUserOpinion: 'Dodaj opinię',
         userNotResponded: 'Użytkownik nie odpowiedział',
@@ -831,9 +832,10 @@ export default defineI18nConfig(() => ({
           newDisplayName: 'Nowa nazwa wyświetlana',
           save: 'Zapisz',
           updatePhoto: 'Zaktualizuj zdjęcie profilowe',
+          cropAndSave: 'Przytnij',
         },
         menu: {
-          myOffers: 'Moje oferty',
+          myOffers: 'Moje aktywności',
           friends: 'Znajomi',
           defaultLocation: 'Domyślna lokalizacja',
           locationNotSet: 'Nie ustawiono',
@@ -1046,7 +1048,7 @@ export default defineI18nConfig(() => ({
           emailVerification: {
             title: 'Wymagana weryfikacja e-mail',
             message:
-              'Proszę zweryfikować adres e-mail przed dodawaniem nowych ofert.',
+              'Proszę zweryfikować adres e-mail przed dodawaniem nowych aktywności.',
             resend: 'Wyślij ponownie e-mail weryfikacyjny',
             resending: 'Wysyłanie...',
             resendSuccess:
@@ -1054,7 +1056,7 @@ export default defineI18nConfig(() => ({
             resendError:
               'Nie udało się wysłać e-maila weryfikacyjnego. Spróbuj ponownie później.',
             required:
-              'Proszę zweryfikować adres e-mail przed dodawaniem nowych ofert.',
+              'Proszę zweryfikować adres e-mail przed dodawaniem nowych aktywności.',
           },
           fields: {
             title: {

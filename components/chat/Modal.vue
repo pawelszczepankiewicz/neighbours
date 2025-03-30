@@ -1,7 +1,7 @@
 <template>
   <BaseModal
     v-model="isChatModalVisible"
-    title="Chat"
+    :title="$t('chat.title')"
     max-height="80vh"
     @closed="handleModalClose"
   >

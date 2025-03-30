@@ -95,8 +95,9 @@ $modal-padding: 1rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     overflow: auto;
     padding: 10px;
-    display: flex; // Add this
-    flex-direction: column; // Add this
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
   }
 
   &-title-close {
