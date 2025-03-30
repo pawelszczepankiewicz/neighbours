@@ -228,7 +228,7 @@
           </p>
         </div>
 
-        <form v-else @submit.prevent="submitFeedback" class="feedback-form">
+        <form v-else class="feedback-form" @submit.prevent="submitFeedback">
           <div class="form-group">
             <label for="feedbackType">Type of Feedback:</label>
             <select id="feedbackType" v-model="feedback.type" required>
@@ -247,9 +247,9 @@
               >Content ID or User ID (if applicable):</label
             >
             <input
-              type="text"
               id="contentId"
               v-model="feedback.contentId"
+              type="text"
               placeholder="e.g., post ID, user ID, or activity ID"
             />
           </div>
@@ -268,15 +268,15 @@
           <div class="form-group">
             <label for="contactEmail">Your Email (optional):</label>
             <input
-              type="email"
               id="contactEmail"
               v-model="feedback.contactEmail"
+              type="email"
               placeholder="We'll only use this to follow up on your report if necessary"
             />
           </div>
 
           <div class="form-group checkbox-group">
-            <input type="checkbox" id="urgent" v-model="feedback.urgent" />
+            <input id="urgent" v-model="feedback.urgent" type="checkbox" />
             <label for="urgent">This is an urgent safety concern</label>
           </div>
 

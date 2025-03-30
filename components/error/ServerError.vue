@@ -69,7 +69,7 @@
           <span class="code-value">{{ error?.statusCode || 500 }}</span>
         </div>
 
-        <div class="error-message" v-if="error?.message">
+        <div v-if="error?.message" class="error-message">
           <span class="message-label">Message:</span>
           <span class="message-value">{{ error.message }}</span>
         </div>
