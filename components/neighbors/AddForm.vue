@@ -61,9 +61,10 @@
         maxlength="100"
         minlength="3"
         :placeholder="$t('offers.form.fields.title.placeholder')"
+        @input="updateStore"
       />
       <p v-if="errors.titleError" class="error">
-        {{ $t('offers.form.fields.title.error') }}
+        {{ errors.titleError }}
       </p>
     </div>
 
@@ -79,9 +80,10 @@
         maxlength="250"
         minlength="3"
         :placeholder="$t('offers.form.fields.description.placeholder')"
+        @input="updateStore"
       ></textarea>
       <p v-if="errors.descriptionError" class="error">
-        {{ $t('offers.form.fields.description.error') }}
+        {{ errors.descriptionError }}
       </p>
     </div>
 
@@ -89,7 +91,7 @@
       <label>{{ $t('offers.form.fields.location.label') }}</label>
       <LocationAutocomplete @update:selected-location="setOfferLocation" />
       <p v-if="errors.locationError" class="error">
-        {{ $t('offers.form.fields.location.error') }}
+        {{ errors.locationError }}
       </p>
     </div>
 
@@ -103,6 +105,7 @@
           required
           class="date-input"
           :min="minDate"
+          @input="updateStore"
         />
         <input
           id="time"
@@ -110,6 +113,7 @@
           type="time"
           required
           class="time-input"
+          @input="updateStore"
         />
       </div>
     </div>
@@ -123,13 +127,14 @@
         v-model="formData.category"
         required
         class="category-select"
+        @change="updateStore"
       >
         <option value="" disabled>
           {{ $t('offers.form.fields.category.placeholder') }}
         </option>
         <option
           v-for="category in categories"
-          :key="category"
+          :key="category.key"
           :value="category.key"
         >
           {{ category.value }}
@@ -146,6 +151,7 @@
         v-model="formData.duration"
         required
         class="category-select"
+        @change="updateStore"
       >
         <option value="" disabled>
           {{ $t('offers.form.fields.duration.placeholder') }}
@@ -169,6 +175,7 @@
         v-model="formData.participants"
         required
         class="category-select"
+        @change="updateStore"
       >
         <option value="" disabled>
           {{ $t('offers.form.fields.participants.placeholder') }}
@@ -195,9 +202,10 @@
   </form>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 import { getAuth, sendEmailVerification } from 'firebase/auth';
+import { useOfferFormStore } from '~/stores/offerForm';
 
 const { t } = useI18n();
 const { user } = useAuth();
@@ -206,11 +214,44 @@ const { categories, durations, participants } = useOfferConstants();
 const localePath = useLocalePath();
 const router = useRouter();
 
+// Refs for form state
 const MAX_OFFERS = 5;
 const isSubmitting = ref(false);
 const userOffersCount = ref(0);
 const isLoading = ref(false);
 const resendingVerification = ref(false);
+const errors = ref({
+  titleError: '',
+  descriptionError: '',
+  locationError: '',
+});
+
+// Use Pinia store
+const formStore = useOfferFormStore();
+
+// Local reactive form data (synced with store)
+const formData = reactive({
+  title: '',
+  description: '',
+  location: null,
+  category: '',
+  userImg: '',
+  duration: '',
+  date: '',
+  time: '',
+  participants: '',
+});
+
+// Load data from store on component mount
+onMounted(() => {
+  Object.assign(formData, formStore.formData);
+  checkUserOffersCount();
+});
+
+// Update store when form data changes
+const updateStore = () => {
+  formStore.setFormData(formData);
+};
 
 // Check if email is verified
 const isEmailVerified = computed(() => {
@@ -242,28 +283,15 @@ const resendVerificationEmail = async () => {
   }
 };
 
-const formData = reactive({
-  title: '',
-  description: '',
-  location: null,
-  category: '',
-  userImg: '',
-  duration: '',
-  date: '',
-  time: '',
-  participants: '',
-});
-
-const errors = ref({
-  titleError: '',
-  descriptionError: '',
-  locationError: '',
-});
-
 const minDate = computed(() => {
   const today = new Date();
   return today.toISOString().split('T')[0];
 });
+
+const setOfferLocation = (location: IqLocation) => {
+  formData.location = location;
+  formStore.setLocation(location);
+};
 
 const checkUserOffersCount = async () => {
   isLoading.value = true;
@@ -285,8 +313,34 @@ const checkUserOffersCount = async () => {
   isLoading.value = false;
 };
 
-const setOfferLocation = (location: IqLocation) => {
-  formData.location = location;
+// Validate the form
+const validateForm = () => {
+  errors.value = {
+    titleError: '',
+    descriptionError: '',
+    locationError: '',
+  };
+
+  let isValid = true;
+
+  if (!formData.title.trim() || formData.title.trim().length < 3) {
+    errors.value.titleError = t('offers.form.errors.title.minLength');
+    isValid = false;
+  }
+
+  if (!formData.description.trim() || formData.description.trim().length < 3) {
+    errors.value.descriptionError = t(
+      'offers.form.errors.description.minLength'
+    );
+    isValid = false;
+  }
+
+  if (!formData.location) {
+    errors.value.locationError = t('offers.form.errors.location.required');
+    isValid = false;
+  }
+
+  return isValid;
 };
 
 const handleSubmit = async () => {
@@ -304,8 +358,11 @@ const handleSubmit = async () => {
 
   if (!user.value) return;
 
-  const trimmedTitle = formData.title.trim();
-  const trimmedDescription = formData.description.trim();
+  // Validate the form
+  if (!validateForm()) {
+    isSubmitting.value = false;
+    return;
+  }
 
   // Combine date and time
   const combinedDateTime = new Date(`${formData.date}T${formData.time}`);
@@ -318,28 +375,10 @@ const handleSubmit = async () => {
     return;
   }
 
-  if (trimmedTitle.length < 3) {
-    errors.value.titleError = t('offers.errors.title.minLength');
-    isSubmitting.value = false;
-    return;
-  }
-
-  if (trimmedDescription.length < 3) {
-    errors.value.descriptionError = t('offers.errors.description.minLength');
-    isSubmitting.value = false;
-    return;
-  }
-
   // Check offers count
   await checkUserOffersCount();
   if (userOffersCount.value >= MAX_OFFERS) {
     showToast($t('offers.limits.error'), 'error');
-    isSubmitting.value = false;
-    return;
-  }
-
-  if (!formData.location) {
-    errors.value.locationError = t('offers.errors.location.required');
     isSubmitting.value = false;
     return;
   }
@@ -358,20 +397,30 @@ const handleSubmit = async () => {
     const { $firestore } = useNuxtApp();
     const colRef = collection($firestore, 'offers');
     await addDoc(colRef, finalOfferData);
+
+    // Reset the form after successful submission
+    Object.assign(formData, {
+      title: '',
+      description: '',
+      location: null,
+      category: '',
+      userImg: '',
+      duration: '',
+      date: '',
+      time: '',
+      participants: '',
+    });
+    formStore.resetForm();
+
     router.push(localePath('/'));
     showToast(t('offers.form.success'), 'success');
-    isSubmitting.value = false;
   } catch (error) {
     messageLogger('Error adding offer:', error);
     showToast(t('offers.form.error'), 'error');
+  } finally {
     isSubmitting.value = false;
   }
 };
-
-// Check offers count when component mounts
-onMounted(() => {
-  checkUserOffersCount();
-});
 </script>
 
 <style lang="scss" scoped>

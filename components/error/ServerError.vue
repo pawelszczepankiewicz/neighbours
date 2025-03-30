@@ -129,7 +129,8 @@ const reloadPage = () => {
   min-height: 100vh;
   padding: 20px;
   background-color: #f9fafb;
-  background-image: linear-gradient(
+  background-image:
+    linear-gradient(
       30deg,
       #f0f0f0 12%,
       transparent 12.5%,

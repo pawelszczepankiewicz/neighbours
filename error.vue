@@ -80,7 +80,8 @@ const goBack = () => {
   min-height: 100vh;
   padding: 20px;
   background-color: #f9fafb;
-  background-image: radial-gradient(
+  background-image:
+    radial-gradient(
       circle at 10% 20%,
       rgba(234, 238, 243, 0.7) 0%,
       rgba(234, 238, 243, 0.4) 40%,

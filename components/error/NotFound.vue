@@ -92,7 +92,8 @@ const goBack = () => {
   min-height: 100vh;
   padding: 20px;
   background-color: #f8fafc;
-  background-image: linear-gradient(135deg, #f0f9ff 25%, transparent 25%),
+  background-image:
+    linear-gradient(135deg, #f0f9ff 25%, transparent 25%),
     linear-gradient(225deg, #f0f9ff 25%, transparent 25%),
     linear-gradient(45deg, #f0f9ff 25%, transparent 25%),
     linear-gradient(315deg, #f0f9ff 25%, #f8fafc 25%);
