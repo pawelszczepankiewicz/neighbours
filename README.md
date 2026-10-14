@@ -12,7 +12,7 @@ This directory contains the necessary Docker configuration to run the BuddSeek a
 ### Initial Setup
 
 1. Make sure Docker and Docker Compose are installed on your system
-2. Update your `nuxt.config.ts` file with the Docker-specific settings from `nuxt.config.docker.ts`
+2. Copy `.env.example` to `.env` and fill in your Firebase project config and LocationIQ token
 3. Build and start the development environment:
 
 ```bash

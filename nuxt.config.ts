@@ -47,16 +47,16 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiKey: 'AIzaSyDdjXMcLLRnbfrCFopc39OBhqZvYOZ_iMs',
-      authDomain: 'neightboursfind.firebaseapp.com',
-      projectId: 'neightboursfind',
-      storageBucket: 'neightboursfind.firebasestorage.app',
-      messagingSenderId: '36304331851',
-      appId: '1:36304331851:web:99867b07a92c4fd34019ce',
-      measurementId: 'G-1K53TWLX39',
-      databaseURL:
-        'https://neightboursfind-default-rtdb.europe-west1.firebasedatabase.app',
-      locationIqToken: 'pk.4e9688547ebabb7adfa5d71d088e4c7f',
+      // Values come from .env (see .env.example)
+      apiKey: process.env.NUXT_PUBLIC_API_KEY || '',
+      authDomain: process.env.NUXT_PUBLIC_AUTH_DOMAIN || '',
+      projectId: process.env.NUXT_PUBLIC_PROJECT_ID || '',
+      storageBucket: process.env.NUXT_PUBLIC_STORAGE_BUCKET || '',
+      messagingSenderId: process.env.NUXT_PUBLIC_MESSAGING_SENDER_ID || '',
+      appId: process.env.NUXT_PUBLIC_APP_ID || '',
+      measurementId: process.env.NUXT_PUBLIC_MEASUREMENT_ID || '',
+      databaseURL: process.env.NUXT_PUBLIC_DATABASE_URL || '',
+      locationIqToken: process.env.NUXT_PUBLIC_LOCATION_IQ_TOKEN || '',
     },
   },
   i18n: {

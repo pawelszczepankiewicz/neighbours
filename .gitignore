@@ -23,3 +23,10 @@ logs
 .env
 .env.*
 !.env.example
+
+# Certificates and signing keys
+*.pem
+*.der
+*.p12
+*.jks
+*.keystore
