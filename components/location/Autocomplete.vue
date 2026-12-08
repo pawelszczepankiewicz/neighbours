@@ -36,7 +36,7 @@
 
 <script setup>
 import axios from 'axios';
-const apiKey = 'pk.4e9688547ebabb7adfa5d71d088e4c7f';
+const apiKey = useRuntimeConfig().public.locationIqToken;
 
 const props = defineProps({
   defaultLocation: {
