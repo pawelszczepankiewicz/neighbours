@@ -1,89 +1,76 @@
-# Docker Development Environment for BuddSeek
+# BuddSeek (neighbours)
 
-This directory contains the necessary Docker configuration to run the BuddSeek application in a containerized development environment.
+An app for finding people nearby to do things with. Post an activity such as a run, a board game night or a guitar jam, and people in your area can ask to join. It runs on the web and as an Android app.
 
-## Requirements
+> **Status:** the project is no longer live. The hosted app and its Firebase backend have been shut down, so you need your own Firebase project to run it.
 
-- Docker
-- Docker Compose
+## Features
 
-## Getting Started
+- **Nearby activities:** browse by distance, from 1 km to anywhere, in over 20 categories.
+- **Join requests:** ask to join an activity, and accept or decline requests to yours.
+- **Chat:** real-time messages with other users.
+- **Friends, ratings and comments:** keep in touch and see who is reliable.
+- **Favourites and sharing:** save activities or send a link to someone.
+- **Notifications** on Android for messages and join requests.
+- **Accounts:** sign in with e-mail or Google.
+- **English and Polish** interface.
 
-### Initial Setup
+## Tech stack
 
-1. Make sure Docker and Docker Compose are installed on your system
-2. Copy `.env.example` to `.env` and fill in your Firebase project config and LocationIQ token
-3. Build and start the development environment:
+| Layer    | Technology                                                              |
+| -------- | ----------------------------------------------------------------------- |
+| Frontend | Nuxt 3 (SPA), Vue 3, TypeScript, Pinia, SCSS                            |
+| Backend  | Firebase (Auth, Firestore, Realtime Database, Cloud Functions, Hosting) |
+| Maps     | LocationIQ (place autocomplete, static maps)                            |
+| Mobile   | Capacitor (Android)                                                     |
+| Tooling  | Docker, ESLint, Prettier, Husky                                         |
+
+## How it works
+
+- **Distance search:** Firestore narrows activities down by latitude, then the app calculates the exact distance to each one and sorts them.
+- **Chat** uses the Realtime Database, while activities and profiles are in Firestore.
+- **Expired activities** are closed by a Cloud Function that runs every hour.
+
+## Project structure
+
+```
+├── pages/          # Routes: activities, chat, friends, requests, settings
+├── components/     # UI: activity cards and forms, chat, location, auth
+├── composables/    # Auth, offers, chats, requests, notifications
+├── stores/         # Pinia store for the activity form
+├── functions/      # Cloud Function that closes expired activities
+└── plugins/        # Firebase, notifications, status bar
+```
+
+In the code, activities are called "offers".
+
+## Getting started
+
+You need Node.js 20, a [LocationIQ](https://locationiq.com) token and a Firebase project with Auth, Firestore and Realtime Database enabled. Security rules are not part of this repo, so set your own.
+
+```bash
+npm install
+cp .env.example .env   # then fill in your keys
+npm run dev            # http://localhost:3000
+```
+
+Or with Docker, after creating `.env`:
 
 ```bash
 docker-compose up --build
 ```
 
-### Daily Development
+## Deployment
 
-Once set up, you can start the development environment with:
-
-```bash
-docker-compose up
-```
-
-Or run it in the background:
+Set your own project in `.firebaserc` and `firebase.json`, then:
 
 ```bash
-docker-compose up -d
+npm run deploy
 ```
 
-### Stopping the Environment
+The native Android project is not in the repo. To create it and open it in Android Studio:
 
 ```bash
-docker-compose down
+npx cap add android
+npm run android
 ```
-
-## Environment Details
-
-- The application will be available at: http://localhost:3000
-- Hot Module Replacement (HMR) is enabled for real-time development
-- Your local project directory is mounted into the container, so changes will be reflected immediately
-- `node_modules` are stored inside the container to avoid compatibility issues between different operating systems
-
-## Common Tasks
-
-### Running npm commands
-
-```bash
-docker-compose exec app npm install some-package
-```
-
-### Accessing the container shell
-
-```bash
-docker-compose exec app sh
-```
-
-### Viewing logs
-
-```bash
-docker-compose logs -f
-```
-
-## Troubleshooting
-
-### Hot Reload Not Working
-
-If hot reloading stops working, try restarting the development server:
-
-```bash
-docker-compose restart
-```
-
-### Container Won't Start
-
-Check the logs for errors:
-
-```bash
-docker-compose logs
-```
-
-### Port Conflicts
-
-If you already have something running on ports 3000 or 24678, modify the port mappings in `docker-compose.yml`.
